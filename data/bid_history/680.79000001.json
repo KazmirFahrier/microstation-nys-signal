@@ -1,0 +1,153 @@
+[
+ {
+  "key": "02",
+  "totalAwardAMT": "$21,848.75",
+  "totalEXTAMT": "$21,848.75",
+  "totalQty": 1.0,
+  "weightedAverage": "$21,848.75",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$30,516.25",
+  "totalsumofbyregion": "$30,516.25",
+  "overallAverageRegionsBidRankPrice": "$25,068.55",
+  "records": [
+   {
+    "item": "680.79000001",
+    "contid": "D265768",
+    "cnpcn": "204707",
+    "cndtlet": "6/25/2026",
+    "cndescr": "BRIDGE PROJECT - North Genesee Street Gateway, City of Utica",
+    "btuprice": "$21,848.75",
+    "btxtamt": "$21,848.75",
+    "btoqty": 1.0,
+    "cndistr": "02",
+    "bidRank": 1,
+    "averageBidRankPrice": "$30,516.25",
+    "contractAverageBidRankPrice": "$30,516.25"
+   }
+  ]
+ },
+ {
+  "key": "08",
+  "totalAwardAMT": "$118,599.58",
+  "totalEXTAMT": "$118,599.58",
+  "totalQty": 5.0,
+  "weightedAverage": "$23,719.92",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$23,706.63",
+  "totalsumofbyregion": "$94,826.52",
+  "overallAverageRegionsBidRankPrice": "$25,068.55",
+  "records": [
+   {
+    "item": "680.79000001",
+    "contid": "D265691",
+    "cnpcn": "881527",
+    "cndtlet": "2/5/2026",
+    "cndescr": "TRAFFIC SIGNAL IMPROVEMENTS - US 9W, NY 119, 117, 22, 100B",
+    "btuprice": "$61,500.00",
+    "btxtamt": "$61,500.00",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.79000001",
+    "contid": "D265529",
+    "cnpcn": "80PS06",
+    "cndtlet": "1/22/2026",
+    "cndescr": "HIGHWAY PEDESTRIAN SAFETY IMPROVEMENTS",
+    "btuprice": "$25,000.00",
+    "btxtamt": "$25,000.00",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$63,333.33",
+    "contractAverageBidRankPrice": "$63,333.33"
+   },
+   {
+    "item": "680.79000001",
+    "contid": "D265531",
+    "cnpcn": "80PS08",
+    "cndtlet": "1/22/2026",
+    "cndescr": "PEDESTRIAN SAFETY IMPROVEMENTS",
+    "btuprice": "$20,500.00",
+    "btxtamt": "$20,500.00",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$19,333.33",
+    "contractAverageBidRankPrice": "$19,333.33"
+   },
+   {
+    "item": "680.79000001",
+    "contid": "D265402",
+    "cnpcn": "800224",
+    "cndtlet": "2/20/2025",
+    "cndescr": "REHAB/IMPROVEMENTS & CULVERT REPLACEMENTS- NYS Rts 94 & 17A",
+    "btuprice": "$6,949.58",
+    "btxtamt": "$6,949.58",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$7,526.53",
+    "contractAverageBidRankPrice": "$7,526.53"
+   },
+   {
+    "item": "680.79000001",
+    "contid": "D265297",
+    "cnpcn": "806510",
+    "cndtlet": "12/19/2024",
+    "cndescr": "HIGHWAY & BRIDGE RECONSTRUCTION - NY Route 17 at Exit 122",
+    "btuprice": "$4,650.00",
+    "btxtamt": "$4,650.00",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$4,633.33",
+    "contractAverageBidRankPrice": "$4,633.33"
+   }
+  ]
+ },
+ {
+  "key": "01",
+  "totalAwardAMT": "$38,300.00",
+  "totalEXTAMT": "$38,300.00",
+  "totalQty": 2.0,
+  "weightedAverage": "$19,150.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$25,068.55",
+  "records": [
+   {
+    "item": "680.79000001",
+    "contid": "D265583",
+    "cnpcn": "172269",
+    "cndtlet": "11/20/2025",
+    "cndescr": "BRIDGE REPLACEMENT Riverview Road over I-87",
+    "btuprice": "$25,000.00",
+    "btxtamt": "$25,000.00",
+    "btoqty": 1.0,
+    "cndistr": "01",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.79000001",
+    "contid": "D265358",
+    "cnpcn": "108544",
+    "cndtlet": "1/9/2025",
+    "cndescr": "NY Route 146 Mobility and Safety Improvements",
+    "btuprice": "$13,300.00",
+    "btxtamt": "$13,300.00",
+    "btoqty": 1.0,
+    "cndistr": "01",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ }
+]

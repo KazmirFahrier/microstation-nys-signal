@@ -1,0 +1,71 @@
+[
+ {
+  "key": "10",
+  "totalAwardAMT": "$15,674.00",
+  "totalEXTAMT": "$15,674.00",
+  "totalQty": 4.0,
+  "weightedAverage": "$3,918.50",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$3,670.50",
+  "totalsumofbyregion": "$7,341.00",
+  "overallAverageRegionsBidRankPrice": "$3,670.50",
+  "records": [
+   {
+    "item": "680.80326010",
+    "contid": "D265812",
+    "cnpcn": "0SLR26",
+    "cndtlet": "7/30/2026",
+    "cndescr": "TRAFFIC SIGNAL REQUIREMENTS CONTRACT 44",
+    "btuprice": "$7,100.00",
+    "btxtamt": "$7,100.00",
+    "btoqty": 1.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.80326010",
+    "contid": "D265556",
+    "cnpcn": "0SLR25",
+    "cndtlet": "9/11/2025",
+    "cndescr": "TRAFFIC SIGNAL REQUIREMENTS CONTRACT",
+    "btuprice": "$3,630.00",
+    "btxtamt": "$3,630.00",
+    "btoqty": 1.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.80326010",
+    "contid": "D265460",
+    "cnpcn": "051735",
+    "cndtlet": "4/10/2025",
+    "cndescr": "WANTAGH STATE PARKWAY SB RAMPS IMPROVEMENT AT OLD COUNTRY RD",
+    "btuprice": "$4,644.00",
+    "btxtamt": "$4,644.00",
+    "btoqty": 1.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "$4,998.00",
+    "contractAverageBidRankPrice": "$4,998.00"
+   },
+   {
+    "item": "680.80326010",
+    "contid": "D265255",
+    "cnpcn": "0SLR24",
+    "cndtlet": "6/6/2024",
+    "cndescr": "HIGHWAY - TRAFFIC SIGNAL AND LIGHTING - Various Locations",
+    "btuprice": "$300.00",
+    "btxtamt": "$300.00",
+    "btoqty": 1.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "$2,343.00",
+    "contractAverageBidRankPrice": "$2,343.00"
+   }
+  ]
+ }
+]

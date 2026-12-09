@@ -1,0 +1,83 @@
+[
+ {
+  "key": "08",
+  "totalAwardAMT": "$42,660.00",
+  "totalEXTAMT": "$42,660.00",
+  "totalQty": 1.0,
+  "weightedAverage": "$42,660.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$38,869.00",
+  "records": [
+   {
+    "item": "680.05050004",
+    "contid": "D265832",
+    "cnpcn": "881626",
+    "cndtlet": "10/1/2026",
+    "cndescr": "SIGNAL OPTIMIZATION",
+    "btuprice": "$42,660.00",
+    "btxtamt": "$42,660.00",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "10",
+  "totalAwardAMT": "$35,000.00",
+  "totalEXTAMT": "$35,000.00",
+  "totalQty": 1.0,
+  "weightedAverage": "$35,000.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$38,869.00",
+  "records": [
+   {
+    "item": "680.05050004",
+    "contid": "D265812",
+    "cnpcn": "0SLR26",
+    "cndtlet": "7/30/2026",
+    "cndescr": "TRAFFIC SIGNAL REQUIREMENTS CONTRACT 44",
+    "btuprice": "$35,000.00",
+    "btxtamt": "$35,000.00",
+    "btoqty": 1.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "03",
+  "totalAwardAMT": "$47,000.00",
+  "totalEXTAMT": "$47,000.00",
+  "totalQty": 1.0,
+  "weightedAverage": "$47,000.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$38,869.00",
+  "totalsumofbyregion": "$38,869.00",
+  "overallAverageRegionsBidRankPrice": "$38,869.00",
+  "records": [
+   {
+    "item": "680.05050004",
+    "contid": "D265171",
+    "cnpcn": "380689",
+    "cndtlet": "1/11/2024",
+    "cndescr": "REGIONAL TRAFFIC SIGNAL PROJECT",
+    "btuprice": "$47,000.00",
+    "btxtamt": "$47,000.00",
+    "btoqty": 1.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "$38,869.00",
+    "contractAverageBidRankPrice": "$38,869.00"
+   }
+  ]
+ }
+]

@@ -1,0 +1,97 @@
+[
+ {
+  "key": "08",
+  "totalAwardAMT": "$18,700.00",
+  "totalEXTAMT": "$37,400.00",
+  "totalQty": 2.0,
+  "weightedAverage": "$18,700.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$17,393.67",
+  "records": [
+   {
+    "item": "680.621845",
+    "contid": "D265691",
+    "cnpcn": "881527",
+    "cndtlet": "2/5/2026",
+    "cndescr": "TRAFFIC SIGNAL IMPROVEMENTS - US 9W, NY 119, 117, 22, 100B",
+    "btuprice": "$18,700.00",
+    "btxtamt": "$37,400.00",
+    "btoqty": 2.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "02",
+  "totalAwardAMT": "$32,900.00",
+  "totalEXTAMT": "$32,900.00",
+  "totalQty": 2.0,
+  "weightedAverage": "$16,450.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$18,116.84",
+  "totalsumofbyregion": "$36,233.67",
+  "overallAverageRegionsBidRankPrice": "$17,393.67",
+  "records": [
+   {
+    "item": "680.621845",
+    "contid": "D265579",
+    "cnpcn": "280652",
+    "cndtlet": "12/4/2025",
+    "cndescr": "INTERSECTION IMPROVEMENT PROJECT-Rt 46/Wright Settlement Rd",
+    "btuprice": "$16,400.00",
+    "btxtamt": "$16,400.00",
+    "btoqty": 1.0,
+    "cndistr": "02",
+    "bidRank": 1,
+    "averageBidRankPrice": "$19,766.67",
+    "contractAverageBidRankPrice": "$19,766.67"
+   },
+   {
+    "item": "680.621845",
+    "contid": "D265237",
+    "cnpcn": "208806",
+    "cndtlet": "7/11/2024",
+    "cndescr": "INTERSECTION SAFETY PROJECT - ROUTE 921W BURRSTONE RD.",
+    "btuprice": "$16,500.00",
+    "btxtamt": "$16,500.00",
+    "btoqty": 1.0,
+    "cndistr": "02",
+    "bidRank": 1,
+    "averageBidRankPrice": "$16,467.00",
+    "contractAverageBidRankPrice": "$16,467.00"
+   }
+  ]
+ },
+ {
+  "key": "03",
+  "totalAwardAMT": "$15,311.00",
+  "totalEXTAMT": "$15,311.00",
+  "totalQty": 1.0,
+  "weightedAverage": "$15,311.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$15,947.33",
+  "totalsumofbyregion": "$15,947.33",
+  "overallAverageRegionsBidRankPrice": "$17,393.67",
+  "records": [
+   {
+    "item": "680.621845",
+    "contid": "D265574",
+    "cnpcn": "380725",
+    "cndtlet": "9/25/2025",
+    "cndescr": "Regional Signal Project",
+    "btuprice": "$15,311.00",
+    "btxtamt": "$15,311.00",
+    "btoqty": 1.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "$15,947.33",
+    "contractAverageBidRankPrice": "$15,947.33"
+   }
+  ]
+ }
+]

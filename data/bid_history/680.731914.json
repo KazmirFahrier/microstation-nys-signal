@@ -1,0 +1,124 @@
+[
+ {
+  "key": "01",
+  "totalAwardAMT": "$12.00",
+  "totalEXTAMT": "$1,140.00",
+  "totalQty": 95.0,
+  "weightedAverage": "$12.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$7.70",
+  "records": [
+   {
+    "item": "680.731914",
+    "contid": "D265710",
+    "cnpcn": "181149",
+    "cndtlet": "2/26/2026",
+    "cndescr": "Pavement Setaside & Green Island Bridge Reconfiguration",
+    "btuprice": "$12.00",
+    "btxtamt": "$1,140.00",
+    "btoqty": 95.0,
+    "cndistr": "01",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "03",
+  "totalAwardAMT": "$20.25",
+  "totalEXTAMT": "$6,879.00",
+  "totalQty": 699.0,
+  "weightedAverage": "$9.84",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$7.70",
+  "records": [
+   {
+    "item": "680.731914",
+    "contid": "D265537",
+    "cnpcn": "380796",
+    "cndtlet": "7/10/2025",
+    "cndescr": "INTERSECTIONS IMPROVEMENT REQUIREMENTS",
+    "btuprice": "$7.25",
+    "btxtamt": "$2,784.00",
+    "btoqty": 384.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.731914",
+    "contid": "D265136",
+    "cnpcn": "350193",
+    "cndtlet": "5/16/2024",
+    "cndescr": "I-81 VIADUCT (COMMUNITY GRID) - CONTRACT 4",
+    "btuprice": "$13.00",
+    "btxtamt": "$4,095.00",
+    "btoqty": 315.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "08",
+  "totalAwardAMT": "$12.50",
+  "totalEXTAMT": "$3,887.50",
+  "totalQty": 311.0,
+  "weightedAverage": "$12.50",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$7.70",
+  "records": [
+   {
+    "item": "680.731914",
+    "contid": "D265329",
+    "cnpcn": "881477",
+    "cndtlet": "10/10/2024",
+    "cndescr": "SIGNAL UPGRADES: ROUTES 59 & 304, CLARKSTOWN",
+    "btuprice": "$12.50",
+    "btxtamt": "$3,887.50",
+    "btoqty": 311.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "10",
+  "totalAwardAMT": "$10.00",
+  "totalEXTAMT": "$100.00",
+  "totalQty": 10.0,
+  "weightedAverage": "$10.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$7.70",
+  "totalsumofbyregion": "$77.00",
+  "overallAverageRegionsBidRankPrice": "$7.70",
+  "records": [
+   {
+    "item": "680.731914",
+    "contid": "D265255",
+    "cnpcn": "0SLR24",
+    "cndtlet": "6/6/2024",
+    "cndescr": "HIGHWAY - TRAFFIC SIGNAL AND LIGHTING - Various Locations",
+    "btuprice": "$10.00",
+    "btxtamt": "$100.00",
+    "btoqty": 10.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "$77.00",
+    "contractAverageBidRankPrice": "$7.70"
+   }
+  ]
+ }
+]

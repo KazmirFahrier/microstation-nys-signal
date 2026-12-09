@@ -1,0 +1,111 @@
+[
+ {
+  "key": "09",
+  "totalAwardAMT": "$832.00",
+  "totalEXTAMT": "$6,442.00",
+  "totalQty": 22.0,
+  "weightedAverage": "$292.82",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$400.00",
+  "totalsumofbyregion": "$2,400.00",
+  "overallAverageRegionsBidRankPrice": "$400.00",
+  "records": [
+   {
+    "item": "680.813109",
+    "contid": "D265753",
+    "cnpcn": "90380A",
+    "cndtlet": "5/7/2026",
+    "cndescr": "HIGHWAY/BRIDGE BINGHAMTON GATEWAY PROJECT -NY 363",
+    "btuprice": "$322.00",
+    "btxtamt": "$3,542.00",
+    "btoqty": 11.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.813109",
+    "contid": "D265720",
+    "cnpcn": "912062",
+    "cndtlet": "3/12/2026",
+    "cndescr": "Oneonta Rt. 23 & 28 safety & mobility improvements.",
+    "btuprice": "$160.00",
+    "btxtamt": "$800.00",
+    "btoqty": 5.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.813109",
+    "contid": "D265248",
+    "cnpcn": "901340",
+    "cndtlet": "8/8/2024",
+    "cndescr": "RTE 42/52 over Neversink River Superstructure Replacement",
+    "btuprice": "$350.00",
+    "btxtamt": "$2,100.00",
+    "btoqty": 6.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "$2,400.00",
+    "contractAverageBidRankPrice": "$400.00"
+   }
+  ]
+ },
+ {
+  "key": "07",
+  "totalAwardAMT": "$481.29",
+  "totalEXTAMT": "$1,925.16",
+  "totalQty": 4.0,
+  "weightedAverage": "$481.29",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$400.00",
+  "records": [
+   {
+    "item": "680.813109",
+    "contid": "D265645",
+    "cnpcn": "780750",
+    "cndtlet": "12/4/2025",
+    "cndescr": "SIGNAL IMPROVEMENTS PROJECT 2026-2027",
+    "btuprice": "$481.29",
+    "btxtamt": "$1,925.16",
+    "btoqty": 4.0,
+    "cndistr": "07",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "04",
+  "totalAwardAMT": "$225.00",
+  "totalEXTAMT": "$900.00",
+  "totalQty": 4.0,
+  "weightedAverage": "$225.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$400.00",
+  "records": [
+   {
+    "item": "680.813109",
+    "contid": "D265512",
+    "cnpcn": "403371",
+    "cndtlet": "10/23/2025",
+    "cndescr": "Bridge Replacement Project NY-33A Over The Erie Canal",
+    "btuprice": "$225.00",
+    "btxtamt": "$900.00",
+    "btoqty": 4.0,
+    "cndistr": "04",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ }
+]

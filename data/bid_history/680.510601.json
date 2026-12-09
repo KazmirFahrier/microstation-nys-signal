@@ -1,0 +1,29 @@
+[
+ {
+  "key": "08",
+  "totalAwardAMT": "$2,200.00",
+  "totalEXTAMT": "$2,200.00",
+  "totalQty": 1.0,
+  "weightedAverage": "$2,200.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$2,550.00",
+  "totalsumofbyregion": "$2,550.00",
+  "overallAverageRegionsBidRankPrice": "$2,550.00",
+  "records": [
+   {
+    "item": "680.510601",
+    "contid": "D265297",
+    "cnpcn": "806510",
+    "cndtlet": "12/19/2024",
+    "cndescr": "HIGHWAY & BRIDGE RECONSTRUCTION - NY Route 17 at Exit 122",
+    "btuprice": "$2,200.00",
+    "btxtamt": "$2,200.00",
+    "btoqty": 1.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$2,550.00",
+    "contractAverageBidRankPrice": "$2,550.00"
+   }
+  ]
+ }
+]

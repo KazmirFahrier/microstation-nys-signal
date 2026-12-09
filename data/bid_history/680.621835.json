@@ -1,0 +1,29 @@
+[
+ {
+  "key": "03",
+  "totalAwardAMT": "$17,000.00",
+  "totalEXTAMT": "$34,000.00",
+  "totalQty": 2.0,
+  "weightedAverage": "$17,000.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "NA",
+  "records": [
+   {
+    "item": "680.621835",
+    "contid": "D265136",
+    "cnpcn": "350193",
+    "cndtlet": "5/16/2024",
+    "cndescr": "I-81 VIADUCT (COMMUNITY GRID) - CONTRACT 4",
+    "btuprice": "$17,000.00",
+    "btxtamt": "$34,000.00",
+    "btoqty": 2.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ }
+]

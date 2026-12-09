@@ -1,0 +1,179 @@
+[
+ {
+  "key": "10",
+  "totalAwardAMT": "$11,000.00",
+  "totalEXTAMT": "$11,000.00",
+  "totalQty": 1.0,
+  "weightedAverage": "$11,000.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$8,211.25",
+  "records": [
+   {
+    "item": "680.05060004",
+    "contid": "D265812",
+    "cnpcn": "0SLR26",
+    "cndtlet": "7/30/2026",
+    "cndescr": "TRAFFIC SIGNAL REQUIREMENTS CONTRACT 44",
+    "btuprice": "$11,000.00",
+    "btxtamt": "$11,000.00",
+    "btoqty": 1.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "09",
+  "totalAwardAMT": "$36,792.70",
+  "totalEXTAMT": "$127,623.90",
+  "totalQty": 13.0,
+  "weightedAverage": "$9,817.22",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$11,440.67",
+  "totalsumofbyregion": "$45,762.67",
+  "overallAverageRegionsBidRankPrice": "$8,211.25",
+  "records": [
+   {
+    "item": "680.05060004",
+    "contid": "D265720",
+    "cnpcn": "912062",
+    "cndtlet": "3/12/2026",
+    "cndescr": "Oneonta Rt. 23 & 28 safety & mobility improvements.",
+    "btuprice": "$4,847.70",
+    "btxtamt": "$33,933.90",
+    "btoqty": 7.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.05060004",
+    "contid": "D265736",
+    "cnpcn": "906797",
+    "cndtlet": "3/12/2026",
+    "cndescr": "I86 CRACK & SEAT, OWEGO TO APALACHIN",
+    "btuprice": "$17,045.00",
+    "btxtamt": "$34,090.00",
+    "btoqty": 2.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.05060004",
+    "contid": "D265156",
+    "cnpcn": "9FAS22",
+    "cndtlet": "5/9/2024",
+    "cndescr": "SIGNAL REPLACEMENTS - RTE 17C AND 26, BROOME COUNTY",
+    "btuprice": "$14,900.00",
+    "btxtamt": "$59,600.00",
+    "btoqty": 4.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "$45,762.67",
+    "contractAverageBidRankPrice": "$11,440.67"
+   }
+  ]
+ },
+ {
+  "key": "02",
+  "totalAwardAMT": "$21,333.00",
+  "totalEXTAMT": "$54,162.00",
+  "totalQty": 5.0,
+  "weightedAverage": "$10,832.40",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$8,211.25",
+  "records": [
+   {
+    "item": "680.05060004",
+    "contid": "D265416",
+    "cnpcn": "280655",
+    "cndtlet": "2/27/2025",
+    "cndescr": "TRAFFIC SYSTEMS IMPROVEMENT - Various Locations.",
+    "btuprice": "$10,390.00",
+    "btxtamt": "$10,390.00",
+    "btoqty": 1.0,
+    "cndistr": "02",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.05060004",
+    "contid": "D265114",
+    "cnpcn": "201680",
+    "cndtlet": "3/14/2024",
+    "cndescr": "ROUTE 12 BOONVILLE SAFETY PROJECT",
+    "btuprice": "$10,943.00",
+    "btxtamt": "$43,772.00",
+    "btoqty": 4.0,
+    "cndistr": "02",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "04",
+  "totalAwardAMT": "$5,410.00",
+  "totalEXTAMT": "$129,840.00",
+  "totalQty": 24.0,
+  "weightedAverage": "$5,410.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$7,542.67",
+  "totalsumofbyregion": "$181,024.00",
+  "overallAverageRegionsBidRankPrice": "$8,211.25",
+  "records": [
+   {
+    "item": "680.05060004",
+    "contid": "D265320",
+    "cnpcn": "433209",
+    "cndtlet": "10/24/2024",
+    "cndescr": "Route 332 Corridor High Visibility Signal Safety Enhancement",
+    "btuprice": "$5,410.00",
+    "btxtamt": "$129,840.00",
+    "btoqty": 24.0,
+    "cndistr": "04",
+    "bidRank": 1,
+    "averageBidRankPrice": "$181,024.00",
+    "contractAverageBidRankPrice": "$7,542.67"
+   }
+  ]
+ },
+ {
+  "key": "03",
+  "totalAwardAMT": "$9,700.00",
+  "totalEXTAMT": "$38,800.00",
+  "totalQty": 4.0,
+  "weightedAverage": "$9,700.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$8,993.33",
+  "totalsumofbyregion": "$35,973.33",
+  "overallAverageRegionsBidRankPrice": "$8,211.25",
+  "records": [
+   {
+    "item": "680.05060004",
+    "contid": "D265171",
+    "cnpcn": "380689",
+    "cndtlet": "1/11/2024",
+    "cndescr": "REGIONAL TRAFFIC SIGNAL PROJECT",
+    "btuprice": "$9,700.00",
+    "btxtamt": "$38,800.00",
+    "btoqty": 4.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "$35,973.33",
+    "contractAverageBidRankPrice": "$8,993.33"
+   }
+  ]
+ }
+]
