@@ -5,7 +5,10 @@ is not installed yet; the Windows VM is in use by another drawing set.
 
 ## Install (when the VM is free)
 
-1. Check free space in the VM. MicroStation needs 25 to 42 GB; grow the UTM disk if needed.
+1. Grow the VM disk: 21.1 GB free of 64 GB on 2026-12-09, MicroStation needs 25 to 42 GB. With the VM
+   shut down, resize the qcow2 to about 110 GB in UTM (it stays sparse, so the Mac only spends what is
+   written), then extend C: in Windows; move or delete the recovery partition if it sits after C:.
+   Check the Mac keeps at least 20 GB free.
 2. Make sure Windows 11 ARM is fully updated: MicroStation needs AVX, which Windows on ARM's x64
    emulation (Prism) provides only from the late-2025 cumulative updates on.
 3. Sign in to Bentley Education with the person's Georgia Tech account, confirm the MicroStation
