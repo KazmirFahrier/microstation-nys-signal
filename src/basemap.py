@@ -200,7 +200,8 @@ def signal():
     P = D.POLE_XY
     for n, (x, y) in P.items():
         m.add_blockref("SIG_POLE", (x, y), dxfattribs={"layer": "PR-SIG-POLE"})
-        text(m, n, x + 2.5, y + 2.5, 2.5)
+        # label on the intersection side of the pole, clear of its pullbox
+        text(m, n, x - math.copysign(2.5, x) - (4.5 if x > 0 else 0), y - math.copysign(3.0, y), 2.5)
     H = {"layer": "PR-SIG-HEAD"}
     A = {"layer": "PR-SIG-POLE"}
     # arms and heads; heads face approaching traffic
@@ -233,7 +234,7 @@ def signal():
         m.add_blockref("PED_POST", (x, y), dxfattribs=PD)
         m.add_blockref("PED_HEAD", (x + math.copysign(2, x), y), dxfattribs=PD)
         m.add_blockref("APS", (x, y + math.copysign(1.8, y)), dxfattribs=PD)
-        text(m, n.split()[0], x + math.copysign(3.5, x) - (6 if x < 0 else 0), y - 3, 1.8)
+        text(m, n.split()[0], x + math.copysign(3.5, x) - (6 if x < 0 else 0), y + math.copysign(3.0, y), 1.8)
     # radar detection zones: stop-bar zone 0 to 80 ft behind the stop bar on each approach
     DZ = {"layer": "PR-SIG-DETECT"}
     sx_, sy_ = D.STOP_SR, D.STOP_CR
@@ -246,10 +247,14 @@ def signal():
     # advance radar zones 300 to 400 ft upstream on NY 990 (45 mph dilemma zone)
     m.add_lwpolyline([(-300, -30), (-400, -30), (-400, -6), (-300, -6)], close=True, dxfattribs=DZ)
     m.add_lwpolyline([(300, 30), (400, 30), (400, 6), (300, 6)], close=True, dxfattribs=DZ)
-    text(m, "ADVANCE RADAR ZONE", -395, -36, 2.2)
-    text(m, "ADVANCE RADAR ZONE", 305, 36, 2.2)
+    # labels sit inside the 1" = 20' sheet window; the zones run past the sheet edge
+    text(m, "ADVANCE RADAR ZONE, 300-400 FT WEST", -299, -39.5, 2.2)
+    text(m, "ADVANCE RADAR ZONE, 300-400 FT EAST", 230, 39.5, 2.2)
     for x, y, r in ((x1, y1 + 38, 90), (x2, y2 - 38, 270), (x3 - 30, y3, 180), (x4 + 30, y4, 0)):
         m.add_blockref("RADAR", (x, y), dxfattribs={"layer": "PR-SIG-DETECT", "rotation": r})
+    # advance (dilemma-zone) sensors near the P1 and P2 arm tips, aimed 300 to 400 ft upstream
+    for x, y, r in ((x1, y1 + 43, 90), (x2, y2 - 43, 270)):
+        m.add_blockref("RADAR", (x, y), dxfattribs={"layer": "PR-SIG-DETECT-ADV", "rotation": r})
     # cabinet, service, pullboxes, conduit
     m.add_blockref("CABINET", D.CABINET_XY, dxfattribs={"layer": "PR-SIG-CABINET"})
     m.add_blockref("SERVICE", D.SERVICE_XY, dxfattribs={"layer": "PR-SERVICE"})
@@ -257,7 +262,8 @@ def signal():
     text(m, "120/240 V, 60 A SERVICE, METER PEDESTAL", 76, 72, 2.0)
     for n, p in D.PULLBOXES.items():
         m.add_blockref("PULLBOX", p, dxfattribs={"layer": "PR-PULLBOX"})
-        text(m, n, p[0] + 1.8, p[1] - 3, 1.8)
+        # label on the outside corner, away from the pole
+        text(m, n, p[0] + (2.0 if p[0] > 0 else -2.0 - 0.9 * 1.8 * len(n)), p[1] + math.copysign(2.6, p[1]), 1.8)
     C = {"layer": "PR-CONDUIT-SIG"}
     for a_, b_, n in D.SIG_EDGES:
         m.add_line(D.NODES[a_], D.NODES[b_], dxfattribs=C)
@@ -266,6 +272,7 @@ def signal():
     for ps, pb in D.PEDESTAL_PB.items():
         m.add_line(D.NODES[pb], D.PEDESTALS[ps], dxfattribs=C)
     m.add_line(D.NODES["PB-C"], (D.NODES["PB-C"][0], ROW_SR), dxfattribs=C)
+    m.add_line(D.SERVICE_XY, D.CABINET_XY, dxfattribs=C)      # service pedestal to cabinet, 2 in.
     text(m, "2-3\" RPC", 53, 0, 1.8, rot=90)
     text(m, "2-3\" RPC", -49, 0, 1.8, rot=90)
     text(m, "2-3\" RPC", -6, 67, 1.8)
