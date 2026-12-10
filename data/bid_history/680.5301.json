@@ -1,0 +1,289 @@
+[
+ {
+  "key": "10",
+  "totalAwardAMT": "$1,452.00",
+  "totalEXTAMT": "$80,895.00",
+  "totalQty": 405.0,
+  "weightedAverage": "$199.74",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265809",
+    "cnpcn": "005030",
+    "cndtlet": "9/17/2026",
+    "cndescr": "PIN 0050.30 NY 135 Bridge Replace over I-495",
+    "btuprice": "$177.00",
+    "btxtamt": "$68,145.00",
+    "btoqty": 385.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265812",
+    "cnpcn": "0SLR26",
+    "cndtlet": "7/30/2026",
+    "cndescr": "TRAFFIC SIGNAL REQUIREMENTS CONTRACT 44",
+    "btuprice": "$525.00",
+    "btxtamt": "$5,250.00",
+    "btoqty": 10.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265556",
+    "cnpcn": "0SLR25",
+    "cndtlet": "9/11/2025",
+    "cndescr": "TRAFFIC SIGNAL REQUIREMENTS CONTRACT",
+    "btuprice": "$750.00",
+    "btxtamt": "$7,500.00",
+    "btoqty": 10.0,
+    "cndistr": "10",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "05",
+  "totalAwardAMT": "$88.00",
+  "totalEXTAMT": "$11,000.00",
+  "totalQty": 125.0,
+  "weightedAverage": "$88.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265847",
+    "cnpcn": "581500",
+    "cndtlet": "9/17/2026",
+    "cndescr": "Signal Requirements; SFY 26/27, 27/28, 28/29",
+    "btuprice": "$88.00",
+    "btxtamt": "$11,000.00",
+    "btoqty": 125.0,
+    "cndistr": "05",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "02",
+  "totalAwardAMT": "$137.64",
+  "totalEXTAMT": "$45,283.56",
+  "totalQty": 329.0,
+  "weightedAverage": "$137.64",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$150.21",
+  "totalsumofbyregion": "$49,420.19",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265768",
+    "cnpcn": "204707",
+    "cndtlet": "6/25/2026",
+    "cndescr": "BRIDGE PROJECT - North Genesee Street Gateway, City of Utica",
+    "btuprice": "$137.64",
+    "btxtamt": "$45,283.56",
+    "btoqty": 329.0,
+    "cndistr": "02",
+    "bidRank": 1,
+    "averageBidRankPrice": "$49,420.19",
+    "contractAverageBidRankPrice": "$150.21"
+   }
+  ]
+ },
+ {
+  "key": "04",
+  "totalAwardAMT": "$412.00",
+  "totalEXTAMT": "$216,304.00",
+  "totalQty": 2135.0,
+  "weightedAverage": "$101.31",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$98.19",
+  "totalsumofbyregion": "$202,277.33",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265755",
+    "cnpcn": "401450",
+    "cndtlet": "4/9/2026",
+    "cndescr": "Route 14 from Route 31 to Former Village of Lyons North Line",
+    "btuprice": "$100.00",
+    "btxtamt": "$40,200.00",
+    "btoqty": 402.0,
+    "cndistr": "04",
+    "bidRank": 1,
+    "averageBidRankPrice": "$37,788.00",
+    "contractAverageBidRankPrice": "$94.00"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265634",
+    "cnpcn": "401553",
+    "cndtlet": "1/8/2026",
+    "cndescr": "PAVEMENT RESURFACING & SIGNAL IMPROVEMENTS - Route 15",
+    "btuprice": "$110.00",
+    "btxtamt": "$93,610.00",
+    "btoqty": 851.0,
+    "cndistr": "04",
+    "bidRank": 1,
+    "averageBidRankPrice": "$80,561.33",
+    "contractAverageBidRankPrice": "$94.67"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265627",
+    "cnpcn": "428613",
+    "cndtlet": "1/8/2026",
+    "cndescr": "PAVEMENT RESURFACING - NYS Route 286",
+    "btuprice": "$92.00",
+    "btxtamt": "$74,244.00",
+    "btoqty": 807.0,
+    "cndistr": "04",
+    "bidRank": 1,
+    "averageBidRankPrice": "$83,928.00",
+    "contractAverageBidRankPrice": "$104.00"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265512",
+    "cnpcn": "403371",
+    "cndtlet": "10/23/2025",
+    "cndescr": "Bridge Replacement Project NY-33A Over The Erie Canal",
+    "btuprice": "$110.00",
+    "btxtamt": "$8,250.00",
+    "btoqty": 75.0,
+    "cndistr": "04",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "09",
+  "totalAwardAMT": "$328.36",
+  "totalEXTAMT": "$61,857.20",
+  "totalQty": 610.0,
+  "weightedAverage": "$101.41",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$163.33",
+  "totalsumofbyregion": "$19,600.00",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265744",
+    "cnpcn": "935854",
+    "cndtlet": "3/26/2026",
+    "cndescr": "PAVEMENT MAINTENANCE - Various Locations.",
+    "btuprice": "$110.00",
+    "btxtamt": "$24,200.00",
+    "btoqty": 220.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265736",
+    "cnpcn": "906797",
+    "cndtlet": "3/12/2026",
+    "cndescr": "I86 CRACK & SEAT, OWEGO TO APALACHIN",
+    "btuprice": "$76.36",
+    "btxtamt": "$20,617.20",
+    "btoqty": 270.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.5301",
+    "contid": "D265682",
+    "cnpcn": "950129",
+    "cndtlet": "2/5/2026",
+    "cndescr": "HIGHWAY MILL & FILL - I-81 Exit 13B to 21",
+    "btuprice": "$142.00",
+    "btxtamt": "$17,040.00",
+    "btoqty": 120.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "$19,600.00",
+    "contractAverageBidRankPrice": "$163.33"
+   }
+  ]
+ },
+ {
+  "key": "07",
+  "totalAwardAMT": "$143.91",
+  "totalEXTAMT": "$118,725.75",
+  "totalQty": 825.0,
+  "weightedAverage": "$143.91",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265645",
+    "cnpcn": "780750",
+    "cndtlet": "12/4/2025",
+    "cndescr": "SIGNAL IMPROVEMENTS PROJECT 2026-2027",
+    "btuprice": "$143.91",
+    "btxtamt": "$118,725.75",
+    "btoqty": 825.0,
+    "cndistr": "07",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "03",
+  "totalAwardAMT": "$103.50",
+  "totalEXTAMT": "$62,307.00",
+  "totalQty": 602.0,
+  "weightedAverage": "$103.50",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$110.17",
+  "totalsumofbyregion": "$66,320.33",
+  "overallAverageRegionsBidRankPrice": "$108.52",
+  "records": [
+   {
+    "item": "680.5301",
+    "contid": "D265574",
+    "cnpcn": "380725",
+    "cndtlet": "9/25/2025",
+    "cndescr": "Regional Signal Project",
+    "btuprice": "$103.50",
+    "btxtamt": "$62,307.00",
+    "btoqty": 602.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "$66,320.33",
+    "contractAverageBidRankPrice": "$110.17"
+   }
+  ]
+ }
+]

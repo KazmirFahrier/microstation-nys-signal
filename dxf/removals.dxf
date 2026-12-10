@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.9342939816
+2461385.042685185
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.9342939816
+2461385.042685185
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-101
+11F
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{E87318CF-A32F-4FF3-9B86-FA350F3F7962}
+{9347D026-C13E-4033-BC3E-0893AC350CC0}
   9
 $VERSIONGUID
   2
-{6BE60BE8-4BFD-4879-809D-8008A9B9F92F}
+{6C9A4C16-1991-4480-AFA6-180FCFB6B474}
   9
 $EXTNAMES
 290
@@ -2237,7 +2237,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-20
+27
   0
 LAYER
   5
@@ -2419,11 +2419,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-RM-SIGNAL
+EX-SIDEWALK
  70
 0
  62
-1
+8
   6
 CONTINUOUS
 370
@@ -2443,11 +2443,59 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-RM-LOOP
+EX-UTIL
+ 70
+0
+ 62
+8
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+91
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+RM-SIGNAL
  70
 0
  62
 1
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+92
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+AB-LOOP
+ 70
+0
+ 62
+8
   6
 DASHED
 370
@@ -2459,7 +2507,7 @@ DASHED
   0
 LAYER
   5
-91
+93
 330
 1
 100
@@ -2483,7 +2531,7 @@ CONTINUOUS
   0
 LAYER
   5
-92
+94
 330
 1
 100
@@ -2507,7 +2555,7 @@ CONTINUOUS
   0
 LAYER
   5
-93
+95
 330
 1
 100
@@ -2531,7 +2579,7 @@ CONTINUOUS
   0
 LAYER
   5
-94
+96
 330
 1
 100
@@ -2555,7 +2603,55 @@ DASHED
   0
 LAYER
   5
-95
+97
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-SIG-DETECT-ADV
+ 70
+0
+ 62
+3
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+98
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-SIG-SENSOR
+ 70
+0
+ 62
+3
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+99
 330
 1
 100
@@ -2579,7 +2675,7 @@ CONTINUOUS
   0
 LAYER
   5
-96
+9A
 330
 1
 100
@@ -2603,7 +2699,7 @@ HIDDEN
   0
 LAYER
   5
-97
+9B
 330
 1
 100
@@ -2627,7 +2723,7 @@ CONTINUOUS
   0
 LAYER
   5
-98
+9C
 330
 1
 100
@@ -2651,7 +2747,7 @@ CONTINUOUS
   0
 LAYER
   5
-99
+9D
 330
 1
 100
@@ -2675,7 +2771,7 @@ HIDDEN
   0
 LAYER
   5
-9A
+9E
 330
 1
 100
@@ -2687,7 +2783,7 @@ PR-SERVICE
  70
 0
  62
-30
+5
   6
 CONTINUOUS
 370
@@ -2699,7 +2795,55 @@ CONTINUOUS
   0
 LAYER
   5
-9B
+9F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-CONDUIT-BORE
+ 70
+0
+ 62
+5
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+A0
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-REF-SIG
+ 70
+0
+ 62
+8
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+A1
 330
 1
 100
@@ -2714,6 +2858,30 @@ PR-TEXT
 7
   6
 CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+A2
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-BASELINE
+ 70
+0
+ 62
+7
+  6
+CENTER
 370
 -3
 390
@@ -3521,7 +3689,7 @@ ACAD
   0
 APPID
   5
-FE
+11C
 330
 3
 100
@@ -3535,7 +3703,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-FF
+11D
 330
 3
 100
@@ -5237,7 +5405,7 @@ BLOCK_RECORD
 100
 AcDbSymbolTable
  70
-18
+19
   0
 BLOCK_RECORD
   5
@@ -5341,7 +5509,7 @@ _CLOSEDBLANK
   0
 BLOCK_RECORD
   5
-9C
+A3
 330
 9
 100
@@ -5361,7 +5529,7 @@ SIG_POLE
   0
 BLOCK_RECORD
   5
-A1
+A8
 330
 9
 100
@@ -5381,7 +5549,7 @@ SIG_HEAD_3
   0
 BLOCK_RECORD
   5
-A6
+AD
 330
 9
 100
@@ -5401,7 +5569,7 @@ SIG_HEAD_FYA
   0
 BLOCK_RECORD
   5
-AC
+B3
 330
 9
 100
@@ -5421,7 +5589,7 @@ PED_HEAD
   0
 BLOCK_RECORD
   5
-B1
+B8
 330
 9
 100
@@ -5441,7 +5609,7 @@ APS
   0
 BLOCK_RECORD
   5
-B6
+BD
 330
 9
 100
@@ -5461,7 +5629,7 @@ PED_POST
   0
 BLOCK_RECORD
   5
-BB
+C2
 330
 9
 100
@@ -5481,7 +5649,7 @@ PULLBOX
   0
 BLOCK_RECORD
   5
-C0
+C7
 330
 9
 100
@@ -5501,7 +5669,7 @@ CABINET
   0
 BLOCK_RECORD
   5
-C5
+CC
 330
 9
 100
@@ -5521,7 +5689,7 @@ SERVICE
   0
 BLOCK_RECORD
   5
-CA
+D1
 330
 9
 100
@@ -5541,7 +5709,7 @@ LTG_POLE
   0
 BLOCK_RECORD
   5
-D0
+D7
 330
 9
 100
@@ -5561,7 +5729,7 @@ LUMINAIRE
   0
 BLOCK_RECORD
   5
-D4
+DB
 330
 9
 100
@@ -5581,7 +5749,7 @@ RADAR
   0
 BLOCK_RECORD
   5
-D9
+E0
 330
 9
 100
@@ -5590,6 +5758,26 @@ AcDbSymbolTableRecord
 AcDbBlockTableRecord
   2
 WOOD_POLE
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+E5
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+UTIL_POLE
 340
 0
  70
@@ -5901,9 +6089,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-9D
+A4
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5927,9 +6115,9 @@ SIG_POLE
   0
 CIRCLE
   5
-9F
+A6
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5947,9 +6135,9 @@ AcDbCircle
   0
 CIRCLE
   5
-A0
+A7
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5967,9 +6155,9 @@ AcDbCircle
   0
 ENDBLK
   5
-9E
+A5
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5979,9 +6167,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-A2
+A9
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6005,9 +6193,9 @@ SIG_HEAD_3
   0
 LWPOLYLINE
   5
-A4
+AB
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6037,9 +6225,9 @@ AcDbPolyline
   0
 LINE
   5
-A5
+AC
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6061,9 +6249,9 @@ AcDbLine
   0
 ENDBLK
   5
-A3
+AA
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6073,9 +6261,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-A7
+AE
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6099,9 +6287,9 @@ SIG_HEAD_FYA
   0
 LWPOLYLINE
   5
-A9
+B0
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6131,9 +6319,9 @@ AcDbPolyline
   0
 LINE
   5
-AA
+B1
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6155,9 +6343,9 @@ AcDbLine
   0
 TEXT
   5
-AB
+B2
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6171,7 +6359,7 @@ AcDbText
  30
 0.0
  40
-0.6
+0.8
   1
 FYA
  72
@@ -6189,9 +6377,9 @@ AcDbText
   0
 ENDBLK
   5
-A8
+AF
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6201,9 +6389,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-AD
+B4
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6227,9 +6415,9 @@ PED_HEAD
   0
 LWPOLYLINE
   5
-AF
+B6
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6241,27 +6429,27 @@ AcDbPolyline
  70
 1
  10
--0.8
+-0.75
  20
--0.8
+-0.75
  10
-0.8
+0.75
  20
--0.8
+-0.75
  10
-0.8
+0.75
  20
-0.8
+0.75
  10
--0.8
+-0.75
  20
-0.8
+0.75
   0
 LINE
   5
-B0
+B7
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6269,23 +6457,23 @@ AcDbEntity
 100
 AcDbLine
  10
--0.8
+0.0
  20
--0.8
+0.75
  30
 0.0
  11
-0.8
+0.0
  21
-0.8
+1.5
  31
 0.0
   0
 ENDBLK
   5
-AE
+B5
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6295,9 +6483,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-B2
+B9
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6321,9 +6509,9 @@ APS
   0
 CIRCLE
   5
-B4
+BB
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6341,9 +6529,9 @@ AcDbCircle
   0
 TEXT
   5
-B5
+BC
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6357,7 +6545,7 @@ AcDbText
  30
 0.0
  40
-0.6
+0.7
   1
 A
  72
@@ -6375,9 +6563,9 @@ AcDbText
   0
 ENDBLK
   5
-B3
+BA
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6387,9 +6575,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-B7
+BE
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6413,9 +6601,9 @@ PED_POST
   0
 CIRCLE
   5
-B9
+C0
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6433,9 +6621,9 @@ AcDbCircle
   0
 LINE
   5
-BA
+C1
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6457,9 +6645,9 @@ AcDbLine
   0
 ENDBLK
   5
-B8
+BF
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6469,9 +6657,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-BC
+C3
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6495,9 +6683,9 @@ PULLBOX
   0
 LWPOLYLINE
   5
-BE
+C5
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6527,9 +6715,9 @@ AcDbPolyline
   0
 LINE
   5
-BF
+C6
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6551,9 +6739,9 @@ AcDbLine
   0
 ENDBLK
   5
-BD
+C4
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6563,9 +6751,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C1
+C8
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6589,9 +6777,9 @@ CABINET
   0
 LWPOLYLINE
   5
-C3
+CA
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6621,9 +6809,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C4
+CB
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6653,9 +6841,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-C2
+C9
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6665,9 +6853,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C6
+CD
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6691,9 +6879,9 @@ SERVICE
   0
 LWPOLYLINE
   5
-C8
+CF
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6723,9 +6911,9 @@ AcDbPolyline
   0
 TEXT
   5
-C9
+D0
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6757,9 +6945,9 @@ AcDbText
   0
 ENDBLK
   5
-C7
+CE
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6769,9 +6957,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-CB
+D2
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6795,9 +6983,9 @@ LTG_POLE
   0
 CIRCLE
   5
-CD
+D4
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6815,9 +7003,9 @@ AcDbCircle
   0
 LINE
   5
-CE
+D5
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6839,9 +7027,9 @@ AcDbLine
   0
 LINE
   5
-CF
+D6
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6862,48 +7050,48 @@ AcDbLine
 0.0
   0
 ENDBLK
-  5
-CC
-330
-CA
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-D1
-330
-D0
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-LUMINAIRE
- 70
-0
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-LUMINAIRE
-  1
-
-  0
-LWPOLYLINE
   5
 D3
 330
-D0
+D1
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+D8
+330
+D7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+LUMINAIRE
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+LUMINAIRE
+  1
+
+  0
+LWPOLYLINE
+  5
+DA
+330
+D7
 100
 AcDbEntity
   8
@@ -6933,9 +7121,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-D2
+D9
 330
-D0
+D7
 100
 AcDbEntity
   8
@@ -6945,9 +7133,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-D5
+DC
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -6971,9 +7159,9 @@ RADAR
   0
 LWPOLYLINE
   5
-D7
+DE
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -7003,9 +7191,9 @@ AcDbPolyline
   0
 LINE
   5
-D8
+DF
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -7027,9 +7215,9 @@ AcDbLine
   0
 ENDBLK
   5
-D6
+DD
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -7039,9 +7227,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-DA
+E1
 330
-D9
+E0
 100
 AcDbEntity
   8
@@ -7065,9 +7253,9 @@ WOOD_POLE
   0
 CIRCLE
   5
-DC
+E3
 330
-D9
+E0
 100
 AcDbEntity
   8
@@ -7085,9 +7273,9 @@ AcDbCircle
   0
 CIRCLE
   5
-DD
+E4
 330
-D9
+E0
 100
 AcDbEntity
   8
@@ -7105,9 +7293,115 @@ AcDbCircle
   0
 ENDBLK
   5
-DB
+E2
 330
-D9
+E0
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+E6
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+UTIL_POLE
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+UTIL_POLE
+  1
+
+  0
+CIRCLE
+  5
+E8
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbCircle
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 40
+0.75
+  0
+LINE
+  5
+E9
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+-0.75
+ 20
+0.0
+ 30
+0.0
+ 11
+0.75
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+EA
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+0.0
+ 20
+-0.75
+ 30
+0.0
+ 11
+0.0
+ 21
+0.75
+ 31
+0.0
+  0
+ENDBLK
+  5
+E7
+330
+E5
 100
 AcDbEntity
   8
@@ -7121,175 +7415,39 @@ SECTION
   2
 ENTITIES
   0
-INSERT
+TEXT
   5
-DE
+EB
 330
 17
 100
 AcDbEntity
   8
-RM-SIGNAL
+EX-TEXT
 100
-AcDbBlockReference
-  2
-WOOD_POLE
+AcDbText
  10
--40.0
+-262.0
  20
-48.0
+12.0
  30
 0.0
-  0
-INSERT
-  5
-E0
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbBlockReference
-  2
-WOOD_POLE
- 10
-40.0
- 20
-48.0
- 30
-0.0
-  0
-INSERT
-  5
-E2
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbBlockReference
-  2
-WOOD_POLE
- 10
-40.0
- 20
--48.0
- 30
-0.0
-  0
-INSERT
-  5
-E4
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbBlockReference
-  2
-WOOD_POLE
- 10
--40.0
- 20
--48.0
- 30
-0.0
-  0
-LINE
-  5
-E6
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbLine
- 10
--40.0
- 20
-48.0
- 30
-0.0
+ 40
+3.0
+  1
+NY ROUTE 990
  11
-40.0
+-262.0
  21
--48.0
+12.0
  31
 0.0
+100
+AcDbText
+ 73
+2
   0
-LINE
-  5
-E7
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbLine
- 10
-40.0
- 20
-48.0
- 30
-0.0
- 11
--40.0
- 21
--48.0
- 31
-0.0
-  0
-INSERT
-  5
-E8
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
--10.0
- 20
-6.0
- 30
-0.0
-  0
-INSERT
-  5
-EA
-330
-17
-100
-AcDbEntity
-  8
-RM-SIGNAL
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
-10.0
- 20
--6.0
- 30
-0.0
-  0
-INSERT
+TEXT
   5
 EC
 330
@@ -7297,21 +7455,309 @@ EC
 100
 AcDbEntity
   8
+EX-TEXT
+100
+AcDbText
+ 10
+212.0
+ 20
+-12.0
+ 30
+0.0
+ 40
+3.0
+  1
+NY ROUTE 990
+ 11
+212.0
+ 21
+-12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+ED
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+12.0
+ 20
+102.0
+ 30
+0.0
+ 40
+3.0
+  1
+COUNTY ROAD 47
+ 50
+90.0
+ 11
+12.0
+ 21
+102.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EE
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+-12.0
+ 20
+-150.0
+ 30
+0.0
+ 40
+3.0
+  1
+COUNTY ROAD 47
+ 50
+90.0
+ 11
+-12.0
+ 21
+-150.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EF
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+-262.0
+ 20
+87.8
+ 30
+0.0
+ 40
+3.0
+  1
+EX. ROW
+ 11
+-262.0
+ 21
+87.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+F0
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+212.0
+ 20
+-87.8
+ 30
+0.0
+ 40
+3.0
+  1
+EX. ROW
+ 11
+212.0
+ 21
+-87.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+F1
+330
+17
+100
+AcDbEntity
+  8
 RM-SIGNAL
 100
 AcDbBlockReference
   2
-SIG_HEAD_3
+WOOD_POLE
  10
--6.0
+-40.0
  20
--10.0
+48.0
  30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+F3
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbBlockReference
+  2
+WOOD_POLE
+ 10
+40.0
+ 20
+48.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+F5
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbBlockReference
+  2
+WOOD_POLE
+ 10
+40.0
+ 20
+-48.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+F7
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbBlockReference
+  2
+WOOD_POLE
+ 10
+-40.0
+ 20
+-48.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+LINE
+  5
+F9
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbLine
+ 10
+-40.0
+ 20
+48.0
+ 30
+0.0
+ 11
+40.0
+ 21
+-48.0
+ 31
+0.0
+  0
+LINE
+  5
+FA
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbLine
+ 10
+40.0
+ 20
+48.0
+ 30
+0.0
+ 11
+-40.0
+ 21
+-48.0
+ 31
 0.0
   0
 INSERT
   5
-EE
+FB
 330
 17
 100
@@ -7323,15 +7769,97 @@ AcDbBlockReference
   2
 SIG_HEAD_3
  10
-6.0
- 20
 10.0
+ 20
+-12.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+90.0
   0
 INSERT
   5
-F0
+FD
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbBlockReference
+  2
+SIG_HEAD_3
+ 10
+-10.0
+ 20
+12.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+270.0
+  0
+INSERT
+  5
+FF
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbBlockReference
+  2
+SIG_HEAD_3
+ 10
+10.0
+ 20
+12.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+180.0
+  0
+INSERT
+  5
+101
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbBlockReference
+  2
+SIG_HEAD_3
+ 10
+-10.0
+ 20
+-12.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+103
 330
 17
 100
@@ -7351,13 +7879,13 @@ CABINET
   0
 LWPOLYLINE
   5
-F2
+105
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7383,13 +7911,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F3
+106
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7415,13 +7943,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F4
+107
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7447,13 +7975,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F5
+108
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7479,13 +8007,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F6
+109
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7511,13 +8039,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F7
+10A
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7543,13 +8071,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F8
+10B
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7575,13 +8103,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-F9
+10C
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7607,13 +8135,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FA
+10D
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7639,13 +8167,13 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-FB
+10E
 330
 17
 100
 AcDbEntity
   8
-RM-LOOP
+AB-LOOP
 100
 AcDbPolyline
  90
@@ -7671,7 +8199,7 @@ AcDbPolyline
   0
 TEXT
   5
-FC
+10F
 330
 17
 100
@@ -7681,19 +8209,21 @@ RM-SIGNAL
 100
 AcDbText
  10
-60.0
+-42.400000000000006
  20
-90.0
+48.0
  30
 0.0
  40
-2.5
+2.0
   1
-REMOVE SPAN-WIRE SIGNAL, 4 WOOD POLES,
+EX. WOOD POLE 1
+ 72
+2
  11
-60.0
+-42.400000000000006
  21
-90.0
+48.0
  31
 0.0
 100
@@ -7703,7 +8233,7 @@ AcDbText
   0
 TEXT
   5
-FD
+110
 330
 17
 100
@@ -7713,19 +8243,377 @@ RM-SIGNAL
 100
 AcDbText
  10
-60.0
+42.4
  20
-86.0
+48.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. WOOD POLE 2
+ 11
+42.4
+ 21
+48.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+111
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+42.4
+ 20
+-48.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. WOOD POLE 3
+ 11
+42.4
+ 21
+-48.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+112
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+-42.400000000000006
+ 20
+-48.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. WOOD POLE 4
+ 72
+2
+ 11
+-42.400000000000006
+ 21
+-48.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+113
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+47.4
+ 20
+56.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. CABINET
+ 11
+47.4
+ 21
+56.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+114
+330
+17
+100
+AcDbEntity
+  8
+EX-UTIL
+100
+AcDbText
+ 10
+122.2
+ 20
+75.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. UTILITY POLE TO REMAIN
+ 11
+122.2
+ 21
+75.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+115
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+13.0
+ 20
+12.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. SIGNAL HEAD (TYP.)
+ 11
+13.0
+ 21
+12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+116
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+24.1
+ 20
+31.9
+ 30
+0.0
+ 40
+2.0
+  1
+EX. SPAN AND TETHER WIRE (TYP.)
+ 72
+2
+ 11
+24.1
+ 21
+31.9
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+117
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+-96.5
+ 20
+-24.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. LOOP, ABANDON IN PLACE (TYP.)
+ 72
+2
+ 11
+-96.5
+ 21
+-24.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+118
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+84.0
+ 20
+104.0
  30
 0.0
  40
 2.5
   1
-HEADS, LOOPS AND CABINET (680.79000001)
+REMOVE SPAN-WIRE SIGNAL: 4 WOOD POLES, SPAN AND TETHER WIRES,
  11
-60.0
+84.0
  21
-86.0
+104.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+119
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+84.0
+ 20
+99.5
+ 30
+0.0
+ 40
+2.5
+  1
+4 HEADS, CABINET AND LOOP LEAD-INS (680.79000001)
+ 11
+84.0
+ 21
+99.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+11A
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+-250.0
+ 20
+-52.0
+ 30
+0.0
+ 40
+2.5
+  1
+EX. LOOPS (GRAY, DASHED): ABANDON IN PLACE. REMOVE THE LEAD-IN
+ 11
+-250.0
+ 21
+-52.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+11B
+330
+17
+100
+AcDbEntity
+  8
+RM-SIGNAL
+100
+AcDbText
+ 10
+-250.0
+ 20
+-56.5
+ 30
+0.0
+ 40
+2.5
+  1
+CABLES TO THE EX. CABINET; ABANDON THE EX. LEAD-IN CONDUIT.
+ 11
+-250.0
+ 21
+-56.5
  31
 0.0
 100
@@ -8823,7 +9711,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-100
+11E
   0
 DICTIONARYVAR
   5
@@ -8835,7 +9723,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-10T03:25:23.043055+00:00
+1.4.5 @ 2026-12-10T06:01:28.927951+00:00
   0
 VISUALSTYLE
   5
@@ -15389,7 +16277,7 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-100
+11E
 330
 2D
 100
@@ -15397,7 +16285,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-10T03:25:23.045103+00:00
+1.4.5 @ 2026-12-10T06:01:28.932167+00:00
   0
 ENDSEC
   0

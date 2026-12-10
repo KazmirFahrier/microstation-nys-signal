@@ -493,7 +493,7 @@ $SKPOLY
   9
 $TDCREATE
  40
-2461384.9342939816
+2461385.042685185
   9
 $TDUCREATE
  40
@@ -501,7 +501,7 @@ $TDUCREATE
   9
 $TDUPDATE
  40
-2461384.9342939816
+2461385.042685185
   9
 $TDUUPDATE
  40
@@ -553,7 +553,7 @@ $SPLINESEGS
   9
 $HANDSEED
   5
-184
+1DF
   9
 $SURFTAB1
  70
@@ -933,11 +933,11 @@ $PSTYLEMODE
   9
 $FINGERPRINTGUID
   2
-{C03198EE-34E5-4798-885A-68E2F6C59E83}
+{66D7B09C-49ED-42E2-A349-4E222A93E7B6}
   9
 $VERSIONGUID
   2
-{EAA92A35-D647-4CD4-9C88-56E7489653DA}
+{6A12E807-D441-4E3A-ADC5-F43E73628955}
   9
 $EXTNAMES
 290
@@ -2237,7 +2237,7 @@ LAYER
 100
 AcDbSymbolTable
  70
-20
+27
   0
 LAYER
   5
@@ -2419,11 +2419,11 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-RM-SIGNAL
+EX-SIDEWALK
  70
 0
  62
-1
+8
   6
 CONTINUOUS
 370
@@ -2443,11 +2443,59 @@ AcDbSymbolTableRecord
 100
 AcDbLayerTableRecord
   2
-RM-LOOP
+EX-UTIL
+ 70
+0
+ 62
+8
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+91
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+RM-SIGNAL
  70
 0
  62
 1
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+92
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+AB-LOOP
+ 70
+0
+ 62
+8
   6
 DASHED
 370
@@ -2459,7 +2507,7 @@ DASHED
   0
 LAYER
   5
-91
+93
 330
 1
 100
@@ -2483,7 +2531,7 @@ CONTINUOUS
   0
 LAYER
   5
-92
+94
 330
 1
 100
@@ -2507,7 +2555,7 @@ CONTINUOUS
   0
 LAYER
   5
-93
+95
 330
 1
 100
@@ -2531,7 +2579,7 @@ CONTINUOUS
   0
 LAYER
   5
-94
+96
 330
 1
 100
@@ -2555,7 +2603,55 @@ DASHED
   0
 LAYER
   5
-95
+97
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-SIG-DETECT-ADV
+ 70
+0
+ 62
+3
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+98
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-SIG-SENSOR
+ 70
+0
+ 62
+3
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+99
 330
 1
 100
@@ -2579,7 +2675,7 @@ CONTINUOUS
   0
 LAYER
   5
-96
+9A
 330
 1
 100
@@ -2603,7 +2699,7 @@ HIDDEN
   0
 LAYER
   5
-97
+9B
 330
 1
 100
@@ -2627,7 +2723,7 @@ CONTINUOUS
   0
 LAYER
   5
-98
+9C
 330
 1
 100
@@ -2651,7 +2747,7 @@ CONTINUOUS
   0
 LAYER
   5
-99
+9D
 330
 1
 100
@@ -2675,7 +2771,7 @@ HIDDEN
   0
 LAYER
   5
-9A
+9E
 330
 1
 100
@@ -2687,7 +2783,7 @@ PR-SERVICE
  70
 0
  62
-30
+5
   6
 CONTINUOUS
 370
@@ -2699,7 +2795,55 @@ CONTINUOUS
   0
 LAYER
   5
-9B
+9F
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-CONDUIT-BORE
+ 70
+0
+ 62
+5
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+A0
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-REF-SIG
+ 70
+0
+ 62
+8
+  6
+CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+A1
 330
 1
 100
@@ -2714,6 +2858,30 @@ PR-TEXT
 7
   6
 CONTINUOUS
+370
+-3
+390
+13
+347
+21
+  0
+LAYER
+  5
+A2
+330
+1
+100
+AcDbSymbolTableRecord
+100
+AcDbLayerTableRecord
+  2
+PR-BASELINE
+ 70
+0
+ 62
+7
+  6
+CENTER
 370
 -3
 390
@@ -3521,7 +3689,7 @@ ACAD
   0
 APPID
   5
-181
+1DC
 330
 3
 100
@@ -3535,7 +3703,7 @@ HATCHBACKGROUNDCOLOR
   0
 APPID
   5
-182
+1DD
 330
 3
 100
@@ -5237,7 +5405,7 @@ BLOCK_RECORD
 100
 AcDbSymbolTable
  70
-18
+19
   0
 BLOCK_RECORD
   5
@@ -5341,7 +5509,7 @@ _CLOSEDBLANK
   0
 BLOCK_RECORD
   5
-9C
+A3
 330
 9
 100
@@ -5361,7 +5529,7 @@ SIG_POLE
   0
 BLOCK_RECORD
   5
-A1
+A8
 330
 9
 100
@@ -5381,7 +5549,7 @@ SIG_HEAD_3
   0
 BLOCK_RECORD
   5
-A6
+AD
 330
 9
 100
@@ -5401,7 +5569,7 @@ SIG_HEAD_FYA
   0
 BLOCK_RECORD
   5
-AC
+B3
 330
 9
 100
@@ -5421,7 +5589,7 @@ PED_HEAD
   0
 BLOCK_RECORD
   5
-B1
+B8
 330
 9
 100
@@ -5441,7 +5609,7 @@ APS
   0
 BLOCK_RECORD
   5
-B6
+BD
 330
 9
 100
@@ -5461,7 +5629,7 @@ PED_POST
   0
 BLOCK_RECORD
   5
-BB
+C2
 330
 9
 100
@@ -5481,7 +5649,7 @@ PULLBOX
   0
 BLOCK_RECORD
   5
-C0
+C7
 330
 9
 100
@@ -5501,7 +5669,7 @@ CABINET
   0
 BLOCK_RECORD
   5
-C5
+CC
 330
 9
 100
@@ -5521,7 +5689,7 @@ SERVICE
   0
 BLOCK_RECORD
   5
-CA
+D1
 330
 9
 100
@@ -5541,7 +5709,7 @@ LTG_POLE
   0
 BLOCK_RECORD
   5
-D0
+D7
 330
 9
 100
@@ -5561,7 +5729,7 @@ LUMINAIRE
   0
 BLOCK_RECORD
   5
-D4
+DB
 330
 9
 100
@@ -5581,7 +5749,7 @@ RADAR
   0
 BLOCK_RECORD
   5
-D9
+E0
 330
 9
 100
@@ -5590,6 +5758,26 @@ AcDbSymbolTableRecord
 AcDbBlockTableRecord
   2
 WOOD_POLE
+340
+0
+ 70
+0
+280
+1
+281
+0
+  0
+BLOCK_RECORD
+  5
+E5
+330
+9
+100
+AcDbSymbolTableRecord
+100
+AcDbBlockTableRecord
+  2
+UTIL_POLE
 340
 0
  70
@@ -5901,9 +6089,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-9D
+A4
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5927,9 +6115,9 @@ SIG_POLE
   0
 CIRCLE
   5
-9F
+A6
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5947,9 +6135,9 @@ AcDbCircle
   0
 CIRCLE
   5
-A0
+A7
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5967,9 +6155,9 @@ AcDbCircle
   0
 ENDBLK
   5
-9E
+A5
 330
-9C
+A3
 100
 AcDbEntity
   8
@@ -5979,9 +6167,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-A2
+A9
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6005,9 +6193,9 @@ SIG_HEAD_3
   0
 LWPOLYLINE
   5
-A4
+AB
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6037,9 +6225,9 @@ AcDbPolyline
   0
 LINE
   5
-A5
+AC
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6061,9 +6249,9 @@ AcDbLine
   0
 ENDBLK
   5
-A3
+AA
 330
-A1
+A8
 100
 AcDbEntity
   8
@@ -6073,9 +6261,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-A7
+AE
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6099,9 +6287,9 @@ SIG_HEAD_FYA
   0
 LWPOLYLINE
   5
-A9
+B0
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6131,9 +6319,9 @@ AcDbPolyline
   0
 LINE
   5
-AA
+B1
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6155,9 +6343,9 @@ AcDbLine
   0
 TEXT
   5
-AB
+B2
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6171,7 +6359,7 @@ AcDbText
  30
 0.0
  40
-0.6
+0.8
   1
 FYA
  72
@@ -6189,9 +6377,9 @@ AcDbText
   0
 ENDBLK
   5
-A8
+AF
 330
-A6
+AD
 100
 AcDbEntity
   8
@@ -6201,9 +6389,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-AD
+B4
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6227,9 +6415,9 @@ PED_HEAD
   0
 LWPOLYLINE
   5
-AF
+B6
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6241,27 +6429,27 @@ AcDbPolyline
  70
 1
  10
--0.8
+-0.75
  20
--0.8
+-0.75
  10
-0.8
+0.75
  20
--0.8
+-0.75
  10
-0.8
+0.75
  20
-0.8
+0.75
  10
--0.8
+-0.75
  20
-0.8
+0.75
   0
 LINE
   5
-B0
+B7
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6269,23 +6457,23 @@ AcDbEntity
 100
 AcDbLine
  10
--0.8
+0.0
  20
--0.8
+0.75
  30
 0.0
  11
-0.8
+0.0
  21
-0.8
+1.5
  31
 0.0
   0
 ENDBLK
   5
-AE
+B5
 330
-AC
+B3
 100
 AcDbEntity
   8
@@ -6295,9 +6483,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-B2
+B9
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6321,9 +6509,9 @@ APS
   0
 CIRCLE
   5
-B4
+BB
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6341,9 +6529,9 @@ AcDbCircle
   0
 TEXT
   5
-B5
+BC
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6357,7 +6545,7 @@ AcDbText
  30
 0.0
  40
-0.6
+0.7
   1
 A
  72
@@ -6375,9 +6563,9 @@ AcDbText
   0
 ENDBLK
   5
-B3
+BA
 330
-B1
+B8
 100
 AcDbEntity
   8
@@ -6387,9 +6575,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-B7
+BE
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6413,9 +6601,9 @@ PED_POST
   0
 CIRCLE
   5
-B9
+C0
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6433,9 +6621,9 @@ AcDbCircle
   0
 LINE
   5
-BA
+C1
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6457,9 +6645,9 @@ AcDbLine
   0
 ENDBLK
   5
-B8
+BF
 330
-B6
+BD
 100
 AcDbEntity
   8
@@ -6469,9 +6657,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-BC
+C3
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6495,9 +6683,9 @@ PULLBOX
   0
 LWPOLYLINE
   5
-BE
+C5
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6527,9 +6715,9 @@ AcDbPolyline
   0
 LINE
   5
-BF
+C6
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6551,9 +6739,9 @@ AcDbLine
   0
 ENDBLK
   5
-BD
+C4
 330
-BB
+C2
 100
 AcDbEntity
   8
@@ -6563,9 +6751,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C1
+C8
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6589,9 +6777,9 @@ CABINET
   0
 LWPOLYLINE
   5
-C3
+CA
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6621,9 +6809,9 @@ AcDbPolyline
   0
 LWPOLYLINE
   5
-C4
+CB
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6653,9 +6841,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-C2
+C9
 330
-C0
+C7
 100
 AcDbEntity
   8
@@ -6665,9 +6853,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-C6
+CD
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6691,9 +6879,9 @@ SERVICE
   0
 LWPOLYLINE
   5
-C8
+CF
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6723,9 +6911,9 @@ AcDbPolyline
   0
 TEXT
   5
-C9
+D0
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6757,9 +6945,9 @@ AcDbText
   0
 ENDBLK
   5
-C7
+CE
 330
-C5
+CC
 100
 AcDbEntity
   8
@@ -6769,9 +6957,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-CB
+D2
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6795,9 +6983,9 @@ LTG_POLE
   0
 CIRCLE
   5
-CD
+D4
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6815,9 +7003,9 @@ AcDbCircle
   0
 LINE
   5
-CE
+D5
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6839,9 +7027,9 @@ AcDbLine
   0
 LINE
   5
-CF
+D6
 330
-CA
+D1
 100
 AcDbEntity
   8
@@ -6862,48 +7050,48 @@ AcDbLine
 0.0
   0
 ENDBLK
-  5
-CC
-330
-CA
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockEnd
-  0
-BLOCK
-  5
-D1
-330
-D0
-100
-AcDbEntity
-  8
-0
-100
-AcDbBlockBegin
-  2
-LUMINAIRE
- 70
-0
- 10
-0.0
- 20
-0.0
- 30
-0.0
-  3
-LUMINAIRE
-  1
-
-  0
-LWPOLYLINE
   5
 D3
 330
-D0
+D1
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+D8
+330
+D7
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+LUMINAIRE
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+LUMINAIRE
+  1
+
+  0
+LWPOLYLINE
+  5
+DA
+330
+D7
 100
 AcDbEntity
   8
@@ -6933,9 +7121,9 @@ AcDbPolyline
   0
 ENDBLK
   5
-D2
+D9
 330
-D0
+D7
 100
 AcDbEntity
   8
@@ -6945,9 +7133,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-D5
+DC
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -6971,9 +7159,9 @@ RADAR
   0
 LWPOLYLINE
   5
-D7
+DE
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -7003,9 +7191,9 @@ AcDbPolyline
   0
 LINE
   5
-D8
+DF
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -7027,9 +7215,9 @@ AcDbLine
   0
 ENDBLK
   5
-D6
+DD
 330
-D4
+DB
 100
 AcDbEntity
   8
@@ -7039,9 +7227,9 @@ AcDbBlockEnd
   0
 BLOCK
   5
-DA
+E1
 330
-D9
+E0
 100
 AcDbEntity
   8
@@ -7065,9 +7253,9 @@ WOOD_POLE
   0
 CIRCLE
   5
-DC
+E3
 330
-D9
+E0
 100
 AcDbEntity
   8
@@ -7085,9 +7273,9 @@ AcDbCircle
   0
 CIRCLE
   5
-DD
+E4
 330
-D9
+E0
 100
 AcDbEntity
   8
@@ -7105,9 +7293,115 @@ AcDbCircle
   0
 ENDBLK
   5
-DB
+E2
 330
-D9
+E0
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockEnd
+  0
+BLOCK
+  5
+E6
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbBlockBegin
+  2
+UTIL_POLE
+ 70
+0
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+  3
+UTIL_POLE
+  1
+
+  0
+CIRCLE
+  5
+E8
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbCircle
+ 10
+0.0
+ 20
+0.0
+ 30
+0.0
+ 40
+0.75
+  0
+LINE
+  5
+E9
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+-0.75
+ 20
+0.0
+ 30
+0.0
+ 11
+0.75
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+EA
+330
+E5
+100
+AcDbEntity
+  8
+0
+100
+AcDbLine
+ 10
+0.0
+ 20
+-0.75
+ 30
+0.0
+ 11
+0.0
+ 21
+0.75
+ 31
+0.0
+  0
+ENDBLK
+  5
+E7
+330
+E5
 100
 AcDbEntity
   8
@@ -7121,9 +7415,205 @@ SECTION
   2
 ENTITIES
   0
+TEXT
+  5
+EB
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+-262.0
+ 20
+12.0
+ 30
+0.0
+ 40
+3.0
+  1
+NY ROUTE 990
+ 11
+-262.0
+ 21
+12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EC
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+212.0
+ 20
+-12.0
+ 30
+0.0
+ 40
+3.0
+  1
+NY ROUTE 990
+ 11
+212.0
+ 21
+-12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+ED
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+12.0
+ 20
+102.0
+ 30
+0.0
+ 40
+3.0
+  1
+COUNTY ROAD 47
+ 50
+90.0
+ 11
+12.0
+ 21
+102.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EE
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+-12.0
+ 20
+-150.0
+ 30
+0.0
+ 40
+3.0
+  1
+COUNTY ROAD 47
+ 50
+90.0
+ 11
+-12.0
+ 21
+-150.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+EF
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+-262.0
+ 20
+87.8
+ 30
+0.0
+ 40
+3.0
+  1
+EX. ROW
+ 11
+-262.0
+ 21
+87.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+F0
+330
+17
+100
+AcDbEntity
+  8
+EX-TEXT
+100
+AcDbText
+ 10
+212.0
+ 20
+-87.8
+ 30
+0.0
+ 40
+3.0
+  1
+EX. ROW
+ 11
+212.0
+ 21
+-87.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
 INSERT
   5
-DE
+F1
 330
 17
 100
@@ -7140,42 +7630,14 @@ SIG_POLE
 -42.0
  30
 0.0
-  0
-TEXT
-  5
-E0
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-40.0
- 20
--39.0
- 30
-0.0
- 40
-2.5
-  1
-P1
- 11
-40.0
- 21
--39.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 41
+2.0
+ 42
+2.0
   0
 INSERT
   5
-E1
+F3
 330
 17
 100
@@ -7192,42 +7654,14 @@ SIG_POLE
 42.0
  30
 0.0
-  0
-TEXT
-  5
-E3
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--44.5
- 20
-39.0
- 30
-0.0
- 40
-2.5
-  1
-P2
- 11
--44.5
- 21
-39.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 41
+2.0
+ 42
+2.0
   0
 INSERT
   5
-E4
+F5
 330
 17
 100
@@ -7244,42 +7678,14 @@ SIG_POLE
 61.0
  30
 0.0
-  0
-TEXT
-  5
-E6
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-21.0
- 20
-58.0
- 30
-0.0
- 40
-2.5
-  1
-P3
- 11
-21.0
- 21
-58.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 41
+2.0
+ 42
+2.0
   0
 INSERT
   5
-E7
+F7
 330
 17
 100
@@ -7296,42 +7702,14 @@ SIG_POLE
 -61.0
  30
 0.0
-  0
-TEXT
-  5
-E9
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--25.5
- 20
--58.0
- 30
-0.0
- 40
-2.5
-  1
-P4
- 11
--25.5
- 21
--58.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 41
+2.0
+ 42
+2.0
   0
 LINE
   5
-EA
+F9
 330
 17
 100
@@ -7349,175 +7727,13 @@ AcDbLine
  11
 47.0
  21
-3.0
+-2.6
  31
 0.0
-  0
-INSERT
-  5
-EB
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_FYA
- 10
-47.0
- 20
-0.0
- 30
-0.0
- 50
-90.0
-  0
-TEXT
-  5
-ED
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-50.0
- 20
-0.0
- 30
-0.0
- 40
-2.0
-  1
-1
- 11
-50.0
- 21
-0.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-EE
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
-47.0
- 20
--12.0
- 30
-0.0
- 50
-90.0
-  0
-TEXT
-  5
-F0
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-50.0
- 20
--12.0
- 30
-0.0
- 40
-2.0
-  1
-2
- 11
-50.0
- 21
--12.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-F1
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
-47.0
- 20
--24.0
- 30
-0.0
- 50
-90.0
-  0
-TEXT
-  5
-F3
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-50.0
- 20
--24.0
- 30
-0.0
- 40
-2.0
-  1
-3
- 11
-50.0
- 21
--24.0
- 31
-0.0
-100
-AcDbText
- 73
-2
   0
 LINE
   5
-F4
+FA
 330
 17
 100
@@ -7535,175 +7751,13 @@ AcDbLine
  11
 -47.0
  21
--3.0
+2.6
  31
 0.0
-  0
-INSERT
-  5
-F5
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_FYA
- 10
--47.0
- 20
-0.0
- 30
-0.0
- 50
-270.0
-  0
-TEXT
-  5
-F7
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--53.0
- 20
-0.0
- 30
-0.0
- 40
-2.0
-  1
-4
- 11
--53.0
- 21
-0.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-F8
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
--47.0
- 20
-12.0
- 30
-0.0
- 50
-270.0
-  0
-TEXT
-  5
-FA
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--53.0
- 20
-12.0
- 30
-0.0
- 40
-2.0
-  1
-5
- 11
--53.0
- 21
-12.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-FB
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
--47.0
- 20
-24.0
- 30
-0.0
- 50
-270.0
-  0
-TEXT
-  5
-FD
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--53.0
- 20
-24.0
- 30
-0.0
- 40
-2.0
-  1
-6
- 11
--53.0
- 21
-24.0
- 31
-0.0
-100
-AcDbText
- 73
-2
   0
 LINE
   5
-FE
+FB
 330
 17
 100
@@ -7725,117 +7779,9 @@ AcDbLine
  31
 0.0
   0
-INSERT
-  5
-FF
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
-6.0
- 20
-61.0
- 30
-0.0
- 50
-180.0
-  0
-TEXT
-  5
-101
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-5.0
- 20
-64.5
- 30
-0.0
- 40
-2.0
-  1
-7
- 11
-5.0
- 21
-64.5
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-102
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-HEAD
-100
-AcDbBlockReference
-  2
-SIG_HEAD_3
- 10
-12.0
- 20
-61.0
- 30
-0.0
- 50
-180.0
-  0
-TEXT
-  5
-104
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-11.0
- 20
-64.5
- 30
-0.0
- 40
-2.0
-  1
-8
- 11
-11.0
- 21
-64.5
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
 LINE
   5
-105
+FC
 330
 17
 100
@@ -7859,7 +7805,33 @@ AcDbLine
   0
 INSERT
   5
-106
+FD
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-HEAD
+100
+AcDbBlockReference
+  2
+SIG_HEAD_FYA
+ 10
+47.0
+ 20
+0.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+90.0
+  0
+INSERT
+  5
+FF
 330
 17
 100
@@ -7871,43 +7843,121 @@ AcDbBlockReference
   2
 SIG_HEAD_3
  10
--6.0
+47.0
  20
--61.0
+-12.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+90.0
   0
-TEXT
+INSERT
   5
-108
+101
 330
 17
 100
 AcDbEntity
   8
-PR-TEXT
+PR-SIG-HEAD
 100
-AcDbText
+AcDbBlockReference
+  2
+SIG_HEAD_3
  10
--7.0
+47.0
  20
--65.5
+-24.0
  30
 0.0
- 40
+ 41
 2.0
-  1
-9
- 11
--7.0
- 21
--65.5
- 31
-0.0
+ 42
+2.0
+ 50
+90.0
+  0
+INSERT
+  5
+103
+330
+17
 100
-AcDbText
- 73
-2
+AcDbEntity
+  8
+PR-SIG-HEAD
+100
+AcDbBlockReference
+  2
+SIG_HEAD_FYA
+ 10
+-47.0
+ 20
+0.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+270.0
+  0
+INSERT
+  5
+105
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-HEAD
+100
+AcDbBlockReference
+  2
+SIG_HEAD_3
+ 10
+-47.0
+ 20
+12.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+270.0
+  0
+INSERT
+  5
+107
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-HEAD
+100
+AcDbBlockReference
+  2
+SIG_HEAD_3
+ 10
+-47.0
+ 20
+24.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+270.0
   0
 INSERT
   5
@@ -7923,13 +7973,19 @@ AcDbBlockReference
   2
 SIG_HEAD_3
  10
--12.0
+8.0
  20
--61.0
+61.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+180.0
   0
-TEXT
+INSERT
   5
 10B
 330
@@ -7937,887 +7993,81 @@ TEXT
 100
 AcDbEntity
   8
-PR-TEXT
-100
-AcDbText
- 10
--13.0
- 20
--65.5
- 30
-0.0
- 40
-2.0
-  1
-10
- 11
--13.0
- 21
--65.5
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-10C
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
+PR-SIG-HEAD
 100
 AcDbBlockReference
   2
-PED_HEAD
+SIG_HEAD_3
  10
-44.8
- 20
--42.0
- 30
-0.0
-  0
-INSERT
-  5
-10E
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-APS
- 10
-47.0
- 20
--39.8
- 30
-0.0
-  0
-INSERT
-  5
-110
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
--44.8
- 20
-42.0
- 30
-0.0
-  0
-INSERT
-  5
-112
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-APS
- 10
--47.0
- 20
-39.8
- 30
-0.0
-  0
-INSERT
-  5
-114
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
-25.8
+16.0
  20
 61.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+180.0
   0
 INSERT
   5
-116
+10D
 330
 17
 100
 AcDbEntity
   8
-PR-SIG-PED
+PR-SIG-HEAD
 100
 AcDbBlockReference
   2
-APS
+SIG_HEAD_3
  10
-28.0
- 20
-58.8
- 30
-0.0
-  0
-INSERT
-  5
-118
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
--25.8
+-8.0
  20
 -61.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
   0
 INSERT
   5
-11A
+10F
 330
 17
 100
 AcDbEntity
   8
-PR-SIG-PED
+PR-SIG-HEAD
 100
 AcDbBlockReference
   2
-APS
+SIG_HEAD_3
  10
--28.0
+-16.0
  20
--58.8
+-61.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
   0
 INSERT
   5
-11C
+111
 330
 17
 100
 AcDbEntity
   8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_POST
- 10
-25.0
- 20
--68.0
- 30
-0.0
-  0
-INSERT
-  5
-11E
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
-27.0
- 20
--68.0
- 30
-0.0
-  0
-INSERT
-  5
-120
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-APS
- 10
-25.0
- 20
--69.8
- 30
-0.0
-  0
-TEXT
-  5
-122
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-28.5
- 20
--71.0
- 30
-0.0
- 40
-1.8
-  1
-PS1
- 11
-28.5
- 21
--71.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-123
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_POST
- 10
--25.0
- 20
-68.0
- 30
-0.0
-  0
-INSERT
-  5
-125
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
--27.0
- 20
-68.0
- 30
-0.0
-  0
-INSERT
-  5
-127
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-APS
- 10
--25.0
- 20
-69.8
- 30
-0.0
-  0
-TEXT
-  5
-129
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--34.5
- 20
-71.0
- 30
-0.0
- 40
-1.8
-  1
-PS2
- 11
--34.5
- 21
-71.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-12A
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_POST
- 10
-54.0
- 20
-39.0
- 30
-0.0
-  0
-INSERT
-  5
-12C
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
-56.0
- 20
-39.0
- 30
-0.0
-  0
-INSERT
-  5
-12E
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-APS
- 10
-54.0
- 20
-40.8
- 30
-0.0
-  0
-TEXT
-  5
-130
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-57.5
- 20
-42.0
- 30
-0.0
- 40
-1.8
-  1
-PS3
- 11
-57.5
- 21
-42.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-131
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_POST
- 10
--54.0
- 20
--39.0
- 30
-0.0
-  0
-INSERT
-  5
-133
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-PED_HEAD
- 10
--56.0
- 20
--39.0
- 30
-0.0
-  0
-INSERT
-  5
-135
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-PED
-100
-AcDbBlockReference
-  2
-APS
- 10
--54.0
- 20
--40.8
- 30
-0.0
-  0
-TEXT
-  5
-137
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--63.5
- 20
--42.0
- 30
-0.0
- 40
-1.8
-  1
-PS4
- 11
--63.5
- 21
--42.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LWPOLYLINE
-  5
-138
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--63.0
- 20
--30.0
- 10
--143.0
- 20
--30.0
- 10
--143.0
- 20
-6.0
- 10
--63.0
- 20
-6.0
-  0
-LWPOLYLINE
-  5
-139
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-63.0
- 20
-30.0
- 10
-143.0
- 20
-30.0
- 10
-143.0
- 20
--6.0
- 10
-63.0
- 20
--6.0
-  0
-LWPOLYLINE
-  5
-13A
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--6.0
- 20
-77.0
- 10
--6.0
- 20
-157.0
- 10
--18.0
- 20
-157.0
- 10
--18.0
- 20
-77.0
-  0
-LWPOLYLINE
-  5
-13B
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--6.0
- 20
-77.0
- 10
-6.0
- 20
-77.0
- 10
-6.0
- 20
-157.0
- 10
--6.0
- 20
-157.0
-  0
-LWPOLYLINE
-  5
-13C
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-6.0
- 20
--77.0
- 10
-18.0
- 20
--77.0
- 10
-18.0
- 20
--157.0
- 10
-6.0
- 20
--157.0
-  0
-LWPOLYLINE
-  5
-13D
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--6.0
- 20
--77.0
- 10
-6.0
- 20
--77.0
- 10
-6.0
- 20
--157.0
- 10
--6.0
- 20
--157.0
-  0
-LWPOLYLINE
-  5
-13E
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
--300.0
- 20
--30.0
- 10
--400.0
- 20
--30.0
- 10
--400.0
- 20
--6.0
- 10
--300.0
- 20
--6.0
-  0
-LWPOLYLINE
-  5
-13F
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
-100
-AcDbPolyline
- 90
-4
- 70
-1
- 10
-300.0
- 20
-30.0
- 10
-400.0
- 20
-30.0
- 10
-400.0
- 20
-6.0
- 10
-300.0
- 20
-6.0
-  0
-TEXT
-  5
-140
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--299.0
- 20
--39.5
- 30
-0.0
- 40
-2.2
-  1
-ADVANCE RADAR ZONE, 300-400 FT WEST
- 11
--299.0
- 21
--39.5
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-141
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-230.0
- 20
-39.5
- 30
-0.0
- 40
-2.2
-  1
-ADVANCE RADAR ZONE, 300-400 FT EAST
- 11
-230.0
- 21
-39.5
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-142
-330
-17
-100
-AcDbEntity
-  8
-PR-SIG-DETECT
+PR-SIG-SENSOR
 100
 AcDbBlockReference
   2
@@ -8825,21 +8075,25 @@ RADAR
  10
 47.0
  20
--4.0
+-6.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
  50
 90.0
   0
 INSERT
   5
-144
+113
 330
 17
 100
 AcDbEntity
   8
-PR-SIG-DETECT
+PR-SIG-SENSOR
 100
 AcDbBlockReference
   2
@@ -8847,21 +8101,25 @@ RADAR
  10
 -47.0
  20
-4.0
+6.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
  50
 270.0
   0
 INSERT
   5
-146
+115
 330
 17
 100
 AcDbEntity
   8
-PR-SIG-DETECT
+PR-SIG-SENSOR
 100
 AcDbBlockReference
   2
@@ -8872,18 +8130,22 @@ RADAR
 61.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
  50
 180.0
   0
 INSERT
   5
-148
+117
 330
 17
 100
 AcDbEntity
   8
-PR-SIG-DETECT
+PR-SIG-SENSOR
 100
 AcDbBlockReference
   2
@@ -8894,10 +8156,14 @@ RADAR
 -61.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
   0
 INSERT
   5
-14A
+119
 330
 17
 100
@@ -8911,15 +8177,19 @@ RADAR
  10
 47.0
  20
-1.0
+-18.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
  50
 90.0
   0
 INSERT
   5
-14C
+11B
 330
 17
 100
@@ -8933,15 +8203,1537 @@ RADAR
  10
 -47.0
  20
--1.0
+18.0
  30
 0.0
+ 41
+2.0
+ 42
+2.0
  50
 270.0
   0
 INSERT
   5
+11D
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+61.5
+ 20
+-39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+11F
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+61.5
+ 20
+-42.4
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+TEXT
+  5
+121
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+61.5
+ 20
+-42.4
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+61.5
+ 21
+-42.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+122
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+64.3
+ 20
+-39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+124
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+25.0
+ 20
+-75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+126
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+28.4
+ 20
+-75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+-270.0
+  0
+TEXT
+  5
+128
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+28.4
+ 20
+-75.5
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+28.4
+ 21
+-75.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+129
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+25.0
+ 20
+-78.3
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+12B
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+61.5
+ 20
+39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+12D
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+61.5
+ 20
+42.4
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+-180.0
+  0
+TEXT
+  5
+12F
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+61.5
+ 20
+42.4
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+61.5
+ 21
+42.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+130
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+64.3
+ 20
+39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+132
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+25.0
+ 20
+75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+134
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+28.4
+ 20
+75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+-270.0
+  0
+TEXT
+  5
+136
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+28.4
+ 20
+75.5
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+28.4
+ 21
+75.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+137
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+25.0
+ 20
+78.3
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+139
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+-25.0
+ 20
+75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+13B
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+-28.4
+ 20
+75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+-90.0
+  0
+TEXT
+  5
+13D
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+-28.4
+ 20
+75.5
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+-28.4
+ 21
+75.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+13E
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+-25.0
+ 20
+78.3
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+140
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+-61.5
+ 20
+39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+142
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+-61.5
+ 20
+42.4
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+-180.0
+  0
+TEXT
+  5
+144
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+-61.5
+ 20
+42.4
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+-61.5
+ 21
+42.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+145
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+-64.3
+ 20
+39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+147
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+-61.5
+ 20
+-39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+149
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+-61.5
+ 20
+-42.4
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+TEXT
+  5
+14B
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+-61.5
+ 20
+-42.4
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+-61.5
+ 21
+-42.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+14C
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+-64.3
+ 20
+-39.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
 14E
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_POST
+ 10
+-25.0
+ 20
+-75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+150
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+PED_HEAD
+ 10
+-28.4
+ 20
+-75.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+ 50
+-90.0
+  0
+TEXT
+  5
+152
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbText
+ 10
+-28.4
+ 20
+-75.5
+ 30
+0.0
+ 40
+1.6
+  1
+P
+ 72
+1
+ 11
+-28.4
+ 21
+-75.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+153
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-PED
+100
+AcDbBlockReference
+  2
+APS
+ 10
+-25.0
+ 20
+-78.3
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+LWPOLYLINE
+  5
+155
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-63.0
+ 20
+-6.0
+ 10
+-123.0
+ 20
+-6.0
+ 10
+-123.0
+ 20
+6.0
+ 10
+-63.0
+ 20
+6.0
+  0
+LWPOLYLINE
+  5
+156
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-63.0
+ 20
+-30.0
+ 10
+-143.0
+ 20
+-30.0
+ 10
+-143.0
+ 20
+-6.0
+ 10
+-63.0
+ 20
+-6.0
+  0
+LWPOLYLINE
+  5
+157
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+63.0
+ 20
+-6.0
+ 10
+123.0
+ 20
+-6.0
+ 10
+123.0
+ 20
+6.0
+ 10
+63.0
+ 20
+6.0
+  0
+LWPOLYLINE
+  5
+158
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+63.0
+ 20
+6.0
+ 10
+143.0
+ 20
+6.0
+ 10
+143.0
+ 20
+30.0
+ 10
+63.0
+ 20
+30.0
+  0
+LWPOLYLINE
+  5
+159
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-6.0
+ 20
+-77.0
+ 10
+6.0
+ 20
+-77.0
+ 10
+6.0
+ 20
+-157.0
+ 10
+-6.0
+ 20
+-157.0
+  0
+LWPOLYLINE
+  5
+15A
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+6.0
+ 20
+-77.0
+ 10
+18.0
+ 20
+-77.0
+ 10
+18.0
+ 20
+-157.0
+ 10
+6.0
+ 20
+-157.0
+  0
+LWPOLYLINE
+  5
+15B
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-6.0
+ 20
+77.0
+ 10
+6.0
+ 20
+77.0
+ 10
+6.0
+ 20
+157.0
+ 10
+-6.0
+ 20
+157.0
+  0
+LWPOLYLINE
+  5
+15C
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-18.0
+ 20
+77.0
+ 10
+-6.0
+ 20
+77.0
+ 10
+-6.0
+ 20
+157.0
+ 10
+-18.0
+ 20
+157.0
+  0
+LWPOLYLINE
+  5
+15D
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-228.0
+ 20
+-30.0
+ 10
+-428.0
+ 20
+-30.0
+ 10
+-428.0
+ 20
+-6.0
+ 10
+-228.0
+ 20
+-6.0
+  0
+LWPOLYLINE
+  5
+15E
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+228.0
+ 20
+6.0
+ 10
+428.0
+ 20
+6.0
+ 10
+428.0
+ 20
+30.0
+ 10
+228.0
+ 20
+30.0
+  0
+TEXT
+  5
+15F
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-93.0
+ 20
+3.0
+ 30
+0.0
+ 40
+1.8
+  1
+D1
+ 72
+1
+ 11
+-93.0
+ 21
+3.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+160
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-103.0
+ 20
+-12.0
+ 30
+0.0
+ 40
+1.8
+  1
+D2
+ 72
+1
+ 11
+-103.0
+ 21
+-12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+161
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+93.0
+ 20
+3.0
+ 30
+0.0
+ 40
+1.8
+  1
+D3
+ 72
+1
+ 11
+93.0
+ 21
+3.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+162
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+103.0
+ 20
+12.0
+ 30
+0.0
+ 40
+1.8
+  1
+D4
+ 72
+1
+ 11
+103.0
+ 21
+12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+163
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+0.0
+ 20
+-117.0
+ 30
+0.0
+ 40
+1.8
+  1
+D5
+ 72
+1
+ 11
+0.0
+ 21
+-117.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+164
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+12.0
+ 20
+-117.0
+ 30
+0.0
+ 40
+1.8
+  1
+D6
+ 72
+1
+ 11
+12.0
+ 21
+-117.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+165
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+0.0
+ 20
+117.0
+ 30
+0.0
+ 40
+1.8
+  1
+D7
+ 72
+1
+ 11
+0.0
+ 21
+117.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+166
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-12.0
+ 20
+117.0
+ 30
+0.0
+ 40
+1.8
+  1
+D8
+ 72
+1
+ 11
+-12.0
+ 21
+117.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+167
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-308.0
+ 20
+-12.0
+ 30
+0.0
+ 40
+1.8
+  1
+D9: ADVANCE ZONE 165-365 FT (CONTINUES WEST)
+ 11
+-308.0
+ 21
+-12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+168
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+308.0
+ 20
+12.0
+ 30
+0.0
+ 40
+1.8
+  1
+D10: ADVANCE ZONE 165-365 FT (CONTINUES EAST)
+ 72
+2
+ 11
+308.0
+ 21
+12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+INSERT
+  5
+169
 330
 17
 100
@@ -8961,7 +9753,7 @@ CABINET
   0
 INSERT
   5
-150
+16B
 330
 17
 100
@@ -8978,512 +9770,12 @@ SERVICE
 75.0
  30
 0.0
-  0
-TEXT
-  5
-152
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-64.0
- 20
-79.0
- 30
-0.0
- 40
-2.0
-  1
-CONTROLLER CABINET ON CONCRETE BASE
- 11
-64.0
- 21
-79.0
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-TEXT
-  5
-153
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-76.0
- 20
-72.0
- 30
-0.0
- 40
-2.0
-  1
-120/240 V, 60 A SERVICE, METER PEDESTAL
- 11
-76.0
- 21
-72.0
- 31
-0.0
-100
-AcDbText
- 73
-2
+ 41
+1.5
+ 42
+1.5
   0
 INSERT
-  5
-154
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
-60.0
- 20
-68.0
- 30
-0.0
-  0
-TEXT
-  5
-156
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-62.0
- 20
-70.6
- 30
-0.0
- 40
-1.8
-  1
-PB-C
- 11
-62.0
- 21
-70.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-157
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
-51.0
- 20
--46.0
- 30
-0.0
-  0
-TEXT
-  5
-159
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-53.0
- 20
--48.6
- 30
-0.0
- 40
-1.8
-  1
-PB-1
- 11
-53.0
- 21
--48.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-15A
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
--51.0
- 20
-46.0
- 30
-0.0
-  0
-TEXT
-  5
-15C
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--59.480000000000004
- 20
-48.6
- 30
-0.0
- 40
-1.8
-  1
-PB-2
- 11
--59.480000000000004
- 21
-48.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-15D
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
-32.0
- 20
-65.0
- 30
-0.0
-  0
-TEXT
-  5
-15F
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-34.0
- 20
-67.6
- 30
-0.0
- 40
-1.8
-  1
-PB-3
- 11
-34.0
- 21
-67.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-160
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
--32.0
- 20
--65.0
- 30
-0.0
-  0
-TEXT
-  5
-162
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--40.480000000000004
- 20
--67.6
- 30
-0.0
- 40
-1.8
-  1
-PB-4
- 11
--40.480000000000004
- 21
--67.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-163
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
--32.0
- 20
-65.0
- 30
-0.0
-  0
-TEXT
-  5
-165
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--40.480000000000004
- 20
-67.6
- 30
-0.0
- 40
-1.8
-  1
-PB-5
- 11
--40.480000000000004
- 21
-67.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-166
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
-51.0
- 20
-46.0
- 30
-0.0
-  0
-TEXT
-  5
-168
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
-53.0
- 20
-48.6
- 30
-0.0
- 40
-1.8
-  1
-PB-6
- 11
-53.0
- 21
-48.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-INSERT
-  5
-169
-330
-17
-100
-AcDbEntity
-  8
-PR-PULLBOX
-100
-AcDbBlockReference
-  2
-PULLBOX
- 10
--51.0
- 20
--46.0
- 30
-0.0
-  0
-TEXT
-  5
-16B
-330
-17
-100
-AcDbEntity
-  8
-PR-TEXT
-100
-AcDbText
- 10
--59.480000000000004
- 20
--48.6
- 30
-0.0
- 40
-1.8
-  1
-PB-7
- 11
--59.480000000000004
- 21
--48.6
- 31
-0.0
-100
-AcDbText
- 73
-2
-  0
-LINE
-  5
-16C
-330
-17
-100
-AcDbEntity
-  8
-PR-CONDUIT-SIG
-100
-AcDbLine
- 10
-60.0
- 20
-68.0
- 30
-0.0
- 11
-32.0
- 21
-65.0
- 31
-0.0
-  0
-LINE
   5
 16D
 330
@@ -9491,49 +9783,193 @@ LINE
 100
 AcDbEntity
   8
-PR-CONDUIT-SIG
+PR-PULLBOX
 100
-AcDbLine
+AcDbBlockReference
+  2
+PULLBOX
  10
-32.0
+60.0
  20
-65.0
+68.0
  30
 0.0
- 11
--32.0
- 21
-65.0
- 31
-0.0
+ 41
+2.0
+ 42
+2.0
   0
-LINE
+INSERT
   5
-16E
+16F
 330
 17
 100
 AcDbEntity
   8
-PR-CONDUIT-SIG
+PR-PULLBOX
 100
-AcDbLine
+AcDbBlockReference
+  2
+PULLBOX
  10
--32.0
+39.0
  20
-65.0
+-50.5
  30
 0.0
- 11
--51.0
- 21
-46.0
- 31
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+171
+330
+17
+100
+AcDbEntity
+  8
+PR-PULLBOX
+100
+AcDbBlockReference
+  2
+PULLBOX
+ 10
+-39.0
+ 20
+50.5
+ 30
 0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+173
+330
+17
+100
+AcDbEntity
+  8
+PR-PULLBOX
+100
+AcDbBlockReference
+  2
+PULLBOX
+ 10
+33.0
+ 20
+57.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+175
+330
+17
+100
+AcDbEntity
+  8
+PR-PULLBOX
+100
+AcDbBlockReference
+  2
+PULLBOX
+ 10
+-33.0
+ 20
+-65.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+177
+330
+17
+100
+AcDbEntity
+  8
+PR-PULLBOX
+100
+AcDbBlockReference
+  2
+PULLBOX
+ 10
+-33.0
+ 20
+57.0
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+179
+330
+17
+100
+AcDbEntity
+  8
+PR-PULLBOX
+100
+AcDbBlockReference
+  2
+PULLBOX
+ 10
+39.0
+ 20
+50.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
+  0
+INSERT
+  5
+17B
+330
+17
+100
+AcDbEntity
+  8
+PR-PULLBOX
+100
+AcDbBlockReference
+  2
+PULLBOX
+ 10
+-39.0
+ 20
+-50.5
+ 30
+0.0
+ 41
+2.0
+ 42
+2.0
   0
 LINE
   5
-16F
+17D
 330
 17
 100
@@ -9549,15 +9985,15 @@ AcDbLine
  30
 0.0
  11
-51.0
+33.0
  21
-46.0
+57.0
  31
 0.0
   0
 LINE
   5
-170
+17E
 330
 17
 100
@@ -9567,21 +10003,21 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
-51.0
+33.0
  20
-46.0
+57.0
  30
 0.0
  11
-51.0
+-33.0
  21
--46.0
+57.0
  31
 0.0
   0
 LINE
   5
-171
+17F
 330
 17
 100
@@ -9591,21 +10027,21 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
--51.0
+-33.0
  20
-46.0
+57.0
  30
 0.0
  11
--51.0
+-39.0
  21
--46.0
+50.5
  31
 0.0
   0
 LINE
   5
-172
+180
 330
 17
 100
@@ -9615,13 +10051,85 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
--51.0
+60.0
  20
--46.0
+68.0
  30
 0.0
  11
--32.0
+39.0
+ 21
+50.5
+ 31
+0.0
+  0
+LINE
+  5
+181
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+39.0
+ 20
+50.5
+ 30
+0.0
+ 11
+39.0
+ 21
+-50.5
+ 31
+0.0
+  0
+LINE
+  5
+182
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+-39.0
+ 20
+50.5
+ 30
+0.0
+ 11
+-39.0
+ 21
+-50.5
+ 31
+0.0
+  0
+LINE
+  5
+183
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+-39.0
+ 20
+-50.5
+ 30
+0.0
+ 11
+-33.0
  21
 -65.0
  31
@@ -9629,7 +10137,7 @@ AcDbLine
   0
 LINE
   5
-173
+184
 330
 17
 100
@@ -9639,9 +10147,9 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
-51.0
+39.0
  20
--46.0
+-50.5
  30
 0.0
  11
@@ -9653,7 +10161,7 @@ AcDbLine
   0
 LINE
   5
-174
+185
 330
 17
 100
@@ -9663,9 +10171,9 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
--51.0
+-39.0
  20
-46.0
+50.5
  30
 0.0
  11
@@ -9677,7 +10185,7 @@ AcDbLine
   0
 LINE
   5
-175
+186
 330
 17
 100
@@ -9687,9 +10195,9 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
-32.0
+33.0
  20
-65.0
+57.0
  30
 0.0
  11
@@ -9701,7 +10209,7 @@ AcDbLine
   0
 LINE
   5
-176
+187
 330
 17
 100
@@ -9711,7 +10219,7 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
--32.0
+-33.0
  20
 -65.0
  30
@@ -9725,7 +10233,7 @@ AcDbLine
   0
 LINE
   5
-177
+188
 330
 17
 100
@@ -9735,85 +10243,13 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
-51.0
- 20
--46.0
- 30
-0.0
- 11
-25.0
- 21
--68.0
- 31
-0.0
-  0
-LINE
-  5
-178
-330
-17
-100
-AcDbEntity
-  8
-PR-CONDUIT-SIG
-100
-AcDbLine
- 10
--32.0
- 20
-65.0
- 30
-0.0
- 11
--25.0
- 21
-68.0
- 31
-0.0
-  0
-LINE
-  5
-179
-330
-17
-100
-AcDbEntity
-  8
-PR-CONDUIT-SIG
-100
-AcDbLine
- 10
-51.0
- 20
-46.0
- 30
-0.0
- 11
-54.0
- 21
 39.0
- 31
-0.0
-  0
-LINE
-  5
-17A
-330
-17
-100
-AcDbEntity
-  8
-PR-CONDUIT-SIG
-100
-AcDbLine
- 10
--51.0
  20
--46.0
+-50.5
  30
 0.0
  11
--54.0
+61.5
  21
 -39.0
  31
@@ -9821,7 +10257,7 @@ AcDbLine
   0
 LINE
   5
-17B
+189
 330
 17
 100
@@ -9831,21 +10267,21 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
-60.0
+39.0
  20
-68.0
+-50.5
  30
 0.0
  11
-60.0
+25.0
  21
-85.0
+-75.5
  31
 0.0
   0
 LINE
   5
-17C
+18A
 330
 17
 100
@@ -9855,21 +10291,333 @@ PR-CONDUIT-SIG
 100
 AcDbLine
  10
-72.0
+39.0
  20
-75.0
+50.5
+ 30
+0.0
+ 11
+61.5
+ 21
+39.0
+ 31
+0.0
+  0
+LINE
+  5
+18B
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+33.0
+ 20
+57.0
+ 30
+0.0
+ 11
+25.0
+ 21
+75.5
+ 31
+0.0
+  0
+LINE
+  5
+18C
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+-33.0
+ 20
+57.0
+ 30
+0.0
+ 11
+-25.0
+ 21
+75.5
+ 31
+0.0
+  0
+LINE
+  5
+18D
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+-39.0
+ 20
+50.5
+ 30
+0.0
+ 11
+-61.5
+ 21
+39.0
+ 31
+0.0
+  0
+LINE
+  5
+18E
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+-39.0
+ 20
+-50.5
+ 30
+0.0
+ 11
+-61.5
+ 21
+-39.0
+ 31
+0.0
+  0
+LINE
+  5
+18F
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+-33.0
+ 20
+-65.0
+ 30
+0.0
+ 11
+-25.0
+ 21
+-75.5
+ 31
+0.0
+  0
+LINE
+  5
+190
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+60.0
+ 20
+73.5
  30
 0.0
  11
 60.0
  21
+68.0
+ 31
+0.0
+  0
+LINE
+  5
+191
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+61.5
+ 20
+76.5
+ 30
+0.0
+ 11
+75.0
+ 21
+90.0
+ 31
+0.0
+  0
+LINE
+  5
+192
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-SIG
+100
+AcDbLine
+ 10
+70.5
+ 20
+75.0
+ 30
+0.0
+ 11
+62.5
+ 21
+75.0
+ 31
+0.0
+  0
+LWPOLYLINE
+  5
+193
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-BORE
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+40.5
+ 20
+49.0
+ 10
+40.5
+ 20
+-49.0
+ 10
+37.5
+ 20
+-49.0
+ 10
+37.5
+ 20
+49.0
+  0
+LWPOLYLINE
+  5
+194
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-BORE
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+-37.5
+ 20
+49.0
+ 10
+-37.5
+ 20
+-49.0
+ 10
+-40.5
+ 20
+-49.0
+ 10
+-40.5
+ 20
+49.0
+  0
+LWPOLYLINE
+  5
+195
+330
+17
+100
+AcDbEntity
+  8
+PR-CONDUIT-BORE
+100
+AcDbPolyline
+ 90
+4
+ 70
+1
+ 10
+30.8
+ 20
+55.5
+ 10
+-30.8
+ 20
+55.5
+ 10
+-30.8
+ 20
+58.5
+ 10
+30.8
+ 20
+58.5
+  0
+LINE
+  5
+196
+330
+17
+100
+AcDbEntity
+  8
+EX-UTIL
+100
+AcDbLine
+ 10
+118.5
+ 20
+75.0
+ 30
+0.0
+ 11
+73.5
+ 21
 75.0
  31
 0.0
   0
 TEXT
   5
-17D
+197
 330
 17
 100
@@ -9879,21 +10627,21 @@ PR-TEXT
 100
 AcDbText
  10
-53.0
+35.4
  20
-0.0
+2.5
  30
 0.0
  40
 1.8
   1
-2-3" RPC
+(2) 3 IN. RPC, TRENCHLESS
  50
 90.0
  11
-53.0
+35.4
  21
-0.0
+2.5
  31
 0.0
 100
@@ -9903,7 +10651,7 @@ AcDbText
   0
 TEXT
   5
-17E
+198
 330
 17
 100
@@ -9913,21 +10661,21 @@ PR-TEXT
 100
 AcDbText
  10
--49.0
+-35.4
  20
-0.0
+2.5
  30
 0.0
  40
 1.8
   1
-2-3" RPC
+(2) 3 IN. RPC, TRENCHLESS
  50
 90.0
  11
--49.0
+-35.4
  21
-0.0
+2.5
  31
 0.0
 100
@@ -9937,7 +10685,7 @@ AcDbText
   0
 TEXT
   5
-17F
+199
 330
 17
 100
@@ -9947,19 +10695,437 @@ PR-TEXT
 100
 AcDbText
  10
--6.0
+-16.0
  20
-67.0
+53.4
  30
 0.0
  40
 1.8
   1
-2-3" RPC
+(2) 3 IN. RPC, TRENCHLESS
  11
--6.0
+-16.0
  21
-67.0
+53.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+LINE
+  5
+19A
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-306.0
+ 20
+0.0
+ 30
+0.0
+ 11
+-48.8
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+19B
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-43.4
+ 20
+0.0
+ 30
+0.0
+ 11
+43.4
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+19C
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+48.8
+ 20
+0.0
+ 30
+0.0
+ 11
+306.0
+ 21
+0.0
+ 31
+0.0
+  0
+LINE
+  5
+19D
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-300.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+-300.0
+ 21
+1.6
+ 31
+0.0
+  0
+LINE
+  5
+19E
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-250.0
+ 20
+-0.96
+ 30
+0.0
+ 11
+-250.0
+ 21
+0.96
+ 31
+0.0
+  0
+LINE
+  5
+19F
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-200.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+-200.0
+ 21
+1.6
+ 31
+0.0
+  0
+LINE
+  5
+1A0
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-150.0
+ 20
+-0.96
+ 30
+0.0
+ 11
+-150.0
+ 21
+0.96
+ 31
+0.0
+  0
+LINE
+  5
+1A1
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-100.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+-100.0
+ 21
+1.6
+ 31
+0.0
+  0
+LINE
+  5
+1A2
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+-50.0
+ 20
+-0.96
+ 30
+0.0
+ 11
+-50.0
+ 21
+0.96
+ 31
+0.0
+  0
+LINE
+  5
+1A3
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+0.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+0.0
+ 21
+1.6
+ 31
+0.0
+  0
+LINE
+  5
+1A4
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+50.0
+ 20
+-0.96
+ 30
+0.0
+ 11
+50.0
+ 21
+0.96
+ 31
+0.0
+  0
+LINE
+  5
+1A5
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+100.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+100.0
+ 21
+1.6
+ 31
+0.0
+  0
+LINE
+  5
+1A6
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+150.0
+ 20
+-0.96
+ 30
+0.0
+ 11
+150.0
+ 21
+0.96
+ 31
+0.0
+  0
+LINE
+  5
+1A7
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+200.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+200.0
+ 21
+1.6
+ 31
+0.0
+  0
+LINE
+  5
+1A8
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+250.0
+ 20
+-0.96
+ 30
+0.0
+ 11
+250.0
+ 21
+0.96
+ 31
+0.0
+  0
+LINE
+  5
+1A9
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbLine
+ 10
+300.0
+ 20
+-1.6
+ 30
+0.0
+ 11
+300.0
+ 21
+1.6
+ 31
+0.0
+  0
+TEXT
+  5
+1AA
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+-300.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+7+00
+ 72
+1
+ 11
+-300.0
+ 21
+-3.0999999999999996
  31
 0.0
 100
@@ -9969,7 +11135,245 @@ AcDbText
   0
 TEXT
   5
-180
+1AB
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+-200.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+8+00
+ 72
+1
+ 11
+-200.0
+ 21
+-3.0999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1AC
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+-100.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+9+00
+ 72
+1
+ 11
+-100.0
+ 21
+-3.0999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1AD
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+0.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+10+00
+ 72
+1
+ 11
+0.0
+ 21
+-3.0999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1AE
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+100.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+11+00
+ 72
+1
+ 11
+100.0
+ 21
+-3.0999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1AF
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+200.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+12+00
+ 72
+1
+ 11
+200.0
+ 21
+-3.0999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B0
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+300.0
+ 20
+-3.0999999999999996
+ 30
+0.0
+ 40
+1.8
+  1
+13+00
+ 72
+1
+ 11
+300.0
+ 21
+-3.0999999999999996
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B1
+330
+17
+100
+AcDbEntity
+  8
+PR-BASELINE
+100
+AcDbText
+ 10
+150.0
+ 20
+2.8
+ 30
+0.0
+ 40
+1.8
+  1
+NY 990 BASELINE
+ 72
+1
+ 11
+150.0
+ 21
+2.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B2
 330
 17
 100
@@ -9979,19 +11383,1383 @@ PR-TEXT
 100
 AcDbText
  10
-62.0
+47.0
  20
-83.0
+4.0
+ 30
+0.0
+ 40
+2.0
+  1
+1
+ 72
+1
+ 11
+47.0
+ 21
+4.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B3
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+49.4
+ 20
+-12.0
+ 30
+0.0
+ 40
+2.0
+  1
+2
+ 11
+49.4
+ 21
+-12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B4
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+49.4
+ 20
+-24.0
+ 30
+0.0
+ 40
+2.0
+  1
+3
+ 11
+49.4
+ 21
+-24.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B5
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-47.0
+ 20
+-4.0
+ 30
+0.0
+ 40
+2.0
+  1
+4
+ 72
+1
+ 11
+-47.0
+ 21
+-4.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B6
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-49.4
+ 20
+12.0
+ 30
+0.0
+ 40
+2.0
+  1
+5
+ 72
+2
+ 11
+-49.4
+ 21
+12.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B7
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-49.4
+ 20
+24.0
+ 30
+0.0
+ 40
+2.0
+  1
+6
+ 72
+2
+ 11
+-49.4
+ 21
+24.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B8
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+8.0
+ 20
+65.0
+ 30
+0.0
+ 40
+2.0
+  1
+7
+ 72
+1
+ 11
+8.0
+ 21
+65.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1B9
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+16.0
+ 20
+65.0
+ 30
+0.0
+ 40
+2.0
+  1
+8
+ 72
+1
+ 11
+16.0
+ 21
+65.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1BA
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-8.0
+ 20
+-65.0
+ 30
+0.0
+ 40
+2.0
+  1
+9
+ 72
+1
+ 11
+-8.0
+ 21
+-65.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1BB
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-16.0
+ 20
+-65.0
+ 30
+0.0
+ 40
+2.0
+  1
+10
+ 72
+1
+ 11
+-16.0
+ 21
+-65.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1BC
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+49.4
+ 20
+-6.0
  30
 0.0
  40
 1.8
   1
-SPARE 2" RPC (COMM.)
+S1
  11
-62.0
+49.4
  21
-83.0
+-6.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1BD
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-49.4
+ 20
+6.0
+ 30
+0.0
+ 40
+1.8
+  1
+S2
+ 72
+2
+ 11
+-49.4
+ 21
+6.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1BE
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-2.0
+ 20
+64.3
+ 30
+0.0
+ 40
+1.8
+  1
+S3
+ 72
+1
+ 11
+-2.0
+ 21
+64.3
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1BF
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+2.0
+ 20
+-64.3
+ 30
+0.0
+ 40
+1.8
+  1
+S4
+ 72
+1
+ 11
+2.0
+ 21
+-64.3
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C0
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+49.4
+ 20
+-18.0
+ 30
+0.0
+ 40
+1.8
+  1
+A1
+ 11
+49.4
+ 21
+-18.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C1
+330
+17
+100
+AcDbEntity
+  8
+PR-SIG-DETECT
+100
+AcDbText
+ 10
+-49.4
+ 20
+18.0
+ 30
+0.0
+ 40
+1.8
+  1
+A2
+ 72
+2
+ 11
+-49.4
+ 21
+18.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C2
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+50.675
+ 20
+-46.925
+ 30
+0.0
+ 40
+2.5
+  1
+P1
+ 11
+50.675
+ 21
+-46.925
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C3
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-50.675
+ 20
+46.925
+ 30
+0.0
+ 40
+2.5
+  1
+P2
+ 72
+2
+ 11
+-50.675
+ 21
+46.925
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C4
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+32.9
+ 20
+61.0
+ 30
+0.0
+ 40
+2.5
+  1
+P3
+ 11
+32.9
+ 21
+61.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C5
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-28.0
+ 20
+-56.35
+ 30
+0.0
+ 40
+2.5
+  1
+P4
+ 72
+1
+ 11
+-28.0
+ 21
+-56.35
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C6
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+65.9
+ 20
+-40.6
+ 30
+0.0
+ 40
+1.8
+  1
+PS1
+ 11
+65.9
+ 21
+-40.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C7
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+26.6
+ 20
+-80.8
+ 30
+0.0
+ 40
+1.8
+  1
+PS2
+ 72
+1
+ 11
+26.6
+ 21
+-80.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C8
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+65.9
+ 20
+40.6
+ 30
+0.0
+ 40
+1.8
+  1
+PS3
+ 11
+65.9
+ 21
+40.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1C9
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+26.6
+ 20
+80.8
+ 30
+0.0
+ 40
+1.8
+  1
+PS4
+ 72
+1
+ 11
+26.6
+ 21
+80.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1CA
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-26.6
+ 20
+80.8
+ 30
+0.0
+ 40
+1.8
+  1
+PS5
+ 72
+1
+ 11
+-26.6
+ 21
+80.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1CB
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-65.9
+ 20
+40.6
+ 30
+0.0
+ 40
+1.8
+  1
+PS6
+ 72
+2
+ 11
+-65.9
+ 21
+40.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1CC
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-65.9
+ 20
+-40.6
+ 30
+0.0
+ 40
+1.8
+  1
+PS7
+ 72
+2
+ 11
+-65.9
+ 21
+-40.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1CD
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-26.6
+ 20
+-80.8
+ 30
+0.0
+ 40
+1.8
+  1
+PS8
+ 72
+1
+ 11
+-26.6
+ 21
+-80.8
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1CE
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+63.2
+ 20
+68.0
+ 30
+0.0
+ 40
+1.8
+  1
+PB-C
+ 11
+63.2
+ 21
+68.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1CF
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+42.2
+ 20
+-50.5
+ 30
+0.0
+ 40
+1.8
+  1
+PB-1
+ 11
+42.2
+ 21
+-50.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D0
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-42.2
+ 20
+50.5
+ 30
+0.0
+ 40
+1.8
+  1
+PB-2
+ 72
+2
+ 11
+-42.2
+ 21
+50.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D1
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+37.7
+ 20
+57.0
+ 30
+0.0
+ 40
+1.8
+  1
+PB-3
+ 11
+37.7
+ 21
+57.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D2
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-36.2
+ 20
+-65.0
+ 30
+0.0
+ 40
+1.8
+  1
+PB-4
+ 72
+2
+ 11
+-36.2
+ 21
+-65.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D3
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-36.2
+ 20
+57.0
+ 30
+0.0
+ 40
+1.8
+  1
+PB-5
+ 72
+2
+ 11
+-36.2
+ 21
+57.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D4
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+42.2
+ 20
+50.5
+ 30
+0.0
+ 40
+1.8
+  1
+PB-6
+ 11
+42.2
+ 21
+50.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D5
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+-42.2
+ 20
+-50.5
+ 30
+0.0
+ 40
+1.8
+  1
+PB-7
+ 72
+2
+ 11
+-42.2
+ 21
+-50.5
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D6
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+57.6
+ 20
+81.6
+ 30
+0.0
+ 40
+2.0
+  1
+CONTROLLER CABINET
+ 72
+2
+ 11
+57.6
+ 21
+81.6
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D7
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+57.6
+ 20
+78.4
+ 30
+0.0
+ 40
+2.0
+  1
+ON CONCRETE BASE
+ 72
+2
+ 11
+57.6
+ 21
+78.4
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D8
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+74.775
+ 20
+71.225
+ 30
+0.0
+ 40
+2.0
+  1
+120/240 V, 60 A SERVICE, METER PEDESTAL
+ 11
+74.775
+ 21
+71.225
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1D9
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+122.2
+ 20
+75.0
+ 30
+0.0
+ 40
+2.0
+  1
+EX. UTILITY POLE; SERVICE LATERAL BY UTILITY
+ 11
+122.2
+ 21
+75.0
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1DA
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+76.5
+ 20
+95.28
+ 30
+0.0
+ 40
+1.8
+  1
+SPARE 2 IN. RPC (COMM.),
+ 11
+76.5
+ 21
+95.28
+ 31
+0.0
+100
+AcDbText
+ 73
+2
+  0
+TEXT
+  5
+1DB
+330
+17
+100
+AcDbEntity
+  8
+PR-TEXT
+100
+AcDbText
+ 10
+76.5
+ 20
+92.4
+ 30
+0.0
+ 40
+1.8
+  1
+CAPPED AT THE ROW LINE
+ 11
+76.5
+ 21
+92.4
  31
 0.0
 100
@@ -11089,7 +13857,7 @@ CREATED_BY_EZDXF
   3
 WRITTEN_BY_EZDXF
 350
-183
+1DE
   0
 DICTIONARYVAR
   5
@@ -11101,7 +13869,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-10T03:25:23.049549+00:00
+1.4.5 @ 2026-12-10T06:01:28.937059+00:00
   0
 VISUALSTYLE
   5
@@ -17655,7 +20423,7 @@ strokes_ogs.tif
   0
 DICTIONARYVAR
   5
-183
+1DE
 330
 2D
 100
@@ -17663,7 +20431,7 @@ DictionaryVariables
 280
 0
   1
-1.4.5 @ 2026-12-10T03:25:23.052436+00:00
+1.4.5 @ 2026-12-10T06:01:28.965264+00:00
   0
 ENDSEC
   0

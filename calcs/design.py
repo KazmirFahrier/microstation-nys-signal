@@ -1,7 +1,7 @@
 """Design model for the fictional NY Route 990 at County Road 47 intersection.
 
 Single source of truth for geometry, device counts, electrical calculations and
-quantities. Coordinates are feet, origin at the centre of the intersection,
+quantities. Coordinates are feet, origin at the center of the intersection,
 +x east, +y north. The state route runs east-west, the county road north-south.
 
 Run:  python3 calcs/design.py      (writes calcs/out/*.md and *.csv)
@@ -16,10 +16,10 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent / "out"
 
 # ---------------------------------------------------------------- site
-SR_HALF = 36.0   # state route: 6 ft shoulder + 2 x 12 ft through + 12 ft centre LT lane per side -> 72 ft curb to curb
-CR_HALF = 22.0   # county road: 4 ft shoulder + 12 ft through + 12 ft centre LT lane -> 44 ft
+SR_HALF = 36.0   # state route: 6 ft shoulder + 2 x 12 ft through + 12 ft center LT lane per side -> 72 ft curb to curb
+CR_HALF = 22.0   # county road: 4 ft shoulder + 12 ft through + 12 ft center LT lane -> 44 ft
 CORNER_R = 25.0  # curb return radius
-POLE_SETBACK = 6.0  # pole centre behind the curb line
+POLE_SETBACK = 6.0  # pole center behind the curb line
 ROW_SR, ROW_CR = 85.0, 70.0  # right-of-way half widths
 # Crosswalks (10 ft) start 2 ft beyond the curb-return tangent points; stop bars 4 ft before them.
 XW_SR = (CR_HALF + CORNER_R + 2, CR_HALF + CORNER_R + 12)   # |x| band of the crosswalks across NY 990
@@ -27,7 +27,7 @@ XW_CR = (SR_HALF + CORNER_R + 2, SR_HALF + CORNER_R + 12)   # |y| band of the cr
 STOP_SR = XW_SR[1] + 4   # |x| of the NY 990 stop bars
 STOP_CR = XW_CR[1] + 4   # |y| of the CR 47 stop bars
 
-# Lane centrelines measured from the road centreline
+# Lane centerlines measured from the road centerline
 SR_LANES = {"LT": 0.0, "TH1": 12.0, "TH2": 24.0}    # EB lanes at y = -12, -24; LT at y = 0
 CR_LANES = {"LT": 0.0, "TH": 12.0}
 
@@ -59,31 +59,53 @@ POLE_XY = {p.name.split()[0]: (p.x, p.y) for p in POLES}
 ARM_CHECK = {"EB/WB": SR_PY - SR_LANES["LT"], "NB/SB": CR_PX - CR_LANES["LT"]}
 FAR_SIDE = {"EB/WB": SR_PX + STOP_SR, "NB/SB": CR_PY + STOP_CR}  # stop bar to heads, MUTCD 40-180 ft
 
-# Pedestals: one per corner for the crossing the corner pole does not serve, 3 ft behind the curb
-# on the crosswalk centreline.
+# Pedestals: one at each end of each crosswalk (8), each with a post-top countdown head facing across its
+# crosswalk and the APS push button for that crossing. MUTCD 11th Ed. 4I.05 P04: on the side of the curb ramp
+# away from the intersection, within 5 ft of the outer crosswalk line and no farther out than the stop line
+# (the stop bars are 4 ft beyond the crosswalks), 1.5 to 6 ft from the curb face, outside the ramp flares,
+# leaving a 4 ft clear route. The two APS on each corner end up 45 to 50 ft apart (percussive walk tone).
+PED_SETBACK = 3.0   # pedestal center behind the curb face
+PED_BEYOND = 2.5    # pedestal center beyond the outer crosswalk line
+_XE, _YE = XW_SR[1] + PED_BEYOND, SR_HALF + PED_SETBACK      # crosswalks across NY 990
+_XN, _YN = CR_HALF + PED_SETBACK, XW_CR[1] + PED_BEYOND      # crosswalks across CR 47
 PEDESTALS = {
-    "PS1 (SE)": (CR_HALF + 3, -(XW_CR[0] + 5)),   # south leg
-    "PS2 (NW)": (-(CR_HALF + 3), XW_CR[0] + 5),   # north leg
-    "PS3 (NE)": (XW_SR[0] + 5, SR_HALF + 3),      # east leg
-    "PS4 (SW)": (-(XW_SR[0] + 5), -(SR_HALF + 3)),  # west leg
+    "PS1 (SE)": (+_XE, -_YE), "PS2 (SE)": (+_XN, -_YN),
+    "PS3 (NE)": (+_XE, +_YE), "PS4 (NE)": (+_XN, +_YN),
+    "PS5 (NW)": (-_XN, +_YN), "PS6 (NW)": (-_XE, +_YE),
+    "PS7 (SW)": (-_XE, -_YE), "PS8 (SW)": (-_XN, -_YN),
+}
+PEDESTAL_CROSSING = {  # crossing whose push button and departure end the pedestal serves
+    "PS1 (SE)": "East leg (across NY 990)", "PS3 (NE)": "East leg (across NY 990)",
+    "PS6 (NW)": "West leg (across NY 990)", "PS7 (SW)": "West leg (across NY 990)",
+    "PS4 (NE)": "North leg (across CR 47)", "PS5 (NW)": "North leg (across CR 47)",
+    "PS2 (SE)": "South leg (across CR 47)", "PS8 (SW)": "South leg (across CR 47)",
 }
 CABINET_XY = (60.0, 75.0)
 SERVICE_XY = (72.0, 75.0)
+UTIL_POLE_XY = (120.0, 75.0)   # existing utility pole; the utility brings the service lateral to the meter pedestal
+# Spare communications conduit: from the cabinet to the nearest point of the ROW line, which is the corner clip
+# from (ROW_CR + 10, ROW_SR) to (ROW_CR, ROW_SR + 10). Capped there for a future interconnect.
+_c = (ROW_CR + 10 + ROW_SR - CABINET_XY[0] - CABINET_XY[1]) / 2.0
+SPARE_END = (CABINET_XY[0] + _c, CABINET_XY[1] + _c)
 
+# Pullboxes sit behind the 8 ft sidewalk. The road crossings run box to box clear of the crosswalks and
+# curb ramps: under NY 990 at x = +/-39 (between the curb returns) and under CR 47 at y = 57.
+SIDEWALK_W = 8.0
 PULLBOXES = {  # signal pullboxes (680.510601)
-    "PB-C": (60.0, 68.0), "PB-1": (51.0, -46.0), "PB-2": (-51.0, 46.0), "PB-3": (32.0, 65.0),
-    "PB-4": (-32.0, -65.0), "PB-5": (-32.0, 65.0), "PB-6": (51.0, 46.0), "PB-7": (-51.0, -46.0),
+    "PB-C": (60.0, 68.0), "PB-1": (39.0, -50.5), "PB-2": (-39.0, 50.5), "PB-3": (33.0, 57.0),
+    "PB-4": (-33.0, -65.0), "PB-5": (-33.0, 57.0), "PB-6": (39.0, 50.5), "PB-7": (-39.0, -50.5),
 }
 LTG_PULLBOXES = {  # lighting pullboxes (670.3006)
-    "LB-5": (-200.0, 46.0), "LB-6N": (-420.0, 46.0), "LB-6": (-420.0, -46.0),
-    "LB-7": (200.0, -46.0), "LB-8S": (420.0, -46.0), "LB-8": (420.0, 46.0),
+    "LB-5": (-200.0, 50.0), "LB-6N": (-428.0, 50.0), "LB-6": (-428.0, -50.0),
+    "LB-7": (200.0, -50.0), "LB-8S": (428.0, -50.0), "LB-8": (428.0, 50.0),
 }
-NODES = {**PULLBOXES, **LTG_PULLBOXES}
+NODES = {**PULLBOXES, **LTG_PULLBOXES, "SVC": SERVICE_XY}   # SVC: service pedestal (breakers, contactor, photocell)
 # signal trench network: (from, to, number of 3 in. conduits)
 SIG_EDGES = [("PB-C", "PB-3", 2), ("PB-3", "PB-5", 2), ("PB-5", "PB-2", 2), ("PB-C", "PB-6", 2),
              ("PB-6", "PB-1", 2), ("PB-2", "PB-7", 2), ("PB-7", "PB-4", 2)]
 POLE_PB = {"P1": "PB-1", "P2": "PB-2", "P3": "PB-3", "P4": "PB-4"}
-PEDESTAL_PB = {"PS1 (SE)": "PB-1", "PS2 (NW)": "PB-5", "PS3 (NE)": "PB-6", "PS4 (SW)": "PB-7"}
+PEDESTAL_PB = {"PS1 (SE)": "PB-1", "PS2 (SE)": "PB-1", "PS3 (NE)": "PB-6", "PS4 (NE)": "PB-3",
+               "PS5 (NW)": "PB-5", "PS6 (NW)": "PB-2", "PS7 (SW)": "PB-7", "PS8 (SW)": "PB-4"}
 
 
 def dist(a, b):
@@ -95,29 +117,90 @@ def edge_len(a, b):
 
 
 # ---------------------------------------------------------------- signal heads (MUTCD 11th Ed. Part 4)
-# Phasing (NEMA dual ring): ø2 EB thru, ø6 WB thru, ø1 WB LT (FYA), ø5 EB LT (FYA),
-# ø4 SB thru/LT permissive, ø8 NB thru/LT permissive; peds ø2P ø4P ø6P ø8P with parallel thru.
+# Phasing (NEMA dual ring, lead-lead): ø2 EB thru, ø6 WB thru, ø1 WB LT, ø5 EB LT (protected/permissive;
+# each FYA is driven by the opposing through phase, so it never ends while the opposing through stays green),
+# ø4 SB thru/LT permissive, ø8 NB thru/LT permissive. Each crossing has one pedestrian phase, in the ring of
+# the protected left that turns across it so the two never run together (MUTCD 4F.02 P05): north crossing
+# ø6P (the EB left ø5 turns across it), south ø2P (WB left ø1), east ø8P, west ø4P.
 HEADS = [
     # id, approach, type, sections, phase, position
-    ("1",  "EB", "FYA 4-section (R arrow, Y arrow, FY arrow, G arrow)", 4, "ø5 / ø2 FYA", "over EB LT lane"),
+    ("1",  "EB", "FYA 4-section (R arrow, Y arrow, FY arrow, G arrow)", 4, "ø5 / ø6 FYA", "over EB LT lane"),
     ("2",  "EB", "3-section circular (R, Y, G)", 3, "ø2", "over EB through lane 1"),
     ("3",  "EB", "3-section circular (R, Y, G)", 3, "ø2", "over EB through lane 2"),
-    ("4",  "WB", "FYA 4-section (R arrow, Y arrow, FY arrow, G arrow)", 4, "ø1 / ø6 FYA", "over WB LT lane"),
+    ("4",  "WB", "FYA 4-section (R arrow, Y arrow, FY arrow, G arrow)", 4, "ø1 / ø2 FYA", "over WB LT lane"),
     ("5",  "WB", "3-section circular (R, Y, G)", 3, "ø6", "over WB through lane 1"),
     ("6",  "WB", "3-section circular (R, Y, G)", 3, "ø6", "over WB through lane 2"),
-    ("7",  "NB", "3-section circular (R, Y, G)", 3, "ø8", "over NB LT/through lane line"),
-    ("8",  "NB", "3-section circular (R, Y, G)", 3, "ø8", "over NB through lane"),
-    ("9",  "SB", "3-section circular (R, Y, G)", 3, "ø4", "over SB LT/through lane line"),
-    ("10", "SB", "3-section circular (R, Y, G)", 3, "ø4", "over SB through lane"),
+    ("7",  "NB", "3-section circular (R, Y, G)", 3, "ø8", "over NB through lane, 4 ft left of center"),
+    ("8",  "NB", "3-section circular (R, Y, G)", 3, "ø8", "over NB through lane, 8 ft right of head 7"),
+    ("9",  "SB", "3-section circular (R, Y, G)", 3, "ø4", "over SB through lane, 4 ft left of center"),
+    ("10", "SB", "3-section circular (R, Y, G)", 3, "ø4", "over SB through lane, 8 ft right of head 9"),
 ]
-PED_CROSSINGS = {  # crossing: (length ft, phase)
-    "North leg (across CR 47)": (2 * CR_HALF, "ø2P/ø6P"),
-    "South leg (across CR 47)": (2 * CR_HALF, "ø2P/ø6P"),
-    "East leg (across NY 990)": (2 * SR_HALF, "ø4P/ø8P"),
-    "West leg (across NY 990)": (2 * SR_HALF, "ø4P/ø8P"),
+# CR 47 through faces: both over the through lane (6 to 18 ft), 8 ft apart center to center (MUTCD 4D.07 P03),
+# none over the permissive left-turn lane (4D.07 P12).
+CR_HEAD_X = (8.0, 16.0)
+PED_CROSSINGS = {  # crossing: (length ft, pedestrian phase, concurrent vehicle phase)
+    "North leg (across CR 47)": (2 * CR_HALF, "ø6P", "ø6"),
+    "South leg (across CR 47)": (2 * CR_HALF, "ø2P", "ø2"),
+    "East leg (across NY 990)": (2 * SR_HALF, "ø8P", "ø8"),
+    "West leg (across NY 990)": (2 * SR_HALF, "ø4P", "ø4"),
 }
 WALK_SPEED = 3.5  # ft/s, MUTCD 4I.06 pedestrian clearance time
-BUFFER_SPEED = 3.0  # ft/s, curb-to-far-side-push-button check
+CHECK_SPEED = 3.0  # ft/s, push button to the far side of the traveled way (walk + clearance check)
+
+# ---------------------------------------------------------------- vehicle timing (initial values)
+PERCEPTION_S, DECEL, VEH_LEN = 1.0, 10.0, 20.0   # s, ft/s2, ft
+W_SR = STOP_SR + 18.0     # NY 990 stop bar to the far edge of the last conflicting CR 47 lane
+W_CR = STOP_CR + 30.0     # CR 47 stop bar to the far edge of the last conflicting NY 990 lane
+LT_YELLOW, LT_RED = 3.5, 2.0   # protected left turns: initial values, confirmed in the timing study
+
+
+def yellow(mph):
+    """ITE kinematic yellow change interval, level grade, to the nearest 0.1 s."""
+    return round(PERCEPTION_S + 1.467 * mph / (2 * DECEL), 1)
+
+
+def red_clear(w_ft, mph):
+    """Red clearance (W + L) / v, to the nearest 0.1 s."""
+    return round((w_ft + VEH_LEN) / (1.467 * mph), 1)
+
+
+def vehicle_timing():
+    """(phase, movement, min green, passage, max green, yellow, red clearance, recall), initial values."""
+    y_sr, r_sr = yellow(45), red_clear(W_SR, 45)
+    y_cr, r_cr = yellow(35), red_clear(W_CR, 35)
+    return [
+        ("ø1", "WB LT, FYA (permissive with ø2)", 5, 2.0, 15, LT_YELLOW, LT_RED, "NONE"),
+        ("ø2", "EB THROUGH AND RIGHT", 15, 2.0, 45, y_sr, r_sr, "MIN"),
+        ("ø4", "SB, LT PERMISSIVE", 8, 2.5, 30, y_cr, r_cr, "NONE"),
+        ("ø5", "EB LT, FYA (permissive with ø6)", 5, 2.0, 15, LT_YELLOW, LT_RED, "NONE"),
+        ("ø6", "WB THROUGH AND RIGHT", 15, 2.0, 45, y_sr, r_sr, "MIN"),
+        ("ø8", "NB, LT PERMISSIVE", 8, 2.5, 30, y_cr, r_cr, "NONE"),
+    ]
+
+
+# ---------------------------------------------------------------- radar detection
+# Stop-bar zones by lane group: NY 990 left-turn lanes (D1, D3) 60 ft with a 3 s delay; all other lanes, including
+# the permissive CR 47 left-turn lanes (D5, D7), 80 ft. NY 990 advance zones over the 45 mph dilemma
+# zone, 2.5 to 5.5 s of travel from the stop bar (66 ft/s: 165 to 365 ft).
+LT_ZONE_FT, STOPBAR_ZONE_FT = 60, 80
+ADV_ZONE = (165, 365)
+STOPBAR_SENSOR_ARM_FT = {"P1": 36, "P2": 36, "P3": 30, "P4": 30}   # P1/P2: between heads 1 and 2   # sensor position out along each arm
+ADV_SENSOR_ARM_FT = 24     # advance sensors between heads 2 and 3 (P1) and 5 and 6 (P2), clear of the heads
+# CR 47 arms carry no head over the LT lane: the farthest device is the stop-bar sensor
+ARM_CHECK["NB/SB"] = max(CR_PX - min(CR_HEAD_X), STOPBAR_SENSOR_ARM_FT["P3"])
+DETECTORS = [
+    # zone, approach and lanes, ft from the stop bar, calls, extends, delay s, sensor
+    ("D1", "EB left-turn lane", f"0-{LT_ZONE_FT}", "ø5", "ø5", 3, "S1 (P1 arm)"),
+    ("D2", "EB through lanes", f"0-{STOPBAR_ZONE_FT}", "ø2", "ø2", 0, "S1 (P1 arm)"),
+    ("D3", "WB left-turn lane", f"0-{LT_ZONE_FT}", "ø1", "ø1", 3, "S2 (P2 arm)"),
+    ("D4", "WB through lanes", f"0-{STOPBAR_ZONE_FT}", "ø6", "ø6", 0, "S2 (P2 arm)"),
+    ("D5", "NB left-turn lane", f"0-{STOPBAR_ZONE_FT}", "ø8", "ø8", 0, "S3 (P3 arm)"),
+    ("D6", "NB through lane", f"0-{STOPBAR_ZONE_FT}", "ø8", "ø8", 0, "S3 (P3 arm)"),
+    ("D7", "SB left-turn lane", f"0-{STOPBAR_ZONE_FT}", "ø4", "ø4", 0, "S4 (P4 arm)"),
+    ("D8", "SB through lane", f"0-{STOPBAR_ZONE_FT}", "ø4", "ø4", 0, "S4 (P4 arm)"),
+    ("D9", "EB through lanes, advance", f"{ADV_ZONE[0]}-{ADV_ZONE[1]}", "-", "ø2 (dilemma zone)", 0, "A1 (P1 arm)"),
+    ("D10", "WB through lanes, advance", f"{ADV_ZONE[0]}-{ADV_ZONE[1]}", "-", "ø6 (dilemma zone)", 0, "A2 (P2 arm)"),
+]
 
 # ---------------------------------------------------------------- lighting
 @dataclass
@@ -133,23 +216,39 @@ class Luminaire:
     node: str        # pullbox the luminaire is fed from
 
 
-# Lighting circuits: one 2 in. conduit in the signal trenches, then out along NY 990.
-# Each circuit is a tree rooted at PB-C (service pedestal / contactor).
+# Lighting circuits: each is a tree rooted at the service pedestal (SVC), which holds the 2-pole 20 A
+# circuit breakers, the lighting contactor and the photocell. From the pedestal one shared 2 in. conduit
+# runs to PB-C; from there each circuit has its own 2 in. conduit in the signal trenches, then out along
+# NY 990, with a 2 in. conduit from the pullbox into every light standard base.
 LTG_EDGES = {
-    "A": [("PB-C", "PB-3"), ("PB-3", "PB-5"), ("PB-5", "PB-2"), ("PB-2", "PB-7"), ("PB-7", "PB-4"),
+    "A": [("SVC", "PB-C"), ("PB-C", "PB-3"), ("PB-3", "PB-5"), ("PB-5", "PB-2"), ("PB-2", "PB-7"),
           ("PB-2", "LB-5"), ("LB-5", "LB-6N"), ("LB-6N", "LB-6")],
-    "B": [("PB-C", "PB-3"), ("PB-C", "PB-6"), ("PB-6", "PB-1"), ("PB-1", "LB-7"), ("LB-7", "LB-8S"),
+    "B": [("SVC", "PB-C"), ("PB-C", "PB-6"), ("PB-6", "PB-1"), ("PB-1", "LB-7"), ("LB-7", "LB-8S"),
           ("LB-8S", "LB-8")],
 }
-RISER_FT = 8 + 40 + 12   # pullbox to pole base, up the pole, along the arm
-LIGHT_POLE_XY = {"L5": (-200.0, 42.0), "L6": (-420.0, -42.0), "L7": (200.0, -42.0), "L8": (420.0, 42.0)}
+ARM_FT = 12.0          # davit arm (670.1712)
+LTG_SETBACK = 6.0      # light standard center behind the curb
+
+
+def _corner_light(sx, sy):
+    """Intersection light standard on the middle of a curb return, LTG_SETBACK behind the curb."""
+    cx, cy = sx * (CR_HALF + CORNER_R), sy * (SR_HALF + CORNER_R)
+    k = (CORNER_R - LTG_SETBACK) / math.sqrt(2)
+    return (round(cx - sx * k, 1), round(cy - sy * k, 1))
+
+
+# All eight luminaires are on 40 ft aluminum light standards (670.1540) with 12 ft davit arms (670.1712):
+# L1 to L4 on the corner returns, arm toward the intersection center; L5 to L8 staggered along NY 990.
+LIGHT_POLE_XY = {"L1": _corner_light(1, 1), "L2": _corner_light(1, -1), "L3": _corner_light(-1, 1),
+                 "L4": _corner_light(-1, -1),
+                 "L5": (-200.0, 42.0), "L6": (-420.0, -42.0), "L7": (200.0, -42.0), "L8": (420.0, 42.0)}
 
 LUMINAIRES = [
-    # on mast-arm poles (12 ft davit arm toward the intersection, 40 ft mounting)
-    Luminaire("L1 on P3 (NE)", *POLE_XY["P3"], 170, 24000, 40, "Type III", "B", "PB-3"),
-    Luminaire("L2 on P1 (SE)", *POLE_XY["P1"], 170, 24000, 40, "Type III", "B", "PB-1"),
-    Luminaire("L3 on P2 (NW)", *POLE_XY["P2"], 170, 24000, 40, "Type III", "A", "PB-2"),
-    Luminaire("L4 on P4 (SW)", *POLE_XY["P4"], 170, 24000, 40, "Type III", "A", "PB-4"),
+    # intersection light standards on the corner returns (12 ft davit arm toward the center, 40 ft mounting)
+    Luminaire("L1 NE corner", *LIGHT_POLE_XY["L1"], 170, 24000, 40, "Type III", "B", "PB-6"),
+    Luminaire("L2 SE corner", *LIGHT_POLE_XY["L2"], 170, 24000, 40, "Type III", "B", "PB-1"),
+    Luminaire("L3 NW corner", *LIGHT_POLE_XY["L3"], 170, 24000, 40, "Type III", "A", "PB-2"),
+    Luminaire("L4 SW corner", *LIGHT_POLE_XY["L4"], 170, 24000, 40, "Type III", "A", "PB-7"),
     # standalone approach poles on NY 990, staggered
     Luminaire("L5 west 200", *LIGHT_POLE_XY["L5"], 75, 9500, 40, "Type II", "A", "LB-5"),
     Luminaire("L6 west 420", *LIGHT_POLE_XY["L6"], 75, 9500, 40, "Type II", "A", "LB-6"),
@@ -162,13 +261,18 @@ def _parents(ckt):
     return {b: a for a, b in LTG_EDGES[ckt]}
 
 
+def tail_ft(l):
+    """Pullbox to the light standard base (+3 ft into the base), up the pole and out the davit arm."""
+    return dist(NODES[l.node], (l.x, l.y)) + 3 + l.mount_ft + ARM_FT
+
+
 def route_ft(l):
     par = _parents(l.circuit)
     n, d = l.node, 0.0
     while n in par:
         d += edge_len(par[n], n)
         n = par[n]
-    return d + RISER_FT
+    return d + tail_ft(l)
 
 
 PF = 0.90
@@ -177,10 +281,11 @@ V_LIGHT = 240.0
 R_CU = {"#12": 1.98, "#10": 1.24, "#8": 0.778, "#6": 0.491, "#4": 0.308}
 LIGHT_COND = "#8"
 
-# RP-8-22 intersection target used for the preliminary check (Major/Collector, medium pedestrian
-# conflict): verify against the RP-8-22 table before final; DIALux evo run confirms.
+# RP-8-22 intersection criteria (Major/Collector, medium pedestrian conflict): 22 lux (2.0 fc) average,
+# Eavg/Emin 3.0 or less. The lumen method below checks the average only; the point-by-point run (DIALux evo,
+# with the manufacturer's IES files) must confirm the average and the uniformity before the set is final.
 RP8_TARGET_FC = 2.0
-RP8_MAX_AVG_MIN = 4.0
+RP8_MAX_AVG_MIN = 3.0
 CU = 0.45   # coefficient of utilization, Type III on 12 ft arms at 40 ft over the intersection box (preliminary)
 LLF = 0.85  # light loss factor, LED (LLD x LDD)
 
@@ -221,7 +326,7 @@ def lighting_vd():
         res = []
         for l in sorted(lums, key=route_ft):
             i = l.watts / (V_LIGHT * PF)
-            v = sum(2 * edge_len(*e) * r * load_on[e] for e in path(l.node)) + 2 * RISER_FT * r * i
+            v = sum(2 * edge_len(*e) * r * load_on[e] for e in path(l.node)) + 2 * tail_ft(l) * r * i
             res.append((l, v))
             rows.append([ckt, l.name, l.watts, round(route_ft(l)), round(v, 2), round(100 * v / V_LIGHT, 2)])
         total_va = sum(l.watts / PF for l in lums)
@@ -239,22 +344,39 @@ def illuminance():
     return box_x, box_y, area, e_avg
 
 
+# Service pedestal branch circuits (one-line diagram, sheet 8)
+MAIN_A = 60                  # NEC 230.79(D) minimum for a 120/240 V service
+CABINET_BRANCH = "1P 30 A, 120 V, 2#8 + #10 G"   # NYSDOT cabinet main breaker is 30 A
+LIGHT_BRANCH = "2P 20 A, 240 V"
+CONTACTOR = "4P 30 A lighting contactor, 120 V coil"
+CONTROL_BRANCH = "1P 15 A, 120 V (photocell and contactor coil)"
+
+
 def service():
+    """Connected and design load; the 120 V cabinet is on leg A, the 240 V lighting on both legs."""
     cab = sum(CABINET_LOAD.values())
     light = sum(l.watts / PF for l in LUMINAIRES)
     total = cab + light
     design = 1.25 * total  # all treated as continuous (NEC 215.2/230.42)
-    amps = design / 240.0
-    return cab, light, total, design, amps
+    leg_a = 1.25 * cab / 120.0 + 1.25 * light / 240.0
+    leg_b = 1.25 * light / 240.0
+    return cab, light, total, design, leg_a, leg_b
 
 
 def ped_timing():
+    """(crossing, length, ped phase, walk, FDW, buffer, walk + FDW, check).
+    FDW = crossing length / 3.5 ft/s and ends at the start of the concurrent vehicle yellow, so the buffer
+    (steady DON'T WALK before conflicting traffic is released) is that phase's yellow plus red clearance, at
+    least 2 s (MUTCD 11th Ed. 4I.06 P04). Walk + FDW covers the push button (6 ft from the curb) to the far
+    curb at 3.0 ft/s."""
+    vt = {r[0]: r for r in vehicle_timing()}
     rows = []
-    for name, (length, ph) in PED_CROSSINGS.items():
-        clr = math.ceil(length / WALK_SPEED)
-        total = math.ceil((length + 6) / BUFFER_SPEED)  # 6 ft from button to curb
-        walk = max(7, total - clr)
-        rows.append([name, length, ph, walk, clr, walk + clr])
+    for name, (length, ph, veh) in PED_CROSSINGS.items():
+        fdw = math.ceil(length / WALK_SPEED)
+        check = math.ceil((length + 6) / CHECK_SPEED)
+        walk = max(7, check - fdw)
+        buf = round(max(2.0, vt[veh][5] + vt[veh][6]), 1)
+        rows.append([name, length, ph, walk, fdw, buf, walk + fdw, check])
     return rows
 
 
@@ -267,7 +389,8 @@ def signal_conduit():
         runs[f"{pb} to {p} base"] = (round(dist(NODES[pb], POLE_XY[p])) + 3, 1, "3in")
     for ps, pb in PEDESTAL_PB.items():
         runs[f"{pb} to {ps}"] = (round(dist(NODES[pb], PEDESTALS[ps])) + 3, 1, "2in")
-    runs["Spare communications conduit, PB-C to ROW line"] = (round(ROW_SR - NODES["PB-C"][1]) + 5, 1, "2in")
+    runs["Cabinet to PB-C"] = (round(dist(CABINET_XY, NODES["PB-C"])) + 4, 2, "3in")
+    runs["Spare communications conduit, cabinet to ROW line"] = (round(dist(CABINET_XY, SPARE_END)) + 5, 1, "2in")
     runs["Service pedestal to cabinet"] = (round(dist(SERVICE_XY, CABINET_XY)) + 4, 1, "2in")
     return runs
 
@@ -310,38 +433,153 @@ def sig_route(pb):
     return d
 
 
-def cable_lengths():
-    """Cabinet to device: trench route + 10 ft slack per pullbox + pole height and arm."""
-    up = 22  # pole base to arm
-    slack = 20
-    arm = {"P1": 45, "P2": 45, "P3": 35, "P4": 35}
-    c = {"680.731914 19/C #14": 0.0, "680.730714 7/C #14": 0.0, "680.730514 5/C #14": 0.0,
-         "680.71 shielded lead-in": 0.0}
+def sig_boxes(pb):
+    """Pullboxes a cable passes through from PB-C to pullbox pb, both ends included."""
+    par, n = _sig_parents(), 1
+    while pb in par:
+        n += 1
+        pb = par[pb]
+    return n
+
+
+CAB_LEG = dist(CABINET_XY, NODES["PB-C"]) + 5   # cabinet to PB-C, plus the rise into the cabinet
+SLACK_FT = 10        # per cable at each pullbox it passes through, and 10 ft at the cabinet
+UP_FT = 22           # pole base to the mast arm
+ARM = {"P1": 45, "P2": 45, "P3": 35, "P4": 35}
+CABLE_19 = "680.731914 19/C #14"
+CABLE_7 = "680.730714 7/C #14"
+RADAR_CABLE = "Radar sensor cable"   # included in 680.05050004 / 680.05060004 (special specification)
+
+
+def cable_runs():
+    """Every signal cable run from the cabinet: (cable, to, length ft before rounding, paid separately).
+    The radar sensor cables are included in the radar items (special specification 680.05050004, Basis of
+    Payment); their lengths are listed for the shop drawings only."""
+    out = []
     for p, pb in POLE_PB.items():
-        base = sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + slack
-        c["680.731914 19/C #14"] += base + up + arm[p]        # heads on the arm + ped head on the pole
-        c["680.730514 5/C #14"] += base + 6                    # APS on the pole
-        c["680.71 shielded lead-in"] += base + up + arm[p] - 5  # stop-bar radar on the arm
-    for p in ("P1", "P2"):                                     # advance radar on the NY 990 pole shafts
+        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + SLACK_FT * (sig_boxes(pb) + 1)
+        out.append((CABLE_19, f"{p}: vehicle heads on the arm", base + UP_FT + ARM[p], True))
+        out.append((RADAR_CABLE, f"{p}: stop-bar sensor S{p[1]} on the arm", base + UP_FT + STOPBAR_SENSOR_ARM_FT[p], False))
+    for k, p in enumerate(("P1", "P2"), 1):
         pb = POLE_PB[p]
-        c["680.71 shielded lead-in"] += sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + slack + up
+        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + SLACK_FT * (sig_boxes(pb) + 1)
+        out.append((RADAR_CABLE, f"{p}: advance sensor A{k} on the arm", base + UP_FT + ADV_SENSOR_ARM_FT, False))
     for ps, pb in PEDESTAL_PB.items():
-        c["680.730714 7/C #14"] += sig_route(pb) + dist(NODES[pb], PEDESTALS[ps]) + slack + 12
+        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], PEDESTALS[ps]) + SLACK_FT * (sig_boxes(pb) + 1)
+        out.append((CABLE_7, f"{ps.split()[0]}: ped head and APS on the pedestal", base + 12, True))
+    return out
+
+
+def cable_lengths():
+    """Totals by cable type, each rounded up to 10 ft (radar cable for information only)."""
+    c = {}
+    for k, _, ft, _ in cable_runs():
+        c[k] = c.get(k, 0.0) + ft
     return {k: int(math.ceil(v / 10.0) * 10) for k, v in c.items()}
 
 
+def ltg_edge_use():
+    """Number of lighting circuits in each conduit run (2 on the shared service pedestal to PB-C run)."""
+    use = {}
+    for edges in LTG_EDGES.values():
+        for e in edges:
+            use[e] = use.get(e, 0) + 1
+    return use
+
+
 def lighting_cable():
-    """2 x #8 plus #6 ground along every lighting edge, risers to each luminaire, 10 ft slack per box."""
-    run = sum(ft for ft, _, _ in LIGHT_CONDUIT.values() if True)
-    run += len(LUMINAIRES) * RISER_FT + 10 * (len(LTG_PULLBOXES) + 6)
-    return int(math.ceil(2 * run / 10) * 10), int(math.ceil(run / 10) * 10)
+    """No. 8: two conductors per circuit on every run (four on the shared run) plus the tail to each
+    luminaire; no. 6 ground: one per conduit run and tail (NEC 250.122(C)); 10 ft slack per conductor at
+    each pullbox and light standard base."""
+    use = ltg_edge_use()
+    n8 = sum(2 * k * edge_len(*e) for e, k in use.items())
+    g6 = sum(edge_len(*e) for e in use)
+    for l in LUMINAIRES:
+        n8 += 2 * tail_ft(l)
+        g6 += tail_ft(l)
+    boxes = {n for e in use for n in e if n != "SVC"} | {l.name for l in LUMINAIRES}
+    n8 += 2 * 10 * len(boxes)
+    g6 += 10 * len(boxes)
+    return int(math.ceil(n8 / 10) * 10), int(math.ceil(g6 / 10) * 10)
+
+
+# Foundations paid under 680.5001: drilled shafts for the mast-arm poles (depth by arm length, assumed for
+# the estimate; the standard sheet table and the soil borings set the final depth) and the pedestal bases.
+FOUNDATIONS = [("P1", 3.0, 14.0, "45 ft arm"), ("P2", 3.0, 14.0, "45 ft arm"), ("P3", 3.0, 12.0, "35 ft arm"),
+               ("P4", 3.0, 12.0, "35 ft arm")] + [(ps.split()[0], 1.5, 4.0, "8 ft pedestal") for ps in PEDESTALS]
+
+
+def foundation_cy(dia, depth):
+    return math.pi * (dia / 2) ** 2 * depth / 27
 
 
 def foundations_cy():
-    # mast-arm pole drilled shaft 3.0 ft dia x 12 ft; pedestal 1.5 ft x 4 ft
-    shaft = math.pi * 1.5 ** 2 * 12 / 27
-    ped = math.pi * 0.75 ** 2 * 4 / 27
-    return round(4 * shaft + 4 * ped, 1)
+    return round(sum(foundation_cy(d, h) for _, d, h, _ in FOUNDATIONS), 1)
+
+
+# Conduit under NY 990 and CR 47 by trenchless installation (680.5301), pullbox to pullbox. The lighting
+# conduit shares the signal bores where it runs in the signal trench.
+CROSSINGS = [("PB-6", "PB-1"), ("PB-2", "PB-7"), ("PB-3", "PB-5"), ("LB-6N", "LB-6"), ("LB-8S", "LB-8")]
+
+
+def trenchless_lf():
+    return sum(round(edge_len(a_, b_)) for a_, b_ in CROSSINGS)
+
+
+def is_crossing(a_, b_):
+    return (a_, b_) in CROSSINGS or (b_, a_) in CROSSINGS
+
+
+def conduit_schedule():
+    """Rows for the conduit schedules: (plan, run, conduits, size, length ft, total LF, method)."""
+    rows = []
+    for name, (ft, n, size) in SIGNAL_CONDUIT.items():
+        ends = name.split(" to ")
+        method = "TRENCHLESS (680.5301)" if len(ends) == 2 and is_crossing(*ends) else "TRENCH"
+        rows.append(("signal", name, n, size.replace("in", " IN."), ft, ft * n, method))
+    use = ltg_edge_use()
+    for name, (ft, n, size) in LIGHT_CONDUIT.items():
+        ends = name.replace(" base", "").split(" to ")
+        crossing = len(ends) == 2 and is_crossing(*ends)
+        in_sig = len(ends) == 2 and any({a_, b_} == set(ends) for a_, b_, _ in SIG_EDGES)
+        method = ("TRENCHLESS (680.5301)" if crossing and not in_sig else
+                  "IN SIGNAL BORE" if crossing else "SIGNAL TRENCH" if in_sig else "TRENCH")
+        k = use.get(tuple(ends), 1) if len(ends) == 2 else 1
+        rows.append(("lighting", name, n, size.replace("in", " IN."), ft, ft * n, method, k))
+    return rows
+
+
+def trench_runs():
+    """Open-cut conduit trench (206.03), one length per trench whatever the number of conduits in it. The
+    road crossings (680.5301) and the lighting conduits laid in the signal trenches are not counted again."""
+    rows = []
+    for a_, b_, n in SIG_EDGES:
+        if not is_crossing(a_, b_):
+            rows.append((f"{a_} to {b_}", edge_len(a_, b_)))
+    for p, pb in POLE_PB.items():
+        rows.append((f"{pb} to {p}", dist(NODES[pb], POLE_XY[p])))
+    for ps, pb in PEDESTAL_PB.items():
+        rows.append((f"{pb} to {ps.split()[0]}", dist(NODES[pb], PEDESTALS[ps])))
+    rows.append(("Cabinet to PB-C", dist(CABINET_XY, NODES["PB-C"])))
+    rows.append(("Cabinet to ROW line (spare)", dist(CABINET_XY, SPARE_END)))
+    rows.append(("Service pedestal to cabinet", dist(SERVICE_XY, CABINET_XY)))
+    sig_pairs = {frozenset((a_, b_)) for a_, b_, _ in SIG_EDGES}
+    seen = set()
+    for edges in LTG_EDGES.values():
+        for a_, b_ in edges:
+            k = frozenset((a_, b_))
+            if k in seen or k in sig_pairs or is_crossing(a_, b_):
+                continue
+            seen.add(k)
+            rows.append((f"{a_} to {b_} (lighting)", edge_len(a_, b_)))
+    for n, xy in LIGHT_POLE_XY.items():
+        node = next(l.node for l in LUMINAIRES if l.name.startswith(n))
+        rows.append((f"{node} to {n} (lighting)", dist(NODES[node], xy)))
+    return rows
+
+
+def trench_lf():
+    return int(math.ceil(sum(ft for _, ft in trench_runs()) / 10.0) * 10)
 
 
 def quantities():
@@ -351,15 +589,18 @@ def quantities():
     l8, g6 = lighting_cable()
     q = [
         # item, description, unit, qty, sheet
-        ("680.79000001", "Remove traffic signal equipment (span wire, 4 wood poles, heads, loops, cabinet)", "LS", 1, 4),
+        ("619.01", "Basic work zone traffic control", "LS", 1, 2),
+        ("680.79000001", "Remove traffic signal equipment (span wire, 4 wood poles, heads, cabinet, loop lead-ins; abandon loops)", "LS", 1, 4),
+        ("206.03", "Conduit excavation and backfill including surface restoration (open-cut trench)", "LF", trench_lf(), 5),
         ("680.5001", "Pole excavation and concrete foundation", "CY", foundations_cy(), 6),
         ("680.5002", "Concrete base for controller cabinet", "EACH", 1, 6),
         ("680.510601", "Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete", "EACH", len(PULLBOXES), 5),
         ("680.520708", "Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.", "LF", sc.get("3in", 0), 5),
         ("680.520706", "Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.", "LF", sc.get("2in", 0), 5),
+        ("680.5301", "Trenchless installation method for conduit (road crossings, pullbox to pullbox)", "LF", trenchless_lf(), 5),
         ("680.621845", "Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm", "EACH", 2, 5),
         ("680.621835", "Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm", "EACH", 2, 5),
-        ("680.671002", "Pedestrian signal pole, post top mount, 10 ft, aluminum", "EACH", 4, 5),
+        ("680.670802", "Pedestrian signal pole, post top mount, 8 ft overall, aluminum", "EACH", len(PEDESTALS), 5),
         ("680.810601", "Traffic signal section, polycarbonate, type I, 12 in.", "EACH", sum(h[3] for h in HEADS), 6),
         ("680.810101", "Traffic signal module, 12 in., red ball, LED", "EACH", 8, 6),
         ("680.810103", "Traffic signal module, 12 in., yellow ball, LED", "EACH", 8, 6),
@@ -368,23 +609,21 @@ def quantities():
         ("680.810104", "Traffic signal module, 12 in., yellow arrow, LED (steady and flashing)", "EACH", 4, 6),
         ("680.810106", "Traffic signal module, 12 in., green arrow, LED", "EACH", 2, 6),
         ("680.8199", "Backplates for traffic signal heads (retroreflective border)", "EACH", len(HEADS), 6),
+        ("680.81210004", "Traffic signal bracket assembly, one way, mast arm mount", "EACH", len(HEADS), 6),
         ("680.813109", "Pedestrian signal section, polycarbonate, for 16x18 in. module", "EACH", 8, 6),
         ("680.815002", "Pedestrian signal module, 16x18 in., hand/man with countdown, LED", "EACH", 8, 6),
-        ("680.8141", "Pedestrian signal bracket mount assembly", "EACH", 4, 6),
-        ("680.8142", "Pedestrian signal post top mount assembly", "EACH", 4, 6),
+        ("680.8142", "Pedestrian signal post top mount assembly", "EACH", len(PEDESTALS), 6),
         ("680.8151", "Accessible pedestrian signal (APS), without post", "EACH", 8, 5),
-        ("680.05050004", "Radar detection system, stop bar (one system, four approach sensors)", "EACH", 1, 5),
-        ("680.05060004", "Advance radar sensor assembly", "EACH", 2, 5),
+        ("680.05050004", "Radar detection system, stop bar (one system, four approach sensors, cables included)", "EACH", 1, 5),
+        ("680.05060004", "Advance radar sensor assembly (cable included)", "EACH", 2, 5),
         ("680.80149305", "NEMA TS 2 actuated traffic signal controller and cabinet", "EACH", 1, 5),
         ("680.94000008", "Traffic signal service entrance", "EACH", 1, 5),
-        ("680.731914", "Signal cable, 19 conductor, 14 AWG", "LF", cab["680.731914 19/C #14"], 6),
-        ("680.730714", "Signal cable, 7 conductor, 14 AWG", "LF", cab["680.730714 7/C #14"], 6),
-        ("680.730514", "Signal cable, 5 conductor, 14 AWG", "LF", cab["680.730514 5/C #14"], 6),
-        ("680.71", "Shielded lead-in cable", "LF", cab["680.71 shielded lead-in"], 6),
-        ("670.1540", "Aluminum light standard for single davit arm, 40 ft mounting height", "EACH", 4, 7),
-        ("670.1712", "Aluminum davit arm, 12 ft (on mast-arm poles)", "EACH", 4, 7),
-        ("670.0108", "Foundation for light standards, 8 ft long", "EACH", 4, 7),
-        ("670.19", "Breakaway transformer base (aluminum)", "EACH", 4, 7),
+        ("680.731914", "Signal cable, 19 conductor, 14 AWG", "LF", cab[CABLE_19], 6),
+        ("680.730714", "Signal cable, 7 conductor, 14 AWG", "LF", cab[CABLE_7], 6),
+        ("670.1540", "Aluminum light standard for single davit arm, 40 ft mounting height", "EACH", len(LIGHT_POLE_XY), 7),
+        ("670.1712", "Aluminum davit arm, 12 ft", "EACH", len(LIGHT_POLE_XY), 7),
+        ("670.0108", "Foundation for light standards, 8 ft long", "EACH", len(LIGHT_POLE_XY), 7),
+        ("670.19", "Breakaway transformer base (aluminum)", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.01111302", "LED highway luminaire, 136-180 W, Type III distribution, metallic titanium", "EACH", 4, 7),
         ("670.01100202", "LED highway luminaire, 10-135 W, Type II distribution, gray", "EACH", 4, 7),
         ("670.2602", "Rigid plastic conduit, 2 in. (lighting)", "LF", lc.get("2in", 0), 7),
@@ -400,7 +639,7 @@ def main():
     OUT.mkdir(exist_ok=True)
     vd, vd_rows = lighting_vd()
     bx, by, area, e_avg = illuminance()
-    cab, light, total, design, amps = service()
+    cab, light, total, design, leg_a, leg_b = service()
     ped = ped_timing()
     q = quantities()
 
@@ -414,7 +653,7 @@ def main():
         w.writerows(vd_rows)
 
     worst = max(r[5] for r in vd_rows)
-    feeder_vd = 2 * 12 * R_CU["#6"] / 1000 * amps / 240 * 100  # service pedestal to panel
+    feeder_vd = 2 * 12 * R_CU["#6"] / 1000 * leg_a / 240 * 100  # service conductors, meter to breakers
     L = []
     L.append("# Design calculations (preliminary)\n")
     L.append("Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47. "
@@ -425,31 +664,60 @@ def main():
              + ", ".join(f"{k} ({x:+.0f}, {y:+.0f})" for k, (x, y) in POLE_XY.items()) + ".")
     L.append(f"- Stop bar to far-side heads: NY 990 {FAR_SIDE['EB/WB']:.0f} ft, CR 47 {FAR_SIDE['NB/SB']:.0f} ft "
              "(MUTCD 11th Ed.: 40 to 180 ft).")
-    L.append(f"- NY 990 arms reach the left-turn head over the LT lane centre: {ARM_CHECK['EB/WB']:.0f} ft needed, 45 ft arm (680.621845).")
-    L.append(f"- CR 47 arms: {ARM_CHECK['NB/SB']:.0f} ft needed, 35 ft arm (680.621835) leaves room for the radar sensor.\n")
+    L.append(f"- NY 990 arms reach the left-turn head over the LT lane center: {ARM_CHECK['EB/WB']:.0f} ft needed, 45 ft arm (680.621845).")
+    L.append(f"- CR 47 arms: heads {CR_PX - CR_HEAD_X[1]:.0f} and {CR_PX - CR_HEAD_X[0]:.0f} ft out, stop-bar sensor {STOPBAR_SENSOR_ARM_FT['P3']} ft out: "
+             f"{ARM_CHECK['NB/SB']:.0f} ft needed, 35 ft arm (680.621835).\n")
     L.append("## 2. Signal heads (MUTCD 11th Edition Part 4, NYS Supplement)\n")
     L.append("| Head | Approach | Type | Sections | Phase | Position |")
     L.append("|---|---|---|---|---|---|")
     for h in HEADS:
         L.append(f"| {h[0]} | {h[1]} | {h[2]} | {h[3]} | {h[4]} | {h[5]} |")
     L.append("\nAt least two through signal faces per approach, one over each through lane on NY 990; a separate "
-             "four-section FYA face over each NY 990 left-turn lane for protected-permissive operation. CR 47 "
-             "left turns are permissive only, served by the circular faces. All faces 12 in. LED with "
+             "four-section FYA face over each NY 990 left-turn lane for protected-permissive operation, each FYA "
+             "driven by the opposing through phase (head 1: ø5 protected, ø6 permissive; head 4: ø1 protected, ø2 "
+             "permissive), so the permissive left never ends while the opposing through stays green. CR 47 left "
+             "turns are permissive only, served by the circular faces, which are both over the through lane, 8 ft "
+             "apart (MUTCD 4D.07 P03) and not over the left-turn lane (4D.07 P12). All faces 12 in. LED with "
              "retroreflective-bordered backplates (45 mph approaches).\n")
     L.append("## 3. Pedestrian signals and APS\n")
-    L.append("| Crossing | Length ft | Phase | Walk s | Clearance s (3.5 ft/s) | Total s |")
-    L.append("|---|---|---|---|---|---|")
+    L.append("| Crossing | Length ft | Ped phase | Walk s | FDW s (3.5 ft/s) | Buffer s (Y + R) | Walk + FDW s | Check s (3.0 ft/s) |")
+    L.append("|---|---|---|---|---|---|---|---|")
     for r in ped:
         L.append("| " + " | ".join(str(x) for x in r) + " |")
-    L.append("\nTwo countdown pedestrian heads per crossing (8). One APS push button per crossing end (8), two per "
-             "corner at least 10 ft apart, each within 5 ft of the crosswalk and 10 ft of the curb, on a level "
-             "landing: one on the mast-arm pole beside its crosswalk, one on a 10 ft pedestal for the other crossing.\n")
+    L.append("\nEight 8 ft post-top pedestals (680.670802), one at each crosswalk end, each with a countdown head "
+             "facing across its crosswalk and the APS for that crossing. Each sits beside its curb ramp on the side "
+             f"away from the intersection, {PED_BEYOND} ft beyond the outer crosswalk line (inside the 4 ft to the stop "
+             f"bar) and {PED_SETBACK:.0f} ft from the curb face, outside the ramp flares with a 4 ft clear route "
+             "(MUTCD 11th Ed. 4I.05 P04). The two APS on each corner are about 50 ft apart, so the walk indication is "
+             "the percussive rapid tick (4K.03 P07, P08). Each crossing has one pedestrian phase, in the ring of the "
+             "protected left that turns across it (4F.02 P05).\n")
+    L.append("## 3a. Vehicle timing (initial values)\n")
+    L.append("| Phase | Movement | Min green s | Passage s | Max green s | Yellow s | Red clearance s | Recall |")
+    L.append("|---|---|---|---|---|---|---|---|")
+    for r in vehicle_timing():
+        L.append("| " + " | ".join(str(x) for x in r) + " |")
+    L.append(f"\nYellow = t + 1.47v/2a (t = {PERCEPTION_S} s, a = {DECEL:.0f} ft/s2, level): NY 990 45 mph {yellow(45)} s, "
+             f"CR 47 35 mph {yellow(35)} s; protected lefts {LT_YELLOW} s. Red clearance = (W + L)/1.47v, L = {VEH_LEN:.0f} ft, "
+             f"W from the stop bar to the far edge of the last conflicting lane: NY 990 {W_SR:.0f} ft {red_clear(W_SR, 45)} s, "
+             f"CR 47 {W_CR:.0f} ft {red_clear(W_CR, 35)} s; protected lefts {LT_RED} s. Initial values; the timing study sets "
+             "the final ones.\n")
+    L.append("## 3b. Radar detection\n")
+    L.append("| Zone | Lanes | Ft from stop bar | Calls | Extends | Delay s | Sensor |")
+    L.append("|---|---|---|---|---|---|---|")
+    for r in DETECTORS:
+        L.append("| " + " | ".join(str(x) for x in r) + " |")
+    L.append(f"\nAdvance zones {ADV_ZONE[0]} to {ADV_ZONE[1]} ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph (66 ft/s). "
+             "Sensor cables are included in the radar items (special specification 680.05050004, Basis of Payment).\n")
     L.append("## 4. Intersection illuminance (lumen method check)\n")
     L.append(f"- Intersection box incl. crosswalks: {bx:.0f} ft x {by:.0f} ft = {area:,.0f} sq ft.")
-    L.append(f"- Four 170 W Type III luminaires, 24,000 lm each, CU {CU}, LLF {LLF}.")
-    L.append(f"- E_avg = {sum(l.lumens for l in LUMINAIRES[:4]):,.0f} x {CU} x {LLF} / {area:,.0f} = **{e_avg:.1f} fc** "
-             f"against a {RP8_TARGET_FC} fc target (RP-8-22, Major/Collector, medium pedestrian conflict; "
-             f"Eavg/Emin <= {RP8_MAX_AVG_MIN}). Uniformity needs the point-by-point DIALux run.\n")
+    L.append(f"- Four 170 W Type III luminaires on the corner light standards (L1 to L4, 40 ft mounting, "
+             f"12 ft arms toward the center), 24,000 lm each, CU {CU}, LLF {LLF}.")
+    L.append(f"- E_avg = {sum(l.lumens for l in LUMINAIRES[:4]):,.0f} x {CU} x {LLF} / {area:,.0f} = **{e_avg:.2f} fc** "
+             f"against {RP8_TARGET_FC} fc (22 lux; RP-8-22 Major/Collector, medium pedestrian conflict).")
+    L.append(f"- Preliminary: the lumen method checks the average only and the margin is small. RP-8-22 also "
+             f"requires Eavg/Emin <= {RP8_MAX_AVG_MIN:.1f}; the point-by-point run (DIALux evo with the "
+             "manufacturer's IES files, LLF as above) must confirm the average and the uniformity on the "
+             "pavement inside the crosswalks before the set is issued.\n")
     L.append("## 5. Service load\n")
     L.append("| Load | VA |")
     L.append("|---|---|")
@@ -459,12 +727,17 @@ def main():
     L.append(f"| Lighting: " + " + ".join(f"{n} x {w:.0f} W" for w, n in sorted(__import__('collections').Counter(l.watts for l in LUMINAIRES).items(), reverse=True)) + f" at PF {PF} | {light:,.0f} |")
     L.append(f"| **Connected load** | **{total:,.0f}** |")
     L.append(f"| Design load x 1.25 (continuous) | {design:,.0f} |")
-    L.append(f"\nDesign current at 240 V: **{amps:.1f} A**. Service: 120/240 V, 1-phase, 3-wire, 60 A main "
-             "(NEC 230.79(D) minimum), #6 Cu THWN-2 service conductors, meter pedestal at the NE corner. "
-             "Branch circuits: signal cabinet 120 V, 30 A, 1-pole (NYSDOT cabinet standard), #8 Cu; "
-             f"lighting circuits A and B 240 V, 20 A, 2-pole, {LIGHT_COND} Cu with #6 bare ground, "
-             "through a photocell-controlled 30 A contactor. Service grounding: two 5/8 in. x 8 ft rods "
-             "6 ft apart (NEC 250.53(A)(2)); one rod at each pole foundation bonded to the #6 ground.\n")
+    L.append(f"\nDesign current: leg A **{leg_a:.1f} A** (the 120 V cabinet plus half of the 240 V lighting), "
+             f"leg B **{leg_b:.1f} A**. Service: 120/240 V, 1-phase, 3-wire, {MAIN_A} A main, the minimum for "
+             "this service under NEC 230.79(D); #6 Cu THWN-2 service conductors from the utility pole to "
+             "the meter pedestal at the NE corner (point of service per the utility). Branch circuits in the "
+             f"pedestal: signal cabinet {CABINET_BRANCH} (NYSDOT cabinet main is 30 A); lighting circuits A "
+             f"and B {LIGHT_BRANCH}, {LIGHT_COND} Cu with a #6 Cu equipment ground; both lighting circuits "
+             f"switched after their breakers by a {CONTACTOR}, controlled by the photocell (670.60) on a "
+             f"{CONTROL_BRANCH} circuit. Grounding: two 5/8 in. x 8 ft ground rods at least 6 ft apart "
+             "(NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66); a "
+             "ground rod at each signal pole and light standard foundation, bonded to the #6 equipment "
+             "ground (included in the foundation and service items).\n")
     L.append("## 6. Voltage drop, lighting circuits (240 V, 2-wire, distributed loads)\n")
     L.append("| Circuit | Luminaire | W | Route ft | VD V | VD % |")
     L.append("|---|---|---|---|---|---|")

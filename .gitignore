@@ -5,3 +5,6 @@ __pycache__/
 *.log
 # Bentley sample scripts used for reference, not redistributed
 mstn/ex/
+# runtime job files written by mstn/vmrun.sh
+mstn/job.json
+mstn/tagjob.json

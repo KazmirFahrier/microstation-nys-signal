@@ -1,8 +1,10 @@
 """Price calcs/out/quantities.csv from NYSDOT bid history (Pay Item Catalog bid-history API).
 
 For each item: statewide quantity-weighted average of the low (rank 1) bids let between
-START and END, the same basis as NYSDOT's Weighted Average Item Price Report. Raw responses
-are cached in data/bid_history/ so the estimate can be rebuilt offline.
+START and END, the same basis as NYSDOT's Weighted Average Item Price Report, after dropping
+low bids whose unit price is outside 0.2 to 5 times the median low bid (keying errors and
+one-off items). Raw responses are cached in data/bid_history/ so the estimate can be rebuilt
+offline. Unit prices are rounded to cents and amounts to whole dollars before they are added.
 
 Run:  python3 calcs/price.py
 """
@@ -10,9 +12,11 @@ from __future__ import annotations
 
 import csv
 import json
+import statistics
 import time
 import urllib.parse
 import urllib.request
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,27 +24,45 @@ CACHE = ROOT / "data" / "bid_history"
 OUT = ROOT / "calcs" / "out"
 START, END = "12/01/2023", "12/09/2026"
 API = "https://pic.dot.ny.gov/pic-api/RefItems/PICUSCustomaryBidHistory"
-CONTINGENCY = 0.10
+OUTLIER = (0.2, 5.0)      # keep low bids within these multiples of the median unit price
+THIN = 2                  # items priced from this many contracts or fewer are listed in the notes
+MOBILIZATION = 0.04       # 699.040001 Mobilization, as a percentage of the items
+CONTINGENCY = 0.10        # of items plus mobilization
 # Items whose bid history in the window is too thin to price; unit price and reason shown in the estimate.
 OVERRIDES = {
-    "680.80149305": (17500.00, "only one low bid in the window ($3,210, I-81 contract, likely partial); "
-                     "priced at the 2021 Region 5 low bid for a full controller and cabinet"),
+    "680.80149305": (17500.00, "one low bid in the window ($3,210 on an I-81 contract, likely partial), so "
+                     "priced at the 2021 Region 5 low bid for a complete controller and cabinet"),
     "670.01111302": (1000.00, "no low bids in the window; priced from the next size up, 670.01120302 "
                      "(181-190 W), weighted average $1,000 over 6 contracts"),
 }
-MOBILIZATION = 0.04  # item 619.01-style mobilization allowance as a percentage
+# Items with no low bids in the window: priced from a wider window (start date), same method.
+WIDE = {}   # items priced from a wider window (none at present)
+# Lump sums priced as a share of the other items (LS bid history covers whole contracts of any size).
+ALLOWANCES = {
+    "619.01": (0.10, "lump sum allowance of 10% of the other items, near the low end of the 619.01 lump "
+               "sums bid on NYSDOT contracts with signal work in the window ($10,000 to $30 million, median "
+               "$419,000, for whole contracts)"),
+}
 
 
 def money(s) -> float:
     return float(str(s).replace("$", "").replace(",", "")) if s not in (None, "", "NA") else 0.0
 
 
-def fetch(item: str):
+def dollars(x) -> int:
+    return int(Decimal(str(x)).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+
+
+def cents(x) -> float:
+    return float(Decimal(str(x)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
+
+
+def fetch(item: str, start: str = START):
     CACHE.mkdir(parents=True, exist_ok=True)
-    f = CACHE / f"{item}.json"
+    f = CACHE / (f"{item}.json" if start == START else f"{item}_from_{start[-4:]}.json")
     if f.exists():
         return json.loads(f.read_text())
-    q = urllib.parse.urlencode({"itemNumber": item, "startDate": START, "endDate": END})
+    q = urllib.parse.urlencode({"itemNumber": item, "startDate": start, "endDate": END})
     req = urllib.request.Request(f"{API}?{q}", headers={"User-Agent": "portfolio-estimate/1.0"})
     with urllib.request.urlopen(req, timeout=60) as r:
         data = json.loads(r.read().decode())
@@ -52,9 +74,9 @@ def fetch(item: str):
 
 
 def weighted(data):
-    qty = ext = 0.0
-    n = 0
-    contracts = set()
+    """Quantity-weighted low-bid unit price after the outlier screen.
+    Returns (price, quantity, contracts, bids used, bids dropped)."""
+    recs = []
     for region in data or []:
         for rec in region.get("records", []):
             if rec.get("bidRank") not in (1, "1"):
@@ -62,54 +84,87 @@ def weighted(data):
             q = float(rec.get("btoqty") or 0)
             if q <= 0:
                 continue
-            qty += q
-            ext += money(rec.get("btxtamt"))
-            n += 1
-            contracts.add(rec.get("contid"))
-    return (ext / qty if qty else None), qty, len(contracts)
+            recs.append((q, money(rec.get("btxtamt")), rec.get("contid")))
+    if not recs:
+        return None, 0.0, 0, 0, 0
+    med = statistics.median(a / q for q, a, _ in recs)
+    keep = [r for r in recs if OUTLIER[0] * med <= r[1] / r[0] <= OUTLIER[1] * med]
+    qty = sum(q for q, _, _ in keep)
+    ext = sum(a for _, a, _ in keep)
+    return ext / qty, qty, len({c for _, _, c in keep}), len(keep), len(recs) - len(keep)
 
 
 def main():
     rows = list(csv.DictReader(open(OUT / "quantities.csv")))
-    lines = []
-    total = 0.0
-    missing = []
-    notes = []
+    lines, notes, missing = [], [], []
+    priced = {}
     for r in rows:
-        data = fetch(r["item"])
-        price, q, ncon = weighted(data)
-        if r["item"] in OVERRIDES:
-            price, why = OVERRIDES[r["item"]]
-            notes.append(f"{r['item']}: {why}.")
-        qty = float(r["quantity"])
-        amt = (price or 0) * qty
-        total += amt
+        item = r["item"]
+        if item in ALLOWANCES:
+            continue
+        price, q, ncon, used, dropped = weighted(fetch(item))
+        basis = f"{ncon}"
+        if item in WIDE and price is None:
+            price, q, ncon, used, dropped = weighted(fetch(item, WIDE[item]))
+            basis = f"{ncon}*"
+            notes.append(f"{item}: no low bids in the window; weighted average of {used} low bids "
+                         f"{WIDE[item][-4:]} to {END[-4:]}.")
+        if item in OVERRIDES:
+            price, why = OVERRIDES[item]
+            basis = "see note"
+            notes.append(f"{item}: {why}.")
+        elif ncon and ncon <= THIN:
+            notes.append(f"{item}: priced from {ncon} contract{'s' if ncon > 1 else ''} only.")
+        if dropped:
+            notes.append(f"{item}: {dropped} low bid{'s' if dropped > 1 else ''} outside {OUTLIER[0]} to "
+                         f"{OUTLIER[1]:.0f} times the median unit price dropped.")
         if price is None:
-            missing.append(r["item"])
+            missing.append(item)
+        priced[item] = (cents(price) if price else 0.0, basis)
+    items_total = sum(dollars(priced[r["item"]][0] * float(r["quantity"])) for r in rows if r["item"] in priced)
+    for item, (share, why) in ALLOWANCES.items():
+        priced[item] = (float(dollars(items_total * share)), "allowance")
+        notes.append(f"{item}: {why}.")
+    total = 0
+    for r in rows:
+        price, basis = priced[r["item"]]
+        qty = float(r["quantity"])
+        amt = dollars(price * qty)
+        total += amt
         lines.append([r["item"], r["description"], r["unit"], r["quantity"],
-                      f"{price:,.2f}" if price else "no bids", f"{amt:,.0f}", ncon])
-    mob = total * MOBILIZATION
-    cont = (total + mob) * CONTINGENCY
+                      f"{price:,.2f}" if price else "no bids", f"{amt:,}", basis])
+    mob = dollars(total * MOBILIZATION)
+    cont = dollars((total + mob) * CONTINGENCY)
     grand = total + mob + cont
     with open(OUT / "estimate.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["item", "description", "unit", "quantity", "unit_price", "amount", "contracts_priced"])
         w.writerows(lines)
+    with open(OUT / "estimate_totals.csv", "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["line", "amount"])
+        w.writerows([["Subtotal, items", total], [f"699.040001 Mobilization ({MOBILIZATION:.0%} of items)", mob],
+                     [f"Contingency ({CONTINGENCY:.0%} of items and mobilization)", cont], ["Total", grand]])
+    (OUT / "estimate_notes.json").write_text(json.dumps(notes, indent=1))
     md = ["# Engineer's estimate (preliminary)\n",
           f"Unit prices: statewide quantity-weighted average of low bids, NYSDOT lettings {START} to {END}, "
-          "from the NYSDOT Pay Item Catalog bid history. Self-directed portfolio project; fictional site.\n",
+          "from the NYSDOT Pay Item Catalog bid history, after dropping low bids outside "
+          f"{OUTLIER[0]} to {OUTLIER[1]:.0f} times the median unit price. Exceptions are listed in the notes. "
+          "Self-directed portfolio project; fictional site.\n",
           "| Item | Description | Unit | Qty | Unit price $ | Amount $ | Contracts |",
           "|---|---|---|---|---|---|---|"]
     md += ["| " + " | ".join(str(x) for x in l) + " |" for l in lines]
-    md += ["", f"| | **Subtotal, items** | | | | **{total:,.0f}** | |",
-           f"| | Mobilization ({MOBILIZATION:.0%}) | | | | {mob:,.0f} | |",
-           f"| | Contingency ({CONTINGENCY:.0%}) | | | | {cont:,.0f} | |",
-           f"| | **Total** | | | | **{grand:,.0f}** | |", ""]
-    if notes:
-        md.append("Price notes: " + " ".join(notes))
+    md += [f"| | **Subtotal, items** | | | | **{total:,}** | |",
+           f"| 699.040001 | Mobilization ({MOBILIZATION:.0%} of items) | | | | {mob:,} | |",
+           f"| | Contingency ({CONTINGENCY:.0%} of items and mobilization) | | | | {cont:,} | |",
+           f"| | **Total** | | | | **{grand:,}** | |", ""]
+    if any(str(l[-1]).endswith("*") for l in lines):
+        md += ["\\* priced from a wider window, see notes.", ""]
+    md.append("Price notes:\n")
+    md += [f"- {n}" for n in notes]
     if missing:
-        md.append("No bids in the window (priced at 0, need a manual price): " + ", ".join(missing))
-    (OUT / "estimate.md").write_text("\n".join(md))
+        md.append("\nNo bids (priced at 0, need a manual price): " + ", ".join(missing))
+    (OUT / "estimate.md").write_text("\n".join(md) + "\n")
     print("\n".join(md))
 
 

@@ -34,15 +34,19 @@ def sheet_model(dgnfile, name, seed):
     u = UnitDefinition.GetStandardUnit(StandardUnit.eEnglishInches)
     mi.SetWorkingUnits(u, u)
     try:
+        # the sheet definition is edited in place; its size and origin are in storage units (UORs),
+        # the units only set how the sheet size is shown. 34 x 22 in. = ANSI D, printed at 1:1.
+        k = mi.GetUorPerMeter() * INCH
         sd = mi.GetSheetDef()
         sd.Enable(True)
         sd.SetUnits(u)
-        sd.SetSize(34.0, 22.0)
-        sd.SetOrigin(DPoint2d(0, 0)) if hasattr(sd, "SetOrigin") else None
-        if hasattr(mi, "SetSheetDef"):
-            mi.SetSheetDef(sd)
-        else:
-            mi.SheetDef = sd
+        sd.SetSize(34.0 * k, 22.0 * k)
+        sd.SetOrigin(DPoint2d(0, 0))
+        sd.SetFormName("ANSI D")
+        sd.SetPltFileName("pdf.pltcfg")
+        sd.SetPlotScaleFactor(1.0)
+        sd.SetSheetNumber(int(name[:2]))
+        sd.SetSheetName(name[3:])
     except Exception as e:
         log("sheetdef %s: %s" % (name, e))
     m.SetModelInfo(mi)
@@ -81,6 +85,7 @@ def main():
     active = ISessionMgr.ActiveDgnModelRef.GetDgnModel()
     dgnfile = active.GetDgnFile()
     lv = B.make_levels(dgnfile, data["levels"])
+    styles = B.make_linestyles(dgnfile, 1.0)
     for sh in data["sheets"]:
         try:
             m = sheet_model(dgnfile, sh["name"], None)
@@ -88,6 +93,7 @@ def main():
                 continue
             uor_in = m.GetModelInfo().GetUorPerMeter() * INCH
             b = B.Builder(m, uor_in, lv, {"cells": data["cells"], "levels": data["levels"]})
+            b.styles = styles
             n = bad = 0
             for d in sh["elements"]:
                 try:

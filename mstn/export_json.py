@@ -14,27 +14,33 @@ import design as D  # noqa: E402
 
 OUT = Path(__file__).resolve().parent / "json"
 
-# level: (MicroStation colour index, weight, line style number, description)
+# level: (MicroStation color index, weight, line style number, description)
 LEVELS = {
     "EX-ROW": (9, 0, 4, "Existing right of way"),
     "EX-CURB": (9, 1, 0, "Existing curb and edge of pavement"),
     "EX-LANE-LINE": (9, 0, 2, "Existing lane lines"),
     "EX-PVMT-MARK": (9, 1, 0, "Existing stop bars, crosswalks, edge lines"),
     "EX-TEXT": (9, 0, 0, "Existing conditions labels"),
+    "EX-SIDEWALK": (9, 0, 0, "Existing sidewalk and curb ramps"),
+    "EX-UTIL": (9, 0, 0, "Existing utility pole and service lateral (by the utility)"),
     "RM-SIGNAL": (3, 2, 0, "Signal equipment to be removed"),
-    "RM-LOOP": (3, 1, 2, "Inductive loops to be removed"),
+    "AB-LOOP": (9, 1, 2, "Existing inductive loops, abandoned in place"),
     "PR-SIG-POLE": (1, 3, 0, "Proposed mast-arm poles and arms"),
     "PR-SIG-HEAD": (1, 2, 0, "Proposed vehicle signal heads"),
     "PR-SIG-PED": (1, 2, 0, "Proposed pedestrian heads, APS, pedestals"),
     "PR-SIG-DETECT": (2, 1, 3, "Proposed radar detection zones and sensors"),
     "PR-SIG-DETECT-ADV": (2, 1, 0, "Proposed advance radar sensors"),
+    "PR-SIG-SENSOR": (2, 1, 0, "Proposed stop-bar radar sensors"),
     "PR-SIG-CABINET": (1, 2, 0, "Proposed controller cabinet"),
-    "PR-CONDUIT-SIG": (1, 2, 2, "Proposed signal conduit"),
+    "PR-CONDUIT-SIG": (1, 2, "NYS Signal Conduit", "Proposed signal conduit"),
     "PR-PULLBOX": (1, 2, 0, "Proposed pullboxes"),
     "PR-LTG-POLE": (6, 3, 0, "Proposed light standards, arms, luminaires"),
-    "PR-CONDUIT-LTG": (6, 2, 2, "Proposed lighting conduit"),
-    "PR-SERVICE": (4, 2, 0, "Proposed electric service"),
+    "PR-CONDUIT-LTG": (6, 2, "NYS Lighting Conduit", "Proposed lighting conduit"),
+    "PR-SERVICE": (1, 2, 0, "Proposed electric service (meter pedestal)"),
+    "PR-CONDUIT-BORE": (1, 1, 0, "Proposed trenchless conduit crossings (680.5301)"),
+    "PR-REF-SIG": (8, 0, 0, "Signal equipment shown for reference on the lighting plan (not paid there)"),
     "PR-TEXT": (0, 0, 0, "Proposed labels"),
+    "PR-BASELINE": (0, 0, 7, "NY 990 baseline and stationing"),
 }
 
 Q = {}
@@ -55,7 +61,8 @@ def conduit_runs():
         runs.append(("sig", N[pb], D.POLE_XY[p], sig[f"{pb} to {p} base"]))
     for ps, pb in D.PEDESTAL_PB.items():
         runs.append(("sig", N[pb], D.PEDESTALS[ps], sig[f"{pb} to {ps}"]))
-    runs.append(("sig", N["PB-C"], (N["PB-C"][0], D.ROW_SR), sig["Spare communications conduit, PB-C to ROW line"]))
+    runs.append(("sig", D.CABINET_XY, N["PB-C"], sig["Cabinet to PB-C"]))
+    runs.append(("sig", D.CABINET_XY, D.SPARE_END, sig["Spare communications conduit, cabinet to ROW line"]))
     runs.append(("sig", D.SERVICE_XY, D.CABINET_XY, sig["Service pedestal to cabinet"]))
     ltg = D.LIGHT_CONDUIT
     seen = set()
@@ -90,6 +97,8 @@ def nearest_pole(x, y):
 
 
 def item_for(block, layer, x, y, fname):
+    if layer == "PR-REF-SIG":          # signal equipment shown for reference on the lighting plan: paid on sheet 05
+        return None, 0
     if layer.startswith("RM-"):
         return "680.79000001", 1
     if block == "SIG_POLE":
@@ -103,7 +112,7 @@ def item_for(block, layer, x, y, fname):
     if block == "APS":
         return "680.8151", 1
     if block == "PED_POST":
-        return "680.671002", 1
+        return "680.670802", 1
     if block == "PULLBOX":
         return ("670.3006" if fname == "lighting" else "680.510601"), 1
     if block == "CABINET":
@@ -154,7 +163,8 @@ def export(name):
         if e.dxftype() == "INSERT":
             x, y = e.dxf.insert.x, e.dxf.insert.y
             it, q = item_for(e.dxf.name, e.dxf.layer, x, y, name)
-            d = {"t": "cell", "lv": e.dxf.layer, "name": e.dxf.name, "p": [x, y], "rot": e.dxf.rotation}
+            d = {"t": "cell", "lv": e.dxf.layer, "name": e.dxf.name, "p": [x, y], "rot": e.dxf.rotation,
+                 "scale": e.dxf.xscale}
             if it:
                 d["item"] = {"PayItem": it, "Description": Q[it][0], "Unit": Q[it][1], "Quantity": q}
             els.append(d)
@@ -165,6 +175,15 @@ def export(name):
             if d["t"] == "text" and name == "lighting":
                 d["h"] *= 1.8   # lighting plan prints at 1" = 40'
 
+            if d["lv"] == "PR-CONDUIT-BORE" and d["t"] == "shape":
+                # the outline stops at the pullbox edges; the pay length is pullbox to pullbox (D.CROSSINGS)
+                pts = d["p"]
+                mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
+                N = D.NODES
+                a_, b_ = min(D.CROSSINGS, key=lambda e: math.hypot((N[e[0]][0] + N[e[1]][0]) / 2 - mx,
+                                                                   (N[e[0]][1] + N[e[1]][1]) / 2 - my))
+                ft = round(D.edge_len(a_, b_))
+                d["item"] = {"PayItem": "680.5301", "Description": Q["680.5301"][0], "Unit": "LF", "Quantity": ft}
             if d["lv"] in ("PR-CONDUIT-SIG", "PR-CONDUIT-LTG") and d["t"] == "line":
                 it, q = conduit_item("sig" if d["lv"] == "PR-CONDUIT-SIG" else "ltg", *d["p"])
                 if it:

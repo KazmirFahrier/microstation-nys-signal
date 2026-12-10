@@ -1,0 +1,208 @@
+[
+ {
+  "key": "03",
+  "totalAwardAMT": "$1,558.00",
+  "totalEXTAMT": "$146,952.00",
+  "totalQty": 186.0,
+  "weightedAverage": "$790.06",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$634.33",
+  "totalsumofbyregion": "$27,910.67",
+  "overallAverageRegionsBidRankPrice": "$566.72",
+  "records": [
+   {
+    "item": "680.81230008",
+    "contid": "D265702",
+    "cnpcn": "350204",
+    "cndtlet": "7/30/2026",
+    "cndescr": "I-81 VIADUCT (COMMUNITY GRID) - CONTRACT 6A",
+    "btuprice": "$758.00",
+    "btxtamt": "$33,352.00",
+    "btoqty": 44.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "$27,910.67",
+    "contractAverageBidRankPrice": "$634.33"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265136",
+    "cnpcn": "350193",
+    "cndtlet": "5/16/2024",
+    "cndescr": "I-81 VIADUCT (COMMUNITY GRID) - CONTRACT 4",
+    "btuprice": "$800.00",
+    "btxtamt": "$113,600.00",
+    "btoqty": 142.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "08",
+  "totalAwardAMT": "$4,985.79",
+  "totalEXTAMT": "$85,443.16",
+  "totalQty": 114.0,
+  "weightedAverage": "$749.50",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$745.09",
+  "totalsumofbyregion": "$11,176.39",
+  "overallAverageRegionsBidRankPrice": "$566.72",
+  "records": [
+   {
+    "item": "680.81230008",
+    "contid": "D265691",
+    "cnpcn": "881527",
+    "cndtlet": "2/5/2026",
+    "cndescr": "TRAFFIC SIGNAL IMPROVEMENTS - US 9W, NY 119, 117, 22, 100B",
+    "btuprice": "$675.00",
+    "btxtamt": "$37,800.00",
+    "btoqty": 56.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265529",
+    "cnpcn": "80PS06",
+    "cndtlet": "1/22/2026",
+    "cndescr": "HIGHWAY PEDESTRIAN SAFETY IMPROVEMENTS",
+    "btuprice": "$650.00",
+    "btxtamt": "$7,150.00",
+    "btoqty": 11.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$7,590.00",
+    "contractAverageBidRankPrice": "$690.00"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265565",
+    "cnpcn": "813132",
+    "cndtlet": "9/25/2025",
+    "cndescr": "RTE 22 AT EDGEWOOD RD INTERSECTION SIGNALIZATION",
+    "btuprice": "$600.00",
+    "btxtamt": "$3,600.00",
+    "btoqty": 6.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265402",
+    "cnpcn": "800224",
+    "cndtlet": "2/20/2025",
+    "cndescr": "REHAB/IMPROVEMENTS & CULVERT REPLACEMENTS- NYS Rts 94 & 17A",
+    "btuprice": "$810.79",
+    "btxtamt": "$3,243.16",
+    "btoqty": 4.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "$3,586.39",
+    "contractAverageBidRankPrice": "$896.60"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265238",
+    "cnpcn": "881488",
+    "cndtlet": "4/25/2024",
+    "cndescr": "Route 9D Breakneck Tunnel Lighting Replacement",
+    "btuprice": "$1,400.00",
+    "btxtamt": "$5,600.00",
+    "btoqty": 4.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265198",
+    "cnpcn": "807419",
+    "cndtlet": "2/29/2024",
+    "cndescr": "Route 45 Complete Streets Improvements",
+    "btuprice": "$850.00",
+    "btxtamt": "$28,050.00",
+    "btoqty": 33.0,
+    "cndistr": "08",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "07",
+  "totalAwardAMT": "$1,005.15",
+  "totalEXTAMT": "$31,408.16",
+  "totalQty": 54.0,
+  "weightedAverage": "$581.63",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$566.72",
+  "records": [
+   {
+    "item": "680.81230008",
+    "contid": "D265645",
+    "cnpcn": "780750",
+    "cndtlet": "12/4/2025",
+    "cndescr": "SIGNAL IMPROVEMENTS PROJECT 2026-2027",
+    "btuprice": "$614.92",
+    "btxtamt": "$28,286.32",
+    "btoqty": 46.0,
+    "cndistr": "07",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.81230008",
+    "contid": "D265458",
+    "cnpcn": "7SUP14",
+    "cndtlet": "3/13/2025",
+    "cndescr": "INTERSECTION IMPROVEMENTS",
+    "btuprice": "$390.23",
+    "btxtamt": "$3,121.84",
+    "btoqty": 8.0,
+    "cndistr": "07",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "09",
+  "totalAwardAMT": "$599.00",
+  "totalEXTAMT": "$28,752.00",
+  "totalQty": 48.0,
+  "weightedAverage": "$599.00",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$449.00",
+  "totalsumofbyregion": "$21,552.00",
+  "overallAverageRegionsBidRankPrice": "$566.72",
+  "records": [
+   {
+    "item": "680.81230008",
+    "contid": "D265156",
+    "cnpcn": "9FAS22",
+    "cndtlet": "5/9/2024",
+    "cndescr": "SIGNAL REPLACEMENTS - RTE 17C AND 26, BROOME COUNTY",
+    "btuprice": "$599.00",
+    "btxtamt": "$28,752.00",
+    "btoqty": 48.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "$21,552.00",
+    "contractAverageBidRankPrice": "$449.00"
+   }
+  ]
+ }
+]

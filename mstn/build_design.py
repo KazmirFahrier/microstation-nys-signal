@@ -24,17 +24,17 @@ from MSPyDgnPlatform import *
 from MSPyDgnView import *
 from MSPyMstnPlatform import *
 
-SFT = 1200.0 / 3937.0  # US survey foot in metres
+SFT = 1200.0 / 3937.0  # US survey foot in meters
 
 
-def setup_units(model):
+def setup_units(model, annot=240.0):
     mi = model.GetModelInfo()
     mu = UnitDefinition.GetStandardUnit(StandardUnit.eEnglishSurveyFeet)
     su = UnitDefinition.GetStandardUnit(StandardUnit.eEnglishSurveyInches)
     st = mi.SetWorkingUnits(mu, su)
     mi.SetLinearPrecision(PrecisionFormat.eDecimal2Places) if hasattr(PrecisionFormat, "eDecimal2Places") else None
     try:
-        mi.SetAnnotationScaleFactor(240.0)
+        mi.SetAnnotationScaleFactor(annot)
         mi.SetIsUseAnnotationScaleOn(True)
     except Exception as e:
         log("annot scale: %s" % e)
@@ -65,6 +65,37 @@ def make_levels(dgnfile, levels):
     return ids
 
 
+
+# Custom conduit line styles: dash patterns given in plotted inches, stored in the file's master units
+LINESTYLES = {
+    "NYS Signal Conduit": [(True, 0.25), (False, 0.06), (True, 0.06), (False, 0.06)],
+    "NYS Lighting Conduit": [(True, 0.25), (False, 0.06), (True, 0.06), (False, 0.06), (True, 0.06), (False, 0.06)],
+}
+
+
+def make_linestyles(dgnfile, per_inch):
+    """Create the custom conduit line styles in the file (if missing) and return {name: style number}.
+    per_inch = master units per plotted inch (20 for a 1"=20' plan in feet, 1 for a sheet in inches)."""
+    nums = {}
+    for name, strokes in LINESTYLES.items():
+        try:
+            mp = LineStyleManager.GetLineStyleMap(dgnfile)
+            if mp is None or mp.GetLineStyleEntry(name) is None:
+                lc = LsComponent.CreateLineCodeComponent(name)
+                for dash, length in strokes:
+                    lc.AppendStroke(LsStrokeData.Create(dash, length * per_inch))
+                st1 = lc.AddToDgn(dgnfile)
+                ls = LineStyleHandle.Create(name)
+                ls.SetUnitsType(LsUnit.eMaster)
+                ls.SetComponent(lc)
+                st2 = ls.AddToDgn(dgnfile)
+                log("line style %s: component %s, style %s" % (name, st1, st2))
+            nums[name] = LineStyleManager.GetNumberFromName(name, dgnfile, True)
+        except Exception as e:
+            log("line style %s failed: %s" % (name, e))
+    log("line styles %s" % nums)
+    return nums
+
 class Builder:
     def __init__(self, model, uor, levels, data):
         self.m, self.k, self.lv, self.cells = model, uor, levels, data["cells"]
@@ -87,7 +118,10 @@ class Builder:
         ps.SetLevel(self.lv.get(lv, 64))
         ps.SetColor(0xFFFFFFFF)   # by level
         ps.SetWeight(0xFFFFFFFF)  # by level
-        ps.SetLinestyle(self.levels_data.get(lv, [0, 0, 0])[2], None)
+        st = self.levels_data.get(lv, [0, 0, 0])[2]
+        if isinstance(st, str):
+            st = getattr(self, "styles", {}).get(st, 2)
+        ps.SetLinestyle(st, None)
         ps.Apply(eeh)
 
     def prim(self, d, xf=None):
@@ -229,9 +263,10 @@ def main():
         mi = model.GetModelInfo(); mi.SetName(job["model"]); model.SetModelInfo(mi)
     except Exception as e:
         log("rename: %s" % e)
-    uor = setup_units(model)
+    uor = setup_units(model, job.get("plot_scale", 240.0))
     lv = make_levels(dgnfile, data["levels"])
     b = Builder(model, uor, lv, data)
+    b.styles = make_linestyles(dgnfile, job.get("plot_scale", 240.0) / 12.0)
     try:
         it = item_type(dgnfile)
     except Exception:

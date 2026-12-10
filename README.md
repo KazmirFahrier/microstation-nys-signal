@@ -7,93 +7,124 @@ lighting items, NYSDOT standard sheets, the MUTCD 11th Edition with the New York
 ANSI/IES RP-8-22 and NEC 2023. The site, route numbers and survey are invented.
 
 **Plan set:** [`pdf/NY990_CR47_Plan_Set.pdf`](pdf/NY990_CR47_Plan_Set.pdf), nine 34 x 22 in. sheets
-printed from MicroStation 2026 (Bentley Education license, so each sheet carries the
-"Academic use only" stamp). Single sheets are in `pdf/sheets/`.
+printed from MicroStation 2026 through a saved Print Organizer set (Bentley Education license, so
+each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/sheets/`.
+
+## Design summary
+
+| Element | Design |
+|---|---|
+| Roads | NY 990: 72 ft curb to curb, 5 lanes, 45 mph. CR 47: 44 ft curb to curb, 3 lanes, 35 mph |
+| Signal support | 4 mast-arm poles: 2 with 45 ft arms over NY 990, 2 with 35 ft arms over CR 47; one-way mast-arm brackets |
+| Vehicle heads | 10 heads, 12 in. LED with retroreflective-border backplates; 4-section flashing yellow arrow heads for the NY 990 left turns |
+| Phasing | NEMA dual ring: lead-lead protected-permissive lefts on NY 990, each flashing yellow arrow tied to the opposing through phase; permissive lefts on CR 47 |
+| Vehicle timing | Yellow 4.3 s and red clearance 1.5 s on NY 990 (45 mph), 3.6 s and 2.5 s on CR 47 (35 mph); initial values for the timing study |
+| Pedestrians | 8 push-button pedestals (8 ft) at the MUTCD 4I.05 locations, each with a countdown head and APS; walk 7 s, flashing don't walk at 3.5 ft/s (13 s and 21 s), buffer 5.8 to 6.1 s, total checked at 3.0 ft/s |
+| Detection | Radar: stop-bar zones by lane group from four approach sensors (NY 990 left-turn lanes 0 to 60 ft with a 3 s delay, all other lanes 0 to 80 ft), plus two advance sensors on NY 990 for the dilemma zone (165 to 365 ft) |
+| Lighting | 8 LED luminaires on 40 ft standards: 4 x 170 W Type III at the corners, 4 x 75 W Type II along NY 990; 2.1 fc average by the lumen method against the 2.0 fc RP-8-22 target |
+| Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V, maximum voltage drop 0.33% |
+| Conduit | Signal RPC: 768 LF of 3 in. and 248 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,411 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 468 LF of trenchless road crossings (680.5301: 268 LF signal, 200 LF lighting) |
+| Estimate | 42 pay items, $794,204 including 4% mobilization and 10% contingency |
 
 ## Sheets
 
 | No. | Title | Scale | Contents |
 |---|---|---|---|
 | 1 | Title sheet | none | Location sketch, index of sheets, design summary |
-| 2 | General notes and legend | none | General notes, legend cells for every device |
-| 3 | Estimate of quantities | none | 41 pay items, unit prices, mobilization, contingency, total $508,862 |
-| 4 | Removals plan | 1" = 20' | Span-wire signal, wood poles, heads, cabinet and loops to remove |
-| 5 | Signal plan | 1" = 20' | Mast-arm poles, heads, pedestrian signals, APS, radar zones and sensors, cabinet, service, pullboxes, conduit |
-| 6 | Signal details and schedules | none | Pole and head schedules, pedestrian timing, signal faces, NEMA dual-ring phasing, cable schedule |
-| 7 | Lighting plan | 1" = 40' | Light standards, luminaires on signal poles, circuits A and B, conduit, pullboxes |
-| 8 | Lighting circuits and calculations | none | One-line diagram, luminaire schedule with voltage drop, illuminance check, service load |
+| 2 | General notes and legend | none | 14 general notes, legend cells for every device and line type, 19 abbreviations |
+| 3 | Estimate of quantities | none | 42 pay items priced from NYSDOT bid history, mobilization, contingency, total $794,204, pricing notes |
+| 4 | Removals plan | 1" = 20' | Span-wire signal to remove: wood poles, span and tether wires, heads, cabinet and loop lead-in cables; loops and lead-in conduit abandoned in place; existing service disconnected by the utility |
+| 5 | Signal plan | 1" = 20' | Mast-arm poles, heads, push-button pedestals with countdown heads and APS, radar zones and sensors, cabinet, service, pullboxes, conduit, trenchless crossings, NY 990 baseline with stationing, equipment locations by station and offset |
+| 6 | Signal details and schedules | as noted | Pole and head schedules, vehicle and pedestrian timing, detector schedule, signal faces, head and cabinet materials, NEMA dual-ring phasing, conduit, cable and foundation schedules, typical push-button pedestal location (1" = 5') |
+| 7 | Lighting plan | 1" = 40' | Light standards and luminaires, circuits A and B, lighting conduit and pullboxes, road crossings, NY 990 baseline with stationing, locations by station and offset |
+| 8 | Lighting circuits and calculations | none | One-line diagram, luminaire schedule with voltage drop, illuminance check, lighting conduit and cable schedule, service load calculation |
 | 9 | Standard sheets and special notes | none | NYSDOT standard sheet subjects used, APS and radar detection special notes |
 
 ## MicroStation features used
 
 | Feature | Where |
 |---|---|
-| Design models in US survey feet, annotation scale 1" = 20' | `dgn/basemap.dgn`, `removals.dgn`, `signal.dgn`, `lighting.dgn` |
-| Levels by discipline (EX-, RM-, PR-, SHT-), colour and weight by level | every file |
+| Design models in US survey feet with annotation scale: 1" = 20' (removals, signal), 1" = 40' (lighting) | `dgn/basemap.dgn`, `removals.dgn`, `signal.dgn`, `lighting.dgn` |
+| Levels by discipline (EX-, AB-, RM-, PR-, SHT-) with color, weight and line style by level | every file |
 | Base map attached as a reference to each design model | removals, signal and lighting models |
-| Cells for poles, heads, pedestrian signals, APS, radar sensors, pullboxes, cabinet, service, light standards and luminaires | design models, legend on sheet 2 |
-| Item Types: library `NYSDOT_PayItems`, type `PayItem` (PayItem, Description, Unit, Quantity) on every pay element | design models |
+| Cells for poles, heads, pedestrian signals, APS, pedestals, radar sensors, pullboxes, cabinet, service, light standards and luminaires | design models, legend on sheet 2 |
+| Custom line styles `NYS Signal Conduit` (dash-dot) and `NYS Lighting Conduit` (dash-dot-dot), defined in plotted inches | conduit on sheets 5 and 7, legend on sheet 2 |
+| Item Types: library `NYSDOT_PayItems`, type `PayItem` (PayItem, Description, Unit, Quantity) on 133 pay elements | design models |
 | Report definition Reports > NYSDOT > Pay Item Quantities | design files |
-| Sheet models 34 x 22 in. with border and title block; design models referenced at 1" = 20' and 1" = 40' with clip boundaries (base map nested) | `dgn/NY990_CR47_Sheets.dgn` |
-| PDF output through the PDF printer driver (`pdf.pltcfg`, ANSI D, 1:1) | `pdf/` |
+| Sheet models 34 x 22 in. with sheet definitions (ANSI D, sheet numbers), border and title block; design models referenced at 1" = 20' and 1" = 40' with clip boundaries (base map nested) | `dgn/NY990_CR47_Sheets.dgn` |
+| Print Organizer set of the nine sheet models: PDF printer driver (`pdf.pltcfg`), ANSI D, each sheet by its sheet boundary at 1:1 | `dgn/NY990_CR47_Plan_Set.pset`, `pdf/` |
 
 ## Quantity check
 
-The pay quantities are taken off the model. Each pole, head, pedestrian signal, APS, radar sensor,
-pullbox, cabinet, service, light standard, luminaire and conduit run carries its pay item in an Item
-Type, conduit runs with their length times the number of conduits. `mstn/item_report.py` reads the
-Item Types back out of the DGN files inside MicroStation and `mstn/compare_items.py` checks them
-against the calculated quantities: see [`calcs/out/item_type_check.md`](calcs/out/item_type_check.md).
-The other pay items (cable, signal modules, foundations, conductors) come from the schedules and
-calculations.
+The pay quantities are taken off the model. Each pole, head, pedestal, pedestrian signal, APS,
+radar sensor, pullbox, cabinet, service, light standard, luminaire, conduit run and trenchless
+crossing carries its pay item in an Item Type; conduit runs carry their length times the number of
+conduits. `mstn/item_report.py` reads the Item Types back out of the DGN files inside MicroStation
+(`mstn/out/items_*.csv`) and `mstn/compare_items.py` checks them against the calculated quantities:
+20 of the 42 pay items are measured on the model and all 20 match (the lump-sum removal item,
+680.79000001, is carried by the nine elements it removes and counted once); see
+[`calcs/out/item_type_check.md`](calcs/out/item_type_check.md). The other 22 (cable, signal
+modules, foundations, conductors, trench) come from the schedules and calculations.
 
 ## Calculations and estimate
 
-`calcs/design.py` holds the geometry, device counts and electrical calculations and writes
-`calcs/out/calculations.md`, `quantities.csv` and `voltage_drop.csv`. `calcs/price.py` prices the
-quantities from NYSDOT bid history (statewide quantity-weighted low bids, cached in
-`data/bid_history/`) and writes `calcs/out/estimate.md`.
+`calcs/design.py` holds the geometry, device counts and the signal and electrical calculations
+(mast arms, heads, pedestrian and vehicle timing, radar zones, illuminance, service load, voltage
+drop, quantities) and writes `calcs/out/calculations.md`, `quantities.csv` and `voltage_drop.csv`.
+`calcs/price.py` prices the quantities from NYSDOT bid history (statewide quantity-weighted low
+bids, lettings 12/2023 to 12/2026, cached in `data/bid_history/`) and writes
+`calcs/out/estimate.md`. `calcs/item_catalog.py` checks every item number and unit against the
+NYSDOT Pay Item Catalog: 42 items, 0 problems
+([`calcs/out/item_catalog_check.md`](calcs/out/item_catalog_check.md)).
 
 ```
 python3 calcs/design.py
 python3 calcs/price.py
+python3 calcs/item_catalog.py
 ```
+
+These three need only the Python standard library. The drawing scripts need `ezdxf` and
+`pymupdf` (`pip install -r requirements.txt`).
 
 ## How the drawings were built
 
 The plan geometry is generated from the same design module as the calculations, so the drawings,
 schedules and quantities cannot drift apart.
 
-1. `src/basemap.py` writes the base map, removals, signal and lighting layouts to `dxf/`.
+1. `src/basemap.py` writes the base map, removals, signal and lighting layouts to `dxf/`, placing
+   labels with a simple collision check.
 2. `mstn/export_json.py` turns them into element lists with levels, cells and pay-item tags
-   (`mstn/json/`); `mstn/sheets_json.py` lays out the nine sheets.
+   (`mstn/json/`); `mstn/sheets_json.py` lays out the nine sheets from the same calculations.
 3. Inside MicroStation, through its Python API: `mstn/build_design.py` creates each design model
-   (working units, levels, cells, elements, Item Type library, base map reference),
-   `mstn/tag_all.py` attaches the Item Types, and `mstn/build_sheets.py` creates the sheet models,
-   draws the sheets and attaches the design models at plan scale.
-4. Each sheet model is printed with MicroStation print key-ins (`printall` in `mstn/vmrun.sh`) and
-   `mstn/merge_pdfs.py` binds the set.
+   (working units, annotation scale, levels, line styles, cells, elements, Item Type library, base
+   map reference), `mstn/tag_all.py` attaches the Item Types, and `mstn/build_sheets.py` creates
+   the sheet models and sheet definitions, draws the sheets and attaches the design models at plan
+   scale.
+4. The set is printed from the saved Print Organizer set (`porg` in `mstn/vmrun.sh`) and
+   `mstn/merge_pdfs.py --po` adds the bookmarks and document properties; `printall` prints each
+   sheet model to its own PDF with print key-ins.
 5. `mstn/item_report.py` (inside MicroStation) and `mstn/compare_items.py` check the quantities.
 
 MicroStation ran in a Windows 11 ARM virtual machine (UTM) on a Mac and was driven from the Mac:
 `mstn/vmrun.sh` pushes the scripts in, starts MicroStation through a scheduled task in the user's
 session (`mstn/run_as_a.bat`, `mstn/mrun.ps1`) and sends `python load` and print key-ins through
-MicroStation's COM interface.
+MicroStation's COM interface. Build notes and lessons: [`docs/build_plan.md`](docs/build_plan.md).
 
 ## Files
 
-- `dgn/` MicroStation design files and the sheet file
+- `dgn/` MicroStation design files, the sheet file and the Print Organizer set
 - `pdf/` printed plan set and single sheets
-- `calcs/` design calculations, quantities, estimate and the Item Type check
+- `calcs/` design calculations, quantities, estimate, pay item catalog check and Item Type check
 - `dxf/` generated layouts (DXF)
-- `mstn/` MicroStation build scripts
-- `data/` NYSDOT Pay Item Catalog export and cached bid history
-- `docs/` build plan and notes
+- `mstn/` MicroStation build scripts and the Item Type report output
+- `data/` NYSDOT Pay Item Catalog export, cached catalog lookups and bid history
+- `docs/` build notes
 
 ## Open items
 
-- Conduit is drawn with a standard dashed line code; a custom line style with a "C" or "L" symbol
-  every 20 ft is not built yet.
-- The set is printed sheet by sheet with print key-ins rather than from a saved Print Organizer set.
-- Lighting: DIALux evo point-by-point run for average and uniformity; the lumen-method check gives
-  2.1 fc average against the 2.0 fc RP-8-22 intersection target.
+- The conduit line styles are dash patterns; a version with a "C" or "L" symbol every 20 ft is
+  not built.
+- Lighting: a point-by-point run (DIALux evo with the manufacturer's IES files) must confirm the
+  average and Eavg/Emin of 3.0 or less; the lumen method gives 2.1 fc against the 2.0 fc target.
+- Signal timing values are initial settings; the Engineer's timing study sets the final timing.
+- Foundation depths are assumed; confirm them by borings.

@@ -1,13 +1,16 @@
 item,description,unit,quantity,sheet
-680.79000001,"Remove traffic signal equipment (span wire, 4 wood poles, heads, loops, cabinet)",LS,1,4
-680.5001,Pole excavation and concrete foundation,CY,13.6,6
+619.01,Basic work zone traffic control,LS,1,2
+680.79000001,"Remove traffic signal equipment (span wire, 4 wood poles, heads, cabinet, loop lead-ins; abandon loops)",LS,1,4
+206.03,Conduit excavation and backfill including surface restoration (open-cut trench),LF,1200,5
+680.5001,Pole excavation and concrete foundation,CY,15.7,6
 680.5002,Concrete base for controller cabinet,EACH,1,6
 680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,8,5
-680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,744,5
-680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,108,5
+680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,768,5
+680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,248,5
+680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,468,5
 680.621845,"Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm",EACH,2,5
 680.621835,"Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm",EACH,2,5
-680.671002,"Pedestrian signal pole, post top mount, 10 ft, aluminum",EACH,4,5
+680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,8,5
 680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,32,6
 680.810101,"Traffic signal module, 12 in., red ball, LED",EACH,8,6
 680.810103,"Traffic signal module, 12 in., yellow ball, LED",EACH,8,6
@@ -16,27 +19,25 @@ item,description,unit,quantity,sheet
 680.810104,"Traffic signal module, 12 in., yellow arrow, LED (steady and flashing)",EACH,4,6
 680.810106,"Traffic signal module, 12 in., green arrow, LED",EACH,2,6
 680.8199,Backplates for traffic signal heads (retroreflective border),EACH,10,6
+680.81210004,"Traffic signal bracket assembly, one way, mast arm mount",EACH,10,6
 680.813109,"Pedestrian signal section, polycarbonate, for 16x18 in. module",EACH,8,6
 680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,8,6
-680.8141,Pedestrian signal bracket mount assembly,EACH,4,6
-680.8142,Pedestrian signal post top mount assembly,EACH,4,6
+680.8142,Pedestrian signal post top mount assembly,EACH,8,6
 680.8151,"Accessible pedestrian signal (APS), without post",EACH,8,5
-680.05050004,"Radar detection system, stop bar (one system, four approach sensors)",EACH,1,5
-680.05060004,Advance radar sensor assembly,EACH,2,5
+680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,1,5
+680.05060004,Advance radar sensor assembly (cable included),EACH,2,5
 680.80149305,NEMA TS 2 actuated traffic signal controller and cabinet,EACH,1,5
 680.94000008,Traffic signal service entrance,EACH,1,5
-680.731914,"Signal cable, 19 conductor, 14 AWG",LF,860,6
-680.730714,"Signal cable, 7 conductor, 14 AWG",LF,630,6
-680.730514,"Signal cable, 5 conductor, 14 AWG",LF,630,6
-680.71,Shielded lead-in cable,LF,1170,6
-670.1540,"Aluminum light standard for single davit arm, 40 ft mounting height",EACH,4,7
-670.1712,"Aluminum davit arm, 12 ft (on mast-arm poles)",EACH,4,7
-670.0108,"Foundation for light standards, 8 ft long",EACH,4,7
-670.19,Breakaway transformer base (aluminum),EACH,4,7
+680.731914,"Signal cable, 19 conductor, 14 AWG",LF,1010,6
+680.730714,"Signal cable, 7 conductor, 14 AWG",LF,1680,6
+670.1540,"Aluminum light standard for single davit arm, 40 ft mounting height",EACH,8,7
+670.1712,"Aluminum davit arm, 12 ft",EACH,8,7
+670.0108,"Foundation for light standards, 8 ft long",EACH,8,7
+670.19,Breakaway transformer base (aluminum),EACH,8,7
 670.01111302,"LED highway luminaire, 136-180 W, Type III distribution, metallic titanium",EACH,4,7
 670.01100202,"LED highway luminaire, 10-135 W, Type II distribution, gray",EACH,4,7
-670.2602,"Rigid plastic conduit, 2 in. (lighting)",LF,1304,7
+670.2602,"Rigid plastic conduit, 2 in. (lighting)",LF,1411,7
 670.3006,Pullboxes 5 to 7.5 cu ft inside volume (lighting),EACH,6,7
-670.7005,"Single conductor cable, no. 8",LF,3810,8
-670.7501,"Ground wire, no. 6 AWG",LF,1910,8
+670.7005,"Single conductor cable, no. 8",LF,4110,8
+670.7501,"Ground wire, no. 6 AWG",LF,2040,8
 670.60,Photoelectric controls,EACH,1,8
