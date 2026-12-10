@@ -5,7 +5,7 @@ Unit prices: statewide quantity-weighted average of low bids, NYSDOT lettings 12
 | Item | Description | Unit | Qty | Unit price $ | Amount $ | Contracts |
 |---|---|---|---|---|---|---|
 | 206.03 | Conduit excavation and backfill including surface restoration (open-cut trench) | LF | 1200 | 53.05 | 63,660 | 91 |
-| 619.01 | Basic work zone traffic control | LS | 1 | 63,537.00 | 63,537 | allowance |
+| 619.01 | Basic work zone traffic control | LS | 1 | 64,650.00 | 64,650 | allowance |
 | 670.0108 | Foundation for light standards, 8 ft long | EACH | 8 | 4,482.89 | 35,863 | 8 |
 | 670.01100302 | LED highway luminaire, 10-135 W, Type II distribution, metallic titanium | EACH | 4 | 1,353.08 | 5,412 | 2 |
 | 670.01111302 | LED highway luminaire, 136-180 W, Type III distribution, metallic titanium | EACH | 4 | 1,000.00 | 4,000 | see note |
@@ -21,15 +21,15 @@ Unit prices: statewide quantity-weighted average of low bids, NYSDOT lettings 12
 | 680.05060004 | Advance radar sensor assembly (cable included) | EACH | 2 | 7,689.91 | 15,380 | 8 |
 | 680.5001 | Pole excavation and concrete foundation | CY | 15.7 | 2,709.65 | 42,542 | 107 |
 | 680.5002 | Concrete base for controller cabinet | EACH | 1 | 3,829.99 | 3,830 | 62 |
-| 680.510601 | Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete | EACH | 8 | 2,200.00 | 17,600 | 1 |
-| 680.520706 | Traffic signal conduit, rigid plastic, class 1 or 2, 2 in. | LF | 251 | 17.35 | 4,355 | 12 |
-| 680.520708 | Traffic signal conduit, rigid plastic, class 1 or 2, 3 in. | LF | 768 | 17.01 | 13,064 | 10 |
-| 680.5301 | Trenchless installation method for conduit (road crossings, pullbox to pullbox) | LF | 468 | 117.28 | 54,887 | 13 |
+| 680.510601 | Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete | EACH | 9 | 2,200.00 | 19,800 | 1 |
+| 680.520706 | Traffic signal conduit, rigid plastic, class 1 or 2, 2 in. | LF | 249 | 17.35 | 4,320 | 12 |
+| 680.520708 | Traffic signal conduit, rigid plastic, class 1 or 2, 3 in. | LF | 829 | 17.01 | 14,101 | 10 |
+| 680.5301 | Trenchless installation method for conduit (road crossings, pullbox to pullbox) | LF | 534 | 117.28 | 62,628 | 13 |
 | 680.621835 | Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm | EACH | 2 | 17,000.00 | 34,000 | 1 |
 | 680.621845 | Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm | EACH | 2 | 17,122.20 | 34,244 | 4 |
 | 680.670802 | Pedestrian signal pole, post top mount, 8 ft overall, aluminum | EACH | 8 | 1,733.71 | 13,870 | 23 |
-| 680.730714 | Signal cable, 7 conductor, 14 AWG | LF | 1680 | 6.33 | 10,634 | 56 |
-| 680.731914 | Signal cable, 19 conductor, 14 AWG | LF | 1010 | 10.77 | 10,878 | 5 |
+| 680.730714 | Signal cable, 7 conductor, 14 AWG | LF | 1540 | 6.33 | 9,748 | 56 |
+| 680.731914 | Signal cable, 19 conductor, 14 AWG | LF | 930 | 10.77 | 10,016 | 5 |
 | 680.79000001 | Remove traffic signal equipment (span and tether wires, 4 wood poles, heads, cabinet, service, loop lead-ins) | LS | 1 | 22,343.54 | 22,344 | 8 |
 | 680.80149305 | NEMA TS 2 actuated traffic signal controller and cabinet | EACH | 1 | 17,500.00 | 17,500 | see note |
 | 680.810101 | Traffic signal module, 12 in., red ball, LED | EACH | 8 | 145.04 | 1,160 | 70 |
@@ -46,11 +46,11 @@ Unit prices: statewide quantity-weighted average of low bids, NYSDOT lettings 12
 | 680.8151 | Accessible pedestrian signal (APS), without post | EACH | 8 | 1,452.65 | 11,621 | 71 |
 | 680.8199 | Backplates for traffic signal heads (retroreflective border) | EACH | 10 | 368.06 | 3,681 | 48 |
 | 680.94000008 | Traffic signal service entrance | EACH | 1 | 1,642.50 | 1,643 | 10 |
-| 680.9403 | Ground wire, #6 bare stranded copper (traffic signal grounding system) | LF | 830 | 3.78 | 3,137 | 6 |
-| | **Subtotal, items** | | | | **698,911** | |
-| 699.040001 | Mobilization (4% of items) | | | | 27,956 | |
-| | Contingency (10% of items and mobilization) | | | | 72,687 | |
-| | **Total** | | | | **799,554** | |
+| 680.9403 | Ground wire, #6 bare stranded copper (traffic signal grounding system) | LF | 1340 | 3.78 | 5,065 | 6 |
+| | **Subtotal, items** | | | | **711,147** | |
+| 699.040001 | Mobilization (4% of items) | | | | 28,446 | |
+| | Contingency (10% of items and mobilization) | | | | 73,959 | |
+| | **Total** | | | | **813,552** | |
 
 Price notes:
 

@@ -11,10 +11,10 @@ calculated quantities in `calcs/out/quantities.csv` that the estimate prices.
 | 206.03 | Conduit excavation and backfill including surface restoration (open-cut trench) | LF | 0 | | 1200 | from schedules and calcs |
 | 680.5001 | Pole excavation and concrete foundation | CY | 0 | | 15.7 | from schedules and calcs |
 | 680.5002 | Concrete base for controller cabinet | EACH | 0 | | 1 | from schedules and calcs |
-| 680.510601 | Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete | EACH | 8 | 8 | 8 | matches |
-| 680.520708 | Traffic signal conduit, rigid plastic, class 1 or 2, 3 in. | LF | 12 | 768 | 768 | matches |
-| 680.520706 | Traffic signal conduit, rigid plastic, class 1 or 2, 2 in. | LF | 10 | 251 | 251 | matches |
-| 680.5301 | Trenchless installation method for conduit (road crossings, pullbox to pullbox) | LF | 5 | 468 | 468 | matches |
+| 680.510601 | Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete | EACH | 9 | 9 | 9 | matches |
+| 680.520708 | Traffic signal conduit, rigid plastic, class 1 or 2, 3 in. | LF | 14 | 829 | 829 | matches |
+| 680.520706 | Traffic signal conduit, rigid plastic, class 1 or 2, 2 in. | LF | 10 | 249 | 249 | matches |
+| 680.5301 | Trenchless installation method for conduit (road crossings, pullbox to pullbox) | LF | 6 | 534 | 534 | matches |
 | 680.621845 | Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm | EACH | 2 | 2 | 2 | matches |
 | 680.621835 | Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm | EACH | 2 | 2 | 2 | matches |
 | 680.670802 | Pedestrian signal pole, post top mount, 8 ft overall, aluminum | EACH | 8 | 8 | 8 | matches |
@@ -35,9 +35,9 @@ calculated quantities in `calcs/out/quantities.csv` that the estimate prices.
 | 680.05060004 | Advance radar sensor assembly (cable included) | EACH | 2 | 2 | 2 | matches |
 | 680.80149305 | NEMA TS 2 actuated traffic signal controller and cabinet | EACH | 1 | 1 | 1 | matches |
 | 680.94000008 | Traffic signal service entrance | EACH | 1 | 1 | 1 | matches |
-| 680.731914 | Signal cable, 19 conductor, 14 AWG | LF | 0 | | 1010 | from schedules and calcs |
-| 680.730714 | Signal cable, 7 conductor, 14 AWG | LF | 0 | | 1680 | from schedules and calcs |
-| 680.9403 | Ground wire, #6 bare stranded copper (traffic signal grounding system) | LF | 0 | | 830 | from schedules and calcs |
+| 680.731914 | Signal cable, 19 conductor, 14 AWG | LF | 0 | | 930 | from schedules and calcs |
+| 680.730714 | Signal cable, 7 conductor, 14 AWG | LF | 0 | | 1540 | from schedules and calcs |
+| 680.9403 | Ground wire, #6 bare stranded copper (traffic signal grounding system) | LF | 0 | | 1340 | from schedules and calcs |
 | 670.1540 | Aluminum light standard for single davit arm, 40 ft mounting height | EACH | 8 | 8 | 8 | matches |
 | 670.1712 | Aluminum davit arm, 12 ft | EACH | 0 | | 8 | from schedules and calcs |
 | 670.0108 | Foundation for light standards, 8 ft long | EACH | 0 | | 8 | from schedules and calcs |

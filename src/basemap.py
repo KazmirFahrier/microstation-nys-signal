@@ -612,6 +612,8 @@ def signal(base):
     text(m, '(2) 3 IN. RPC, TRENCHLESS', ex - 3.6, 2.5, 1.8, rot=90)
     text(m, '(2) 3 IN. RPC, TRENCHLESS', -ex + 3.6, 2.5, 1.8, rot=90)
     text(m, '(2) 3 IN. RPC, TRENCHLESS', -16, ny - 3.6, 1.8)
+    text(m, '(1) 3 IN. RPC, TRENCHLESS', 0, -ny + 6.3, 1.8, align="MIDDLE_CENTER")   # PB-4 to PB-8, ground wire only;
+    text(m, '(GROUND LOOP)', 0, -ny + 3.6, 1.8, align="MIDDLE_CENTER")              # two lines fit between the curbs
     pl = Placer([base, doc], window=WIN20, stroke=0.3)
     pl.keepout = [(x - PBH[0], y - PBH[1], x + PBH[0], y + PBH[1]) for x, y in D.PULLBOXES.values()]
     feeds = [sg for e in m if e.dxf.layer == "PR-CONDUIT-SIG" for sg in _segs(doc, e)]   # pole tag leaders stay off these

@@ -53,28 +53,32 @@ Signal Plan,806,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, r
 Signal Plan,809,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
 Signal Plan,812,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
 Signal Plan,815,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,818,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,58.0
-Signal Plan,819,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,132.0
-Signal Plan,820,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,18.0
-Signal Plan,821,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,54.0
-Signal Plan,822,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
-Signal Plan,823,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
-Signal Plan,824,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,32.0
-Signal Plan,825,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
-Signal Plan,826,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
-Signal Plan,827,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
+Signal Plan,818,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,821,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,58.0
+Signal Plan,822,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,132.0
+Signal Plan,823,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,18.0
+Signal Plan,824,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,54.0
+Signal Plan,825,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
+Signal Plan,826,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
+Signal Plan,827,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,18.0
 Signal Plan,828,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
-Signal Plan,829,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,830,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,32.0
-Signal Plan,831,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,832,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
-Signal Plan,833,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,829,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,66.0
+Signal Plan,830,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
+Signal Plan,831,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
+Signal Plan,832,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
+Signal Plan,833,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
 Signal Plan,834,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,835,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,836,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,16.0
-Signal Plan,837,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,22.0
-Signal Plan,838,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,26.0
-Signal Plan,839,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,19.0
-Signal Plan,840,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
-Signal Plan,841,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
-Signal Plan,842,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,66.0
+Signal Plan,835,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,836,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,837,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,838,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,839,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,840,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,841,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,842,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,22.0
+Signal Plan,843,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,26.0
+Signal Plan,844,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,19.0
+Signal Plan,845,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
+Signal Plan,846,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
+Signal Plan,847,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,66.0
+Signal Plan,848,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,66.0

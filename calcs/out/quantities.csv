@@ -4,10 +4,10 @@ item,description,unit,quantity,sheet
 206.03,Conduit excavation and backfill including surface restoration (open-cut trench),LF,1200,5
 680.5001,Pole excavation and concrete foundation,CY,15.7,6
 680.5002,Concrete base for controller cabinet,EACH,1,6
-680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,8,5
-680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,768,5
-680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,251,5
-680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,468,5
+680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,9,5
+680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,829,5
+680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,249,5
+680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,534,5
 680.621845,"Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm",EACH,2,5
 680.621835,"Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm",EACH,2,5
 680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,8,5
@@ -28,9 +28,9 @@ item,description,unit,quantity,sheet
 680.05060004,Advance radar sensor assembly (cable included),EACH,2,5
 680.80149305,NEMA TS 2 actuated traffic signal controller and cabinet,EACH,1,5
 680.94000008,Traffic signal service entrance,EACH,1,5
-680.731914,"Signal cable, 19 conductor, 14 AWG",LF,1010,6
-680.730714,"Signal cable, 7 conductor, 14 AWG",LF,1680,6
-680.9403,"Ground wire, #6 bare stranded copper (traffic signal grounding system)",LF,830,6
+680.731914,"Signal cable, 19 conductor, 14 AWG",LF,930,6
+680.730714,"Signal cable, 7 conductor, 14 AWG",LF,1540,6
+680.9403,"Ground wire, #6 bare stranded copper (traffic signal grounding system)",LF,1340,6
 670.1540,"Aluminum light standard for single davit arm, 40 ft mounting height",EACH,8,7
 670.1712,"Aluminum davit arm, 12 ft",EACH,8,7
 670.0108,"Foundation for light standards, 8 ft long",EACH,8,7

@@ -23,9 +23,9 @@ each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/she
 | Detection | Radar: stop-bar zones by lane group from four approach sensors (NY 990 left-turn lanes 0 to 60 ft with a 3 s delay, all other lanes 0 to 80 ft), plus two advance sensors on NY 990 for the dilemma zone (165 to 365 ft) |
 | Lighting | 8 LED luminaires on 40 ft standards: 4 x 170 W Type III at the corners, 4 x 75 W Type II along NY 990, all metallic titanium; 2.1 fc average by the lumen method against the RP-8-22 target of 22 lux (2.0 fc) |
 | Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V, maximum voltage drop 0.33% |
-| Conduit | Signal RPC: 768 LF of 3 in. and 251 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,414 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 468 LF of trenchless road crossings (680.5301: 268 LF signal, 200 LF lighting) |
-| Grounding | NYSDOT Standard Specifications 680-3.12: #6 bare stranded copper ground wire (680.9403) in every signal conduit, bonding the 5/8 in. x 10 ft rods at the poles and pedestals and the cabinet ground bus; it is also the equipment grounding conductor for the signal cables (NEC 250.119 Exc. 3) |
-| Estimate | 43 pay items, $799,554 including 4% mobilization and 10% contingency |
+| Conduit | Signal RPC: 829 LF of 3 in. and 249 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,414 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 534 LF of trenchless road crossings (680.5301: 334 LF signal under all four legs, 200 LF lighting) |
+| Grounding | NYSDOT Standard Specifications 680-3.12: #6 bare stranded copper ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals, bonding the 5/8 in. x 10 ft rods at the poles and pedestals and the cabinet ground bus and closed into a loop around the intersection through the four road crossings (the one under the CR 47 south leg carries only the ground wire); it is also the equipment grounding conductor for the signal cables in each conduit (NEC 250.119 Exc. 3, 300.3(B)) |
+| Estimate | 43 pay items, $813,552 including 4% mobilization and 10% contingency |
 
 ## Sheets
 
@@ -33,7 +33,7 @@ each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/she
 |---|---|---|---|
 | 1 | Title sheet | none | Location sketch, index of sheets, design summary |
 | 2 | General notes and legend | none | 14 general notes, legend cells for every device and line type, 63 abbreviations |
-| 3 | Estimate of quantities | none | 43 pay items priced from NYSDOT bid history, mobilization, contingency, total $799,554, pricing notes |
+| 3 | Estimate of quantities | none | 43 pay items priced from NYSDOT bid history, mobilization, contingency, total $813,552, pricing notes |
 | 4 | Removals plan | 1" = 20' | Span-wire signal to remove: wood poles, span and tether wires, heads, cabinet, service equipment and loop lead-in cables; loops and lead-in conduit abandoned in place; existing service disconnected by the utility |
 | 5 | Signal plan | 1" = 20' | Mast-arm poles, heads, push-button pedestals with countdown heads and APS, radar zones and sensors, cabinet, service, pullboxes, conduit, trenchless crossings, NY 990 baseline with stationing, equipment locations by station and offset |
 | 6 | Signal details and schedules | as noted | Pole and head schedules, vehicle and pedestrian timing, detector schedule, signal faces, head and cabinet materials, NEMA dual-ring phasing, conduit, cable and foundation schedules, typical push-button pedestal location (1" = 5') |
@@ -50,7 +50,7 @@ each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/she
 | Base map attached as a reference to each design model | removals, signal and lighting models |
 | Cells for poles, heads, pedestrian signals, APS, pedestals, radar sensors, pullboxes, cabinet, service, light standards and luminaires | design models, legend on sheet 2 |
 | Custom line styles `NYS Signal Conduit` (dash-dot) and `NYS Lighting Conduit` (dash-dot-dot), defined in plotted inches | conduit on sheets 5 and 7, legend on sheet 2 |
-| Item Types: library `NYSDOT_PayItems`, type `PayItem` (PayItem, Description, Unit, Quantity) on 133 pay elements | design models |
+| Item Types: library `NYSDOT_PayItems`, type `PayItem` (PayItem, Description, Unit, Quantity) on 137 pay elements | design models |
 | Report definition Reports > NYSDOT > Pay Item Quantities | design files |
 | Sheet models 34 x 22 in. with sheet definitions (ANSI D, sheet numbers), border and title block; design models referenced at 1" = 20' and 1" = 40' with clip boundaries (base map nested) | `dgn/NY990_CR47_Sheets.dgn` |
 | Print Organizer set of the nine sheet models: PDF printer driver (`pdf.pltcfg`), ANSI D, each sheet by its sheet boundary at 1:1 | `dgn/NY990_CR47_Plan_Set.pset`, `pdf/` |

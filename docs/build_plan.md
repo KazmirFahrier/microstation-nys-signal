@@ -22,7 +22,7 @@ built in MicroStation 2026 (Bentley Education license) running in a Windows 11 A
 | `basemap.dgn` from the base map layout | `build_design.py` | Base map |
 | `removals.dgn`, `signal.dgn`, `lighting.dgn`, each referencing `basemap.dgn` | `build_design.py` | Design models, references |
 | Device symbols built as cells from the layout blocks, placed at the layout's symbol scale | `build_design.py` | Cells |
-| Item Type library `NYSDOT_PayItems` with type `PayItem`; attached to 133 pay elements in a second run | `build_design.py`, `tag_all.py` | Item Types |
+| Item Type library `NYSDOT_PayItems` with type `PayItem`; attached to 137 pay elements in a second run | `build_design.py`, `tag_all.py` | Item Types |
 | Report definition NYSDOT > Pay Item Quantities, CSV of the tagged elements | `item_report.py` | Reports |
 | Nine 34 x 22 in. sheet models with sheet definitions (ANSI D, sheet number and name); design models attached at 1" = 20' (sheets 4, 5) and 1" = 40' (sheet 7), clipped to the sheet window, base map nested | `build_sheets.py`, `sheetdef_fix.py` | Sheet models, reference clipping |
 | Print Organizer set of the sheet file, PDF driver, one 9-page PDF | `vmrun.sh` (`porg`) | Print Organizer |

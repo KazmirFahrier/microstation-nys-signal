@@ -92,7 +92,7 @@ Advance zones 165 to 365 ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph 
 | **Connected load** | **2,428** |
 | Design load x 1.25 (continuous) | 3,035 |
 
-Design current: leg A **19.6 A** (the 120 V cabinet plus half of the 240 V lighting), leg B **5.7 A**. Service: 120/240 V, 1-phase, 3-wire, 60 A main, the minimum for this service under NEC 230.79(D); #6 Cu THWN-2 service conductors from the utility pole to the meter pedestal at the NE corner (point of service per the utility). Branch circuits in the pedestal: signal cabinet 1P 30 A, 120 V, 2#8 + #8 G (NYSDOT cabinet main is 30 A); lighting circuits A and B 2P 20 A, 240 V, #8 Cu with a #6 Cu equipment ground; both lighting circuits switched after their breakers by a 4P 30 A lighting contactor, 120 V coil, controlled by the photocell (670.60) on a 1P 15 A, 120 V (photocell and contactor coil) circuit. Grounding: at the service, two 5/8 in. x 8 ft ground rods at least 6 ft apart (NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66), included in 680.94000008. Traffic signal grounding system (NYSDOT Standard Specifications 680-3.12, standard sheet 680-04): a 5/8 in. x 10 ft copper-clad ground rod at each mast-arm pole and pedestal pole, included in the pole items (680-5.11), and a #6 bare stranded copper ground wire (680.9403, 830 LF) in every signal conduit, bonded to each rod, each pole's grounding lug and the cabinet ground bus, which bonds to the service electrodes through the cabinet feeder's equipment grounding conductor. The ground wire is also the equipment grounding conductor of the signal cables (NEC 250.118(1); 250.119 Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to the pole base with #6 bare stranded copper (670-3.05), included in the foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits (670.7501) also bonds each standard.
+Design current: leg A **19.6 A** (the 120 V cabinet plus half of the 240 V lighting), leg B **5.7 A**. Service: 120/240 V, 1-phase, 3-wire, 60 A main, the minimum for this service under NEC 230.79(D); #6 Cu THWN-2 service conductors from the utility pole to the meter pedestal at the NE corner (point of service per the utility). Branch circuits in the pedestal: signal cabinet 1P 30 A, 120 V, 2#8 + #8 G (NYSDOT cabinet main is 30 A); lighting circuits A and B 2P 20 A, 240 V, #8 Cu with a #6 Cu equipment ground; both lighting circuits switched after their breakers by a 4P 30 A lighting contactor, 120 V coil, controlled by the photocell (670.60) on a 1P 15 A, 120 V (photocell and contactor coil) circuit. Grounding: at the service, two 5/8 in. x 8 ft ground rods at least 6 ft apart (NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66), included in 680.94000008. Traffic signal grounding system (NYSDOT Standard Specifications 680-3.12, standard sheet 680-04): a 5/8 in. x 10 ft copper-clad ground rod at each mast-arm pole and pedestal pole, included in the pole items (680-5.11), and a #6 bare stranded copper ground wire (680.9403, 1,340 LF) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare communications conduit or the service feeder conduit), bonded to each rod, each pole's grounding lug and the cabinet ground bus and closed into one loop around the intersection through the four road crossings (the PB-4 to PB-8 crossing under the CR 47 south leg carries only the ground wire); the cabinet ground bus bonds to the service electrodes through the cabinet feeder's equipment grounding conductor. The ground wire is also the equipment grounding conductor of the signal cables in each conduit (NEC 250.118(A)(1) and 300.3(B); 250.119 Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to the pole base with #6 bare stranded copper (670-3.05), included in the foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits (670.7501) also bonds each standard.
 
 ## 6. Voltage drop, lighting circuits (240 V, 2-wire, distributed loads)
 
@@ -108,6 +108,19 @@ Design current: leg A **19.6 A** (the 120 V cabinet plus half of the 240 V light
 | B | L8 east 420 | 75 | 698 | 0.77 | 0.32 |
 
 Worst branch drop **0.33%** (limit 3%); service-to-panel feeder 0.10%; overall 0.43% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, not for voltage drop.
+
+## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% maximum)
+
+| Run | Conduits | Size | Cables | Cable area (sq in.) | All cables in one conduit, with a #6 | Cables split over the conduits, a #6 in each |
+|---|---|---|---|---|---|---|
+| Cabinet to PB-C | 2 | 3 in. | 18 | 3.80 | 52.7% | 26.5% |
+| PB-C to PB-3 | 2 | 3 in. | 12 | 2.62 | 36.5% | 18.4% |
+| PB-3 to PB-5 | 2 | 3 in. | 9 | 1.90 | 26.5% | 13.5% |
+| PB-5 to PB-2 | 2 | 3 in. | 8 | 1.74 | 24.2% | 12.3% |
+| PB-C to PB-6 | 2 | 3 in. | 6 | 1.18 | 16.6% | 8.5% |
+| PB-6 to PB-1 | 2 | 3 in. | 5 | 1.01 | 14.3% | 7.3% |
+
+Cable diameters: 19/C #14 0.74 in. and 7/C #14 0.46 in. (IMSA 19-1), radar sensor cable 0.40 in. (assumed; confirm with the radar supplier), #6 bare 0.184 in.; 3 in. conduit 7.268 sq in., 2 in. 3.291 sq in. (Chapter 9, Table 4, PVC Schedule 40 and HDPE). All 18 cables leave the cabinet through the two cabinet to PB-C conduits: in one conduit they would fill 52.7%, so they are split between both (26.5% each). Every other run is at or below 36.5% even with all its cables in one conduit; the six fullest runs are listed.
 
 ## 7. Quantities
 

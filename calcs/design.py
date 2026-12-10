@@ -89,11 +89,14 @@ _c = (ROW_CR + 10 + ROW_SR - CABINET_XY[0] - CABINET_XY[1]) / 2.0
 SPARE_END = (CABINET_XY[0] + _c, CABINET_XY[1] + _c)
 
 # Pullboxes sit behind the 8 ft sidewalk. The road crossings run box to box clear of the crosswalks and
-# curb ramps: under NY 990 at x = +/-39 (between the curb returns) and under CR 47 at y = 57.
+# curb ramps: under NY 990 at x = +/-39 (between the curb returns) and under CR 47 at y = +/-57. The four
+# crossings close the traffic signal ground wire into a loop around the intersection (Std. Spec. 680-3.12).
+# The south one (PB-4 to PB-8) carries only the ground wire and is spare otherwise.
 SIDEWALK_W = 8.0
 PULLBOXES = {  # signal pullboxes (680.510601)
     "PB-C": (60.0, 68.0), "PB-1": (39.0, -50.5), "PB-2": (-39.0, 50.5), "PB-3": (33.0, 57.0),
-    "PB-4": (-33.0, -65.0), "PB-5": (-33.0, 57.0), "PB-6": (39.0, 50.5), "PB-7": (-39.0, -50.5),
+    "PB-4": (-33.0, -57.0), "PB-5": (-33.0, 57.0), "PB-6": (39.0, 50.5), "PB-7": (-39.0, -50.5),
+    "PB-8": (33.0, -57.0),
 }
 LTG_PULLBOXES = {  # lighting pullboxes (670.3006)
     "LB-5": (-200.0, 50.0), "LB-6N": (-428.0, 50.0), "LB-6": (-428.0, -50.0),
@@ -102,9 +105,11 @@ LTG_PULLBOXES = {  # lighting pullboxes (670.3006)
 NODES = {**PULLBOXES, **LTG_PULLBOXES, "SVC": SERVICE_XY}   # SVC: service pedestal (breakers, contactor, photocell)
 # signal trench network: (from, to, number of 3 in. conduits)
 SIG_EDGES = [("PB-C", "PB-3", 2), ("PB-3", "PB-5", 2), ("PB-5", "PB-2", 2), ("PB-C", "PB-6", 2),
-             ("PB-6", "PB-1", 2), ("PB-2", "PB-7", 2), ("PB-7", "PB-4", 2)]
+             ("PB-6", "PB-1", 2), ("PB-2", "PB-7", 2), ("PB-7", "PB-4", 2), ("PB-1", "PB-8", 1),
+             ("PB-4", "PB-8", 1)]
+GROUND_LOOP_EDGE = ("PB-4", "PB-8")   # closes the ground loop; no cable is routed through it
 POLE_PB = {"P1": "PB-1", "P2": "PB-2", "P3": "PB-3", "P4": "PB-4"}
-PEDESTAL_PB = {"PS1 (SE)": "PB-1", "PS2 (SE)": "PB-1", "PS3 (NE)": "PB-6", "PS4 (NE)": "PB-3",
+PEDESTAL_PB = {"PS1 (SE)": "PB-1", "PS2 (SE)": "PB-8", "PS3 (NE)": "PB-6", "PS4 (NE)": "PB-3",
                "PS5 (NW)": "PB-5", "PS6 (NW)": "PB-2", "PS7 (SW)": "PB-7", "PS8 (SW)": "PB-4"}
 
 
@@ -424,7 +429,8 @@ def conduit_totals(runs):
 
 
 def _sig_parents():
-    return {b_: a_ for a_, b_, _ in SIG_EDGES}
+    """Cable routing tree: every signal edge except the ground loop closure."""
+    return {b_: a_ for a_, b_, _ in SIG_EDGES if (a_, b_) != GROUND_LOOP_EDGE}
 
 
 def sig_route(pb):
@@ -445,7 +451,8 @@ def sig_boxes(pb):
 
 
 CAB_LEG = dist(CABINET_XY, NODES["PB-C"]) + 5   # cabinet to PB-C, plus the rise into the cabinet
-SLACK_FT = 10        # per cable at each pullbox it passes through, and 10 ft at the cabinet
+PB_SLACK_FT = 5      # per cable at each pullbox it passes through (Std. Spec. 680-3.15: 3 to 5 ft)
+CAB_SLACK_FT = 10    # per cable at the cabinet, for dressing and termination
 UP_FT = 22           # pole base to the mast arm
 ARM = {"P1": 45, "P2": 45, "P3": 35, "P4": 35}
 CABLE_19 = "680.731914 19/C #14"
@@ -459,17 +466,67 @@ def cable_runs():
     Payment); their lengths are listed for the shop drawings only."""
     out = []
     for p, pb in POLE_PB.items():
-        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + SLACK_FT * (sig_boxes(pb) + 1)
+        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + PB_SLACK_FT * sig_boxes(pb) + CAB_SLACK_FT
         out.append((CABLE_19, f"{p}: vehicle heads on the arm", base + UP_FT + ARM[p], True))
         out.append((RADAR_CABLE, f"{p}: stop-bar sensor S{p[1]} on the arm", base + UP_FT + STOPBAR_SENSOR_ARM_FT[p], False))
     for k, p in enumerate(("P1", "P2"), 1):
         pb = POLE_PB[p]
-        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + SLACK_FT * (sig_boxes(pb) + 1)
+        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], POLE_XY[p]) + PB_SLACK_FT * sig_boxes(pb) + CAB_SLACK_FT
         out.append((RADAR_CABLE, f"{p}: advance sensor A{k} on the arm", base + UP_FT + ADV_SENSOR_ARM_FT, False))
     for ps, pb in PEDESTAL_PB.items():
-        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], PEDESTALS[ps]) + SLACK_FT * (sig_boxes(pb) + 1)
+        base = CAB_LEG + sig_route(pb) + dist(NODES[pb], PEDESTALS[ps]) + PB_SLACK_FT * sig_boxes(pb) + CAB_SLACK_FT
         out.append((CABLE_7, f"{ps.split()[0]}: ped head and APS on the pedestal", base + 12, True))
     return out
+
+
+# Conduit fill, NEC Chapter 9 Table 1 (40% for three or more conductors). Cable diameters: IMSA 19-1 14 AWG
+# signal cable, 19/C 0.74 in. and 7/C 0.46 in. (manufacturer data); radar sensor cable 0.40 in., assumed until the
+# radar supplier's cable is known; #6 bare stranded 0.184 in. (Chapter 9 Table 8). Conduit areas from Chapter 9
+# Table 4 (rigid PVC Schedule 40 and HDPE): 2 in. 3.291 sq in., 3 in. 7.268 sq in.
+CABLE_OD = {CABLE_19: 0.74, CABLE_7: 0.46, RADAR_CABLE: 0.40}
+GW6_OD = 0.184
+CONDUIT_AREA = {"2in": 3.291, "3in": 7.268}
+
+
+def _area(od):
+    return math.pi * od * od / 4
+
+
+def conduit_fill():
+    """Signal conduit fill, fullest first: (run, conduits, size, cables, sq in. of cable, % with every cable in one
+    conduit, % with the cables split evenly over the run's conduits or None for a one-conduit run). Every conduit
+    also carries a #6 bare ground wire. Cables follow the routing tree (_sig_parents), so the ground loop crossing
+    carries none."""
+    par = _sig_parents()
+    load = {}
+
+    def through(pb, cables):
+        load.setdefault(("Cabinet", "PB-C"), []).extend(cables)
+        while pb in par:
+            load.setdefault((par[pb], pb), []).extend(cables)
+            pb = par[pb]
+
+    for p, pb in POLE_PB.items():
+        c = [CABLE_19, RADAR_CABLE] + ([RADAR_CABLE] if p in ("P1", "P2") else [])
+        through(pb, c)
+        load[(pb, p)] = c
+    for ps, pb in PEDESTAL_PB.items():
+        through(pb, [CABLE_7])
+        load[(pb, ps.split()[0])] = [CABLE_7]
+    rows = []
+    for (a_, b_), cables in load.items():
+        if (a_, b_) == ("Cabinet", "PB-C"):
+            n, size = 2, "3in"
+        elif b_ in PULLBOXES:
+            n, size = next((k, "3in") for x, y, k in SIG_EDGES if (x, y) == (a_, b_))
+        else:
+            n, size = 1, ("3in" if b_ in POLE_XY else "2in")
+        area = sum(_area(CABLE_OD[c]) for c in cables)
+        one = 100 * (area + _area(GW6_OD)) / CONDUIT_AREA[size]
+        split = 100 * (area / n + _area(GW6_OD)) / CONDUIT_AREA[size] if n > 1 else None
+        rows.append((f"{a_} to {b_}", n, size.replace("in", " in."), len(cables), round(area, 2), round(one, 1),
+                     None if split is None else round(split, 1)))
+    return sorted(rows, key=lambda r: -r[5])
 
 
 def cable_lengths():
@@ -505,15 +562,20 @@ def lighting_cable():
     return int(math.ceil(n8 / 10) * 10), int(math.ceil(g6 / 10) * 10)
 
 
+GW_END_FT = 5     # ground wire at each end of each conduit, for the bond to the rod, lug, bushing or ground bus
+
+
 def signal_ground_wire():
     """#6 bare stranded copper ground wire (680.9403; NYSDOT Standard Specifications 680-3.12 and standard sheet
-    680-04): one in every signal conduit run that carries cables (the trench runs between pullboxes, the cabinet to
-    PB-C and each pullbox to its poles and pedestals), bonded to the ground rod and grounding lug at each pole and
-    pedestal and to the cabinet ground bus, so every rod is tied into one system. It is also the equipment grounding
-    conductor for the signal cables (NEC 250.118(1), 250.119 Exception No. 3). 10 ft slack at each pullbox, pole,
-    pedestal and the cabinet, as for the lighting ground; rounded up to 10 ft."""
-    ft = sum(f for name, (f, n, size) in SIGNAL_CONDUIT.items() if not name.startswith(("Spare", "Service")))
-    ft += 10 * (len(PULLBOXES) + len(POLE_PB) + len(PEDESTAL_PB) + 1)
+    680-04): one in every conduit between the cabinet, the pullboxes, the poles and the pedestals, both conduits
+    where a run has two, so each signal cable has its equipment grounding conductor in the same conduit whichever
+    conduit it is pulled in (NEC 300.3(B)); not in the spare communications conduit or the service feeder conduit,
+    which carries its own #8 equipment ground. Bonded to the ground rod and grounding lug at each pole and pedestal
+    and to the cabinet ground bus; the four road crossings close it into one loop around the intersection, which
+    ties every rod together (680-3.12). It is the equipment grounding conductor for the signal cables (NEC
+    250.118(A)(1), 250.119 Exception No. 3). 5 ft at each end of each wire for bonding; rounded up to 10 ft."""
+    runs = [(f, n) for name, (f, n, size) in SIGNAL_CONDUIT.items() if not name.startswith(("Spare", "Service"))]
+    ft = sum(f * n for f, n in runs) + 2 * GW_END_FT * sum(n for _, n in runs)
     return int(math.ceil(ft / 10) * 10)
 
 
@@ -533,7 +595,8 @@ def foundations_cy():
 
 # Conduit under NY 990 and CR 47 by trenchless installation (680.5301), pullbox to pullbox. The lighting
 # conduit shares the signal bores where it runs in the signal trench.
-CROSSINGS = [("PB-6", "PB-1"), ("PB-2", "PB-7"), ("PB-3", "PB-5"), ("LB-6N", "LB-6"), ("LB-8S", "LB-8")]
+CROSSINGS = [("PB-6", "PB-1"), ("PB-2", "PB-7"), ("PB-3", "PB-5"), ("PB-4", "PB-8"), ("LB-6N", "LB-6"),
+             ("LB-8S", "LB-8")]
 
 
 def trenchless_lf():
@@ -754,11 +817,14 @@ def main():
              "included in 680.94000008. Traffic signal grounding system (NYSDOT Standard Specifications 680-3.12, "
              "standard sheet 680-04): a 5/8 in. x 10 ft copper-clad ground rod at each mast-arm pole and pedestal "
              "pole, included in the pole items (680-5.11), and a #6 bare stranded copper ground wire (680.9403, "
-             f"{signal_ground_wire():,} LF) in every signal conduit, bonded to each rod, each pole's grounding lug "
-             "and the cabinet ground bus, which bonds to the service electrodes through the cabinet feeder's "
-             "equipment grounding conductor. The ground wire is also the equipment grounding conductor of the "
-             "signal cables (NEC 250.118(1); 250.119 Exception No. 3 lets the green signal conductors carry the "
-             "green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to "
+             f"{signal_ground_wire():,} LF) in every conduit between the cabinet, pullboxes, poles and pedestals "
+             "(both conduits where a run has two; not the spare communications conduit or the service feeder "
+             "conduit), bonded to each rod, each pole's grounding lug and the cabinet ground bus and closed into "
+             "one loop around the intersection through the four road crossings (the PB-4 to PB-8 crossing under "
+             "the CR 47 south leg carries only the ground wire); the cabinet ground bus bonds to the service "
+             "electrodes through the cabinet feeder's equipment grounding conductor. The ground wire is also the "
+             "equipment grounding conductor of the signal cables in each conduit (NEC 250.118(A)(1) and 300.3(B); "
+             "250.119 Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to "
              "the pole base with #6 bare stranded copper (670-3.05), included in the "
              "foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits "
              "(670.7501) also bonds each standard.\n")
@@ -770,6 +836,21 @@ def main():
     L.append(f"\nWorst branch drop **{worst:.2f}%** (limit 3%); service-to-panel feeder {feeder_vd:.2f}%; "
              f"overall {worst + feeder_vd:.2f}% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, "
              "not for voltage drop.\n")
+    L.append("## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% maximum)\n")
+    L.append("| Run | Conduits | Size | Cables | Cable area (sq in.) | All cables in one conduit, with a #6 | "
+             "Cables split over the conduits, a #6 in each |")
+    L.append("|---|---|---|---|---|---|---|")
+    fill = conduit_fill()
+    for r in fill[:6]:
+        L.append(f"| {r[0]} | {r[1]} | {r[2]} | {r[3]} | {r[4]:.2f} | {r[5]:.1f}% | "
+                 + ("-" if r[6] is None else f"{r[6]:.1f}%") + " |")
+    L.append(f"\nCable diameters: 19/C #14 {CABLE_OD[CABLE_19]:.2f} in. and 7/C #14 {CABLE_OD[CABLE_7]:.2f} in. "
+             f"(IMSA 19-1), radar sensor cable {CABLE_OD[RADAR_CABLE]:.2f} in. (assumed; confirm with the radar "
+             f"supplier), #6 bare {GW6_OD} in.; 3 in. conduit {CONDUIT_AREA['3in']} sq in., 2 in. "
+             f"{CONDUIT_AREA['2in']} sq in. (Chapter 9, Table 4, PVC Schedule 40 and HDPE). All {fill[0][3]} cables "
+             f"leave the cabinet through the two cabinet to PB-C conduits: in one conduit they would fill "
+             f"{fill[0][5]:.1f}%, so they are split between both ({fill[0][6]:.1f}% each). Every other run is at or "
+             f"below {fill[1][5]:.1f}% even with all its cables in one conduit; the six fullest runs are listed.\n")
     L.append("## 7. Quantities\n")
     L.append("See `quantities.csv`; priced in `estimate.md`.\n")
     (OUT / "calculations.md").write_text("\n".join(L))

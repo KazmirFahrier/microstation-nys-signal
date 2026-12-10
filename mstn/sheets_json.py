@@ -225,9 +225,9 @@ def build():
         "Signal heads shall be 12 in. LED with retroreflective-border backplates, on one-way mast-arm brackets (680.81210004). NY 990 left turns use 4-section flashing yellow arrow heads.",
         "Pedestrian signals shall be 16 x 18 in. countdown modules, post-top mounted on 8 ft pedestals (680.670802, 680.8142), one pedestal at each crosswalk end carrying the APS for that crossing. APS have a locator tone, a percussive rapid-tick walk indication and a vibrotactile arrow (MUTCD 4K.03, 4K.04).",
         "Detection is by radar: one stop-bar system with four approach sensors (zones by lane group) and two advance sensors on NY 990 for dilemma-zone protection, zones 165 to 365 ft from the stop bar. Sensor cables are included in the radar items. Zones and settings are in the detector schedule on sheet 06.",
-        "Conduit shall be rigid plastic (RPC), minimum 24 in. cover, with a pull rope in each spare conduit. Open-cut trench is paid once per run as 206.03, whatever the number of conduits in it. Road crossings are by trenchless installation (680.5301), pullbox to pullbox, clear of the crosswalks and curb ramps; the lighting conduit shares the signal bores at the intersection.",
+        "Conduit shall be rigid plastic (RPC), minimum 24 in. cover, with a pull rope in each spare conduit. Open-cut trench is paid once per run as 206.03, whatever the number of conduits in it. Road crossings are by trenchless installation (680.5301), pullbox to pullbox, clear of the crosswalks and curb ramps; the lighting conduit shares the signal bores under NY 990 and the CR 47 north leg. Keep each conduit at or below 40% fill (NEC Chapter 9, Table 1): split the cables between the two conduits from the cabinet to PB-C.",
         f"Lighting: two 240 V circuits from 2-pole 20 A breakers in the service pedestal, switched by a lighting contactor and photocell, 2#8 + #6 ground in 2 in. conduit. Maximum voltage drop is {100 * vmax / D.V_LIGHT:.2f}% (limit 3%).",
-        "Grounding: at the service, two 5/8 in. x 8 ft rods 6 ft apart (NEC 250.53(A)(2), (A)(3)) and a #6 Cu grounding electrode conductor (NEC 250.66), in 680.94000008. Signal: a 5/8 in. x 10 ft copper-clad rod at each mast-arm pole and pedestal pole (standard sheet 680-04), included in the pole items (Std. Spec. 680-5.11), and #6 bare stranded copper ground wire (680.9403) in every signal conduit, bonded to each rod, pole and the cabinet ground bus (Std. Spec. 680-3.12); it is the equipment grounding conductor for the signal cables (NEC 250.119 Exc. 3). Light standards: a 5/8 in. x 10 ft rod at each foundation, bonded with #6 bare copper (Std. Spec. 670-3.05), in 670.0108.",
+        "Grounding: at the service, two 5/8 in. x 8 ft rods 6 ft apart (NEC 250.53(A)(2), (A)(3)) and a #6 Cu grounding electrode conductor (NEC 250.66), in 680.94000008. Signal: a 5/8 in. x 10 ft copper-clad rod at each mast-arm pole and pedestal pole (standard sheet 680-04), included in the pole items (Std. Spec. 680-5.11), and #6 bare stranded copper ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare or the service feeder conduit), bonded to each rod, pole and the cabinet ground bus and closed into a loop through the four road crossings (Std. Spec. 680-3.12); it is the equipment grounding conductor for the signal cables in each conduit (NEC 250.119 Exc. 3, 300.3(B)). Light standards: a 5/8 in. x 10 ft rod at each foundation, bonded with #6 bare copper (Std. Spec. 670-3.05), in 670.0108.",
         "Pay quantities for the items carried as Item Types on the design-model elements are taken off the models; the rest come from the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (sheet 03). Both agree with the design calculations.",
         "Removal of the existing signal (680.79000001) includes the wood poles, span and tether wires, heads, cabinet, service equipment and loop lead-in cables. The existing loops and lead-in conduit are abandoned in place. The utility disconnects the existing signal service.",
         "Existing sidewalks and curb ramps are shown in gray. Keep a 4 ft minimum clear pedestrian access route past every pole and pedestal, during construction and after.",
@@ -361,7 +361,7 @@ def build():
     s = sheets[4]
     notes(s, 2.2, 7.6, "SIGNAL PLAN NOTES", [
         f"Stop-bar zones by lane group: NY 990 left-turn lanes (D1, D3) 0 to {D.LT_ZONE_FT} ft with a 3 s delay; all other lanes, including the CR 47 left-turn lanes (D5, D7), 0 to {D.STOPBAR_ZONE_FT} ft. NY 990 advance zones D9 and D10 are {D.ADV_ZONE[0]} to {D.ADV_ZONE[1]} ft from the stop bar (2.5 to 5.5 s at 45 mph), sensors A1 and A2 on the P1 and P2 arms. Detector schedule on sheet 06.",
-        "Conduit: (2) 3 in. RPC between pullboxes and from the cabinet to PB-C; (1) 3 in. RPC to each pole; (1) 2 in. RPC to each pedestal and from the service pedestal to the cabinet; (1) 2 in. spare RPC from the cabinet to the ROW line, capped with a pull rope. Trench 206.03; road crossings by trenchless installation (680.5301). #6 bare ground wire (680.9403) in every signal conduit. Schedules on sheet 06.",
+        "Conduit: (2) 3 in. RPC between pullboxes and from the cabinet to PB-C, except (1) 3 in. RPC from PB-1 to PB-8 and under the CR 47 south leg (PB-4 to PB-8); (1) 3 in. RPC to each pole; (1) 2 in. RPC to each pedestal and from the service pedestal to the cabinet; (1) 2 in. spare RPC from the cabinet to the ROW line, capped with a pull rope. Trench 206.03; road crossings by trenchless installation (680.5301). #6 bare ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals; the PB-4 to PB-8 crossing carries only the ground wire and closes it into a loop around the intersection (Std. Spec. 680-3.12). Schedules on sheet 06.",
         "Mast-arm poles are 6 ft behind the curb. Pedestals PS1 to PS8 are 3 ft behind the curb and 2.5 ft beyond the outer crosswalk line, beside the curb ramps (MUTCD 4I.05); each carries the countdown head and APS for its crossing. Keep a 4 ft minimum clear route past them.",
         "Heads 7 and 8 (NB) and heads 9 and 10 (SB): each pair is over its approach's through lane, 8 ft apart (MUTCD 4D.07 P03), and not over the left-turn lane (4D.07 P12). The lighting conduit in the signal trenches and bores is shown on sheet 07.",
     ], 0.11, 0.22, 160)
@@ -374,7 +374,7 @@ def build():
     rows.append(["CABINET", sta(D.CABINET_XY[0]), off(D.CABINET_XY[1]), "SERVICE"])
     rows.append(["SERVICE", sta(D.SERVICE_XY[0]), off(D.SERVICE_XY[1]), "UTILITY"])
     s.table(2.2, 20.6, [0.9, 1.1, 1.0, 0.9], rows, 0.09, 0.22)
-    par_s = {b_: a_ for a_, b_, _ in D.SIG_EDGES}
+    par_s = D._sig_parents()
     rows = [["TAG", "STATION", "OFFSET", "FED FROM"]]
     for n, (x_, y_) in D.PULLBOXES.items():
         rows.append([n, sta(x_), off(y_), par_s.get(n, "CABINET")])
@@ -459,7 +459,7 @@ def build():
     # signal head and cabinet materials, counted from the head schedule (quantities on sheet 03)
     qty = {r["item"]: r for r in csv.DictReader(open(ROOT / "calcs/out/quantities.csv"))}
     mat = [("680.810601", "SIGNAL SECTION, 12 IN."), ("680.810101", "MODULE, RED BALL"), ("680.810103", "MODULE, YELLOW BALL"),
-           ("680.810105", "MODULE, GREEN BALL"), ("680.810102", "MODULE, RED ARROW"), ("680.810104", "MODULE, YELLOW ARROW (STEADY AND FLASHING)"),
+           ("680.810105", "MODULE, GREEN BALL"), ("680.810102", "MODULE, RED ARROW"), ("680.810104", "MODULE, YELLOW ARROW (INCL. FYA)"),
            ("680.810106", "MODULE, GREEN ARROW"), ("680.8199", "BACKPLATE, RETROREFLECTIVE BORDER"),
            ("680.81210004", "BRACKET, ONE WAY, MAST ARM"), ("680.813109", "PED SIGNAL SECTION, 16 x 18 IN."),
            ("680.815002", "PED MODULE, COUNTDOWN"), ("680.8142", "PED POST-TOP MOUNT"), ("680.5002", "CONTROLLER CABINET BASE")]
@@ -533,13 +533,14 @@ def build():
     rows.append(["TOTAL (ROUNDED UP TO 10 FT)", f"{tot[D.CABLE_19]:,}", f"{tot[D.CABLE_7]:,}", f"{tot[D.RADAR_CABLE]:,}"])
     rows.append(["PAY ITEM", "680.731914", "680.730714", "INCL. IN 680.05050004 / 680.05060004"])
     s.text("SIGNAL CABLE SCHEDULE", XC, 20.9, 0.16, lv="SHT-TITLE")
-    s.text("10 FT SLACK AT THE CABINET AND AT EACH PULLBOX; 19/C TO THE ARM HEADS, 7/C TO EACH PEDESTAL", XC, 20.62, 0.085)
+    s.text("5 FT SLACK PER CABLE AT EACH PULLBOX (STD. SPEC. 680-3.15), 10 FT AT THE CABINET; 19/C TO THE ARM HEADS, 7/C TO EACH PEDESTAL", XC, 20.62, 0.085)
     y = s.table(XC, 20.4, [2.0, 1.25, 1.25, 3.3], rows, 0.09, 0.235, right=(3,))
     s.text("RADAR SENSOR CABLES ARE INCLUDED IN THE RADAR ITEMS; LENGTHS ARE FOR THE SHOP DRAWINGS.", XC, y - 0.22, 0.085)
-    s.text(f"#6 BARE STRANDED CU GROUND WIRE (680.9403, {D.signal_ground_wire():,} LF) IN EVERY SIGNAL CONDUIT, BONDED TO EACH", XC, y - 0.39, 0.085)
-    s.text("POLE, PEDESTAL, GROUND ROD AND THE CABINET GROUND BUS (STD. SPEC. 680-3.12); IT IS THE EQUIPMENT", XC, y - 0.56, 0.085)
-    s.text("GROUNDING CONDUCTOR FOR THE SIGNAL CABLES (NEC 250.119 EXC. 3). INCL. 10 FT SLACK AT EACH BOX AND BASE.", XC, y - 0.73, 0.085)
-    y -= 0.51
+    s.text(f"#6 BARE STRANDED CU GROUND WIRE (680.9403, {D.signal_ground_wire():,} LF) IN EVERY CONDUIT BETWEEN THE CABINET, PULLBOXES, POLES AND", XC, y - 0.39, 0.085)
+    s.text("PEDESTALS (BOTH CONDUITS OF A 2-CONDUIT RUN; NOT THE SPARE OR THE SERVICE FEEDER), BONDED TO EACH POLE, PEDESTAL, GROUND", XC, y - 0.56, 0.085)
+    s.text("ROD AND THE CABINET GROUND BUS AND CLOSED INTO A LOOP THROUGH THE FOUR ROAD CROSSINGS (STD. SPEC. 680-3.12); IT IS THE", XC, y - 0.73, 0.085)
+    s.text("EQUIPMENT GROUNDING CONDUCTOR FOR THE SIGNAL CABLES IN EACH CONDUIT (NEC 250.119 EXC. 3, 300.3(B)). INCL. 5 FT AT EACH END.", XC, y - 0.90, 0.085)
+    y -= 0.66
     k_ = 0.2      # detail scale, in. per ft (1" = 5')
     ox, oy = XC + 0.9, y - 2.75
     s.text("TYPICAL PUSH-BUTTON PEDESTAL LOCATION, PLAN (1\" = 5')", XC, y - 0.7, 0.16, lv="SHT-TITLE")
@@ -711,7 +712,7 @@ def build():
     s = sheets[8]; s.frame("NONE")
     rows = [["STANDARD SHEET (NYSDOT, US CUSTOMARY)", "USED FOR"],
             ["680-01 Traffic signal pole foundations", "P1 to P4 drilled shafts and PS1 to PS8 bases (680.5001)"],
-            ["680-02 Precast standard rectangular pullboxes, frames and covers", "PB-C, PB-1 to PB-7 (680.510601) and the lighting pullboxes (670.3006)"],
+            ["680-02 Precast standard rectangular pullboxes, frames and covers", "PB-C, PB-1 to PB-8 (680.510601) and the lighting pullboxes (670.3006)"],
             ["680-03 Standard circular pullboxes, frames and covers", "24 in. circular option of 680.510601"],
             ["680-04 Pullbox, conduit and ground rod installation details", "Conduit (680.520706, 680.520708, 670.2602), trench (206.03), crossings (680.5301), ground rods and #6 ground wire (680.9403)"],
             ["680-05 Base- and pole-mounted cabinet installation details", "Cabinet base (680.5002) and cabinet (680.80149305)"],
