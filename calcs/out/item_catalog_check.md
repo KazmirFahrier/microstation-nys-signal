@@ -40,7 +40,7 @@ Each item number on sheet 03 looked up in the NYSDOT Pay Item Catalog (US Custom
 | 670.1712 | EACH / EACH | ALUMINUM DAVIT ARM, 12 FEET LONG | General | Aluminum davit arm, 12 ft |
 | 670.0108 | EACH / EACH | FOUNDATION FOR LIGHT STANDARDS, 8 FEET LONG | General | Foundation for light standards, 8 ft long |
 | 670.19 | EACH / EACH | BREAKAWAY TRANSFORMER BASE (ALUMINUM) | General | Breakaway transformer base (aluminum) |
-| 670.01111302 | EACH / EACH | LED HIGHWAY LUMINAIRE - 136-180 WATTS, TYPE III DISTRIBUTIONMETALLIC TITANIUM | General | LED highway luminaire, 136-180 W, Type III distribution, metallic titanium |
+| 670.01101302 | EACH / EACH | LED HIGHWAY LUMINAIRE - 10-135 WATTS, TYPE III DISTRIBUTION,METALLIC TITANIUM | General | LED highway luminaire, 10-135 W, Type III distribution, metallic titanium |
 | 670.01100302 | EACH / EACH | LED HIGHWAY LUMINAIRE - 10-135 WATTS, TYPE II DISTRIBUTION,METALLIC TITANIUM | General | LED highway luminaire, 10-135 W, Type II distribution, metallic titanium |
 | 670.2602 | LF / LF | RIGID PLASTIC CONDUIT, 2" | General | Rigid plastic conduit, 2 in. (lighting) |
 | 670.3006 | EACH / EACH | PULLBOXES 5 CUBIC FEET TO 7.5 CUBIC FEET,  INSIDE VOLUME(LIGHTING) | General | Pullboxes 5 to 7.5 cu ft inside volume (lighting) |

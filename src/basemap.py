@@ -691,17 +691,13 @@ def lighting(base):
     for a_, b_ in D.CROSSINGS:                              # signal bores, which also carry the lighting conduit
         if a_ in D.PULLBOXES and b_ in D.PULLBOXES:
             bore(m, D.NODES[a_], D.NODES[b_], half=1.0, box=(2.2, 1.5), layer="PR-REF-SIG")
-    # light standards: L1 to L4 on the corner returns, arm toward the intersection center;
-    # L5 to L8 along NY 990, arm square to the road
+    # light standards: L1 to L4 on the corner returns, arm radial to the return (45 deg);
+    # L5 to L8 along NY 990, arm square to the road (D.arm_end)
     lum_lbl = []
     for l in D.LUMINAIRES:
         tag = l.name.split()[0]
         blk(m, "LTG_POLE", (l.x, l.y), "PR-LTG-POLE", K)
-        if abs(l.x) < 100:
-            k = D.ARM_FT / math.hypot(l.x, l.y)
-            ex, ey = l.x - l.x * k, l.y - l.y * k
-        else:
-            ex, ey = l.x, l.y - math.copysign(D.ARM_FT, l.y)
+        ex, ey = D.arm_end(l)
         m.add_line((l.x, l.y), (ex, ey), dxfattribs={"layer": "PR-LTG-POLE"})
         ang = math.degrees(math.atan2(ey - l.y, ex - l.x))
         blk(m, "LUMINAIRE", (ex, ey), "PR-LTG-POLE", K, ang)

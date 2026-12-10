@@ -33,9 +33,6 @@ OVERRIDES = {
     "680.80149305": (17500.00, "one low bid in the window ($3,210 on an I-81 contract, likely partial), so "
                      "priced at the 2021 Region 5 low bid for a complete controller and cabinet (2021 dollars, not "
                      "escalated; confirm with a current supplier quote)"),
-    "670.01111302": (1000.00, "no low bids in the window; priced from the next size up, 670.01120302 "
-                     "(181-190 W), weighted average $1,000 over 6 contracts; that is below the smaller Type II item "
-                     "(670.01100302, 2 contracts), so confirm both before letting"),
 }
 # Items with no low bids in the window: priced from a wider window (start date), same method.
 WIDE = {}   # items priced from a wider window (none at present)

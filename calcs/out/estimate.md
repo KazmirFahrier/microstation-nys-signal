@@ -5,10 +5,10 @@ Unit prices: statewide quantity-weighted average of low bids, NYSDOT lettings 12
 | Item | Description | Unit | Qty | Unit price $ | Amount $ | Contracts |
 |---|---|---|---|---|---|---|
 | 206.03 | Conduit excavation and backfill including surface restoration (open-cut trench) | LF | 1200 | 53.05 | 63,660 | 91 |
-| 619.01 | Basic work zone traffic control | LS | 1 | 64,650.00 | 64,650 | allowance |
+| 619.01 | Basic work zone traffic control | LS | 1 | 64,823.00 | 64,823 | allowance |
 | 670.0108 | Foundation for light standards, 8 ft long | EACH | 8 | 4,482.89 | 35,863 | 8 |
 | 670.01100302 | LED highway luminaire, 10-135 W, Type II distribution, metallic titanium | EACH | 4 | 1,353.08 | 5,412 | 2 |
-| 670.01111302 | LED highway luminaire, 136-180 W, Type III distribution, metallic titanium | EACH | 4 | 1,000.00 | 4,000 | see note |
+| 670.01101302 | LED highway luminaire, 10-135 W, Type III distribution, metallic titanium | EACH | 4 | 1,432.10 | 5,728 | 4 |
 | 670.1540 | Aluminum light standard for single davit arm, 40 ft mounting height | EACH | 8 | 5,660.00 | 45,280 | 1 |
 | 670.1712 | Aluminum davit arm, 12 ft | EACH | 8 | 3,149.92 | 25,199 | 4 |
 | 670.19 | Breakaway transformer base (aluminum) | EACH | 8 | 1,186.43 | 9,491 | 32 |
@@ -47,10 +47,10 @@ Unit prices: statewide quantity-weighted average of low bids, NYSDOT lettings 12
 | 680.8199 | Backplates for traffic signal heads (retroreflective border) | EACH | 10 | 368.06 | 3,681 | 48 |
 | 680.94000008 | Traffic signal service entrance | EACH | 1 | 1,642.50 | 1,643 | 10 |
 | 680.9403 | Ground wire, #6 bare stranded copper (traffic signal grounding system) | LF | 1340 | 3.78 | 5,065 | 6 |
-| | **Subtotal, items** | | | | **711,147** | |
-| 699.040001 | Mobilization (4% of items) | | | | 28,446 | |
-| | Contingency (10% of items and mobilization) | | | | 73,959 | |
-| | **Total** | | | | **813,552** | |
+| | **Subtotal, items** | | | | **713,048** | |
+| 699.040001 | Mobilization (4% of items) | | | | 28,522 | |
+| | Contingency (10% of items and mobilization) | | | | 74,157 | |
+| | **Total** | | | | **815,727** | |
 
 Price notes:
 
@@ -69,7 +69,6 @@ Price notes:
 - 680.8151: 1 low bid outside 0.2 to 5 times the median unit price dropped.
 - 680.80149305: one low bid in the window ($3,210 on an I-81 contract, likely partial), so priced at the 2021 Region 5 low bid for a complete controller and cabinet (2021 dollars, not escalated; confirm with a current supplier quote).
 - 670.1540: priced from 1 contract only.
-- 670.01111302: no low bids in the window; priced from the next size up, 670.01120302 (181-190 W), weighted average $1,000 over 6 contracts; that is below the smaller Type II item (670.01100302, 2 contracts), so confirm both before letting.
 - 670.01100302: priced from 2 contracts only.
 - 670.3006: 1 low bid outside 0.2 to 5 times the median unit price dropped.
 - 670.7501: 2 low bids outside 0.2 to 5 times the median unit price dropped.

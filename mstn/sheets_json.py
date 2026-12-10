@@ -31,6 +31,11 @@ LEVELS = {
     "SHT-ROW": (9, 0, 4, "Legend: existing right of way"),
     "SHT-REMOVE": (3, 2, 0, "Legend: equipment to be removed"),
 }
+def sheet_title(t):
+    """Title case for sheet model names and bookmarks, with "and" and "of" in lower case."""
+    return " ".join(w.lower() if w in ("AND", "OF") and i else w.capitalize() for i, w in enumerate(t.split()))
+
+
 TITLES = [
     "TITLE SHEET", "GENERAL NOTES AND LEGEND", "ESTIMATE OF QUANTITIES", "REMOVALS PLAN",
     "SIGNAL PLAN", "SIGNAL DETAILS AND SCHEDULES", "LIGHTING PLAN", "LIGHTING CIRCUITS AND CALCULATIONS",
@@ -177,7 +182,7 @@ def build():
     vd, _ = D.lighting_vd()
     vmax = max(v for ckt in vd for _, v in vd[ckt][2])
     cab_va, light_va, total_va, design_va, leg_a, leg_b = D.service()
-    box_x, box_y, area, fc = D.illuminance()
+    ill = D.illuminance()
     sheets = [Sheet(i) for i in range(1, 10)]
 
     # 1 title -------------------------------------------------------------
@@ -208,8 +213,9 @@ def build():
             ["VEHICLE HEADS", "10 (FYA 4-SECTION ON NY 990 LEFTS)"],
             ["PEDESTRIAN", "8 PEDESTALS, EACH WITH A COUNTDOWN HEAD AND APS; 3.5 FT/S"],
             ["DETECTION", "RADAR: STOP BAR BY LANE GROUP (D1-D8) + 2 ADVANCE (D9, D10)"],
-            ["LIGHTING", "8 LED LUMINAIRES ON 40 FT STANDARDS: 4 x 170 W TYPE III, 4 x 75 W TYPE II"],
-            ["ILLUMINANCE (RP-8-22)", f"{fc:.1f} FC AVG., PRELIMINARY (TARGET {D.RP8_TARGET_LUX} LUX = {D.RP8_TARGET_FC:.1f} FC, AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX)"],
+            ["LIGHTING", f"8 LED LUMINAIRES ON 40 FT STANDARDS: 4 x {D.LUMINAIRES[0].watts} W TYPE III, 4 x {D.LUMINAIRES[4].watts} W TYPE II"],
+            ["ILLUMINANCE (RP-8-22)", f"{D.RP8_TARGET_FC:.2f} FC AVERAGE, AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX (MAJOR/COLLECTOR, MEDIUM PED. CONFLICT)"],
+            ["ILLUMINANCE, POINT BY POINT", f"{ill['avg']:.2f} FC AVERAGE, AVG/MIN {ill['avg_min']:.2f} ON A 5 FT GRID, {ill['check']['avg_min']:.2f} ON A 1 FT GRID"],
             ["SERVICE", f"120/240 V, 1-PHASE, 3-WIRE, {D.MAIN_A} A"],
             ["ENGINEER'S ESTIMATE", f"${tot_val[-1]:,} (SEE SHEET 03)"]]
     s.text("DESIGN SUMMARY", 16.0, 11.4, 0.18, lv="SHT-TITLE")
@@ -326,7 +332,6 @@ def build():
     notes(s, 18.5, 20.8, "ESTIMATE NOTES", [
         "Unit prices are statewide quantity-weighted averages of the low bids in the NYSDOT Pay Item Catalog bid history, lettings 12/2023 to 12/2026, after dropping low bids outside 0.2 to 5 times the median unit price. Unit prices are rounded to cents and amounts to dollars.",
         "680.80149305 controller and cabinet: one low bid in the window (likely partial), so priced at the 2021 Region 5 low bid for a complete controller and cabinet, in 2021 dollars, not escalated; confirm with a current supplier quote.",
-        "670.01111302 (170 W luminaire): no low bids in the window; priced from the next size up, 670.01120302. That price is below the smaller Type II item (670.01100302, 2 contracts); confirm both before letting.",
         f"206.03 trench ({D.trench_lf():,} LF) is measured once per open-cut run, horizontally from center to center of the boxes, bases and pedestals it joins; the sum of the runs is rounded up to the next 10 LF. The scheduled conduit lengths are longer: each run that rises into a pole, pedestal or light standard base adds 3 ft, and each run into the cabinet 4 to 5 ft; runs between pullboxes add none. The road crossings (680.5301) and the lighting conduit laid in the signal trenches are not counted again.",
         "Priced from one or two contracts only; confirm before letting: " + ", ".join(thin) + ".",
         "619.01 Basic work zone traffic control: lump sum allowance of 10% of the other items.",
@@ -653,25 +658,33 @@ def build():
     rows = [["LUMINAIRE", "CKT", "FED FROM", "WATTS", "LUMENS", "MOUNT (FT)", "ARM (FT)", "IES TYPE", "PAY ITEM", "VD (V / %)"]]
     for ckt in sorted(vd):
         for l, v in vd[ckt][2]:
-            item = "670.01111302" if l.watts > 135 else "670.01100302"
+            item = D.LUM_ITEM[l.dist]
             tag = l.name.split()[0]
             where = f"{l.name.split()[1]} CORNER" if abs(l.x) < 100 else f"STA {sta(l.x)}"
             rows.append([f"{tag} {where}", ckt, l.node, l.watts, f"{l.lumens:,}", l.mount_ft, f"{D.ARM_FT:.0f}", l.dist.upper(), item,
                          f"{v:.2f} / {100 * v / D.V_LIGHT:.2f}%"])
     s.text(f"LUMINAIRE SCHEDULE AND VOLTAGE DROP (#8 CU, {D.R_CU[D.LIGHT_COND]} OHM/KFT, PF {D.PF:.2f})", 2.0, 13.6, 0.16, lv="SHT-TITLE")
     y = s.table(2.0, 13.3, [1.8, 0.5, 0.9, 0.7, 0.9, 1.0, 0.8, 0.9, 1.4, 1.4], rows, 0.09, 0.27, left=(8,))
-    s.text("ILLUMINANCE CHECK, PRELIMINARY (LUMEN METHOD, IES RP-8-22 INTERSECTION)", 2.0, y - 0.45, 0.16, lv="SHT-TITLE")
-    rows = [["QUANTITY", "VALUE"],
-            ["INTERSECTION BOX (OUTER CROSSWALK LINES)", f"{box_x:.0f} x {box_y:.0f} FT, {area:,.0f} SF"],
-            ["LUMINAIRES OVER THE BOX", "L1 TO L4, 4 x 24,000 LM"],
-            ["COEFF. OF UTILIZATION / LLF (PRELIMINARY)", f"{D.CU} / {D.LLF}"],
-            ["AVERAGE ILLUMINANCE (LUMEN METHOD)", f"{fc:.2f} FC"],
-            ["CRITERIA (MAJOR/COLLECTOR, MEDIUM PED. CONFLICT)", f"{D.RP8_TARGET_LUX} LUX ({D.RP8_TARGET_FC:.1f} FC) AVG., AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX"],
-            ["STATUS", "PRELIMINARY: CONFIRM AVERAGE AND UNIFORMITY BY A POINT-BY-POINT RUN"]]
+    s.text("ILLUMINANCE CHECK, POINT BY POINT (IES RP-8-22 INTERSECTION)", 2.0, y - 0.45, 0.16, lv="SHT-TITLE")
+    chk = ill["check"]
+    rows = [["BASIS", "VALUE"],
+            ["CALCULATION ZONE", f"PAVEMENT INSIDE THE OUTER CROSSWALK LINES, {ill['area']:,.0f} SF"],
+            ["PHOTOMETRY (OR EQUAL), LLF", f"{D.LUM_CATALOG['Type III'].upper()} / {D.LUM_CATALOG['Type II'].split()[1]}, {D.LLF}"],
+            ["CRITERIA (MAJOR/COLLECTOR, MEDIUM PED. CONFLICT)", f"{D.RP8_TARGET_LUX} LUX ({D.RP8_TARGET_FC:.2f} FC) AVG., AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX"]]
     y = s.table(2.0, y - 0.75, [4.0, 5.6], rows, 0.09, 0.27, left=(1,))
+
+    def meets(r):
+        return "MEETS RP-8-22" if r["avg"] >= D.RP8_TARGET_FC and r["avg_min"] <= D.RP8_MAX_AVG_MIN else "DOES NOT MEET RP-8-22"
+    rows = [["RESULT", f"{ill['grid_ft']:.0f} FT DESIGN GRID", f"{ill['check_ft']:.0f} FT CHECK GRID"],
+            ["CALCULATION POINTS", f"{ill['points']:,}", f"{chk['points']:,}"],
+            ["AVERAGE ILLUMINANCE", *[f"{r['avg']:.2f} FC ({r['avg'] * 10.764:.0f} LUX)" for r in (ill, chk)]],
+            ["MINIMUM / MAXIMUM", *[f"{r['min']:.2f} / {r['max']:.2f} FC" for r in (ill, chk)]],
+            ["UNIFORMITY AVG/MIN (MAX/MIN)", *[f"{r['avg_min']:.2f} ({r['max_min']:.2f})" for r in (ill, chk)]],
+            ["CHECK", meets(ill), meets(chk)]]
+    y = s.table(2.0, y - 0.25, [4.0, 2.8, 2.8], rows, 0.09, 0.27, left=(1, 2))
     notes(s, 2.0, y - 0.45, "LIGHTING NOTES", [
         f"Voltage drop on each radial circuit: every run carries the current of all luminaires downstream; #8 Cu {D.R_CU[D.LIGHT_COND]} ohm/kft (NEC Ch. 9 Table 8); maximum {vmax:.2f} V ({100 * vmax / D.V_LIGHT:.2f}%), limit 3%.",
-        "The lumen method checks the average only. A point-by-point run with the manufacturer's photometric files must confirm the RP-8 average and uniformity before the set is final.",
+        "Illuminance computed point by point from the manufacturer's photometric files (calcs/photometry.py), direct light only, on a 5 ft design grid and a 1 ft check grid so the minimum is not missed. Corner arms are radial to the curb returns (45 deg).",
         "Bond each light standard to the #6 Cu equipment grounding conductor and, with #6 bare stranded copper, to a 5/8 in. x 10 ft copper-clad rod at its foundation (Std. Spec. 670-3.05); rod and bond wire are in 670.0108.",
     ], 0.10, 0.2, 80)
     # lighting conduit and cable schedule
@@ -726,7 +739,7 @@ def build():
             ["670-03 Davit arm, wood pole bracket arm and deep foundations", "12 ft davit arms (670.1712)"],
             ["619 series, work zone traffic control", "Basic work zone traffic control (619.01): the sheets for each stage's closures"]]
     s.text("NYSDOT STANDARD SHEETS REFERENCED", 2.0, 20.9, 0.16, lv="SHT-TITLE")
-    y = s.table(2.0, 20.6, [7.0, 7.6], rows, 0.11, 0.34)
+    y = s.table(2.0, 20.6, [7.0, 8.2], rows, 0.11, 0.34)
     s.text("Sheet numbers and titles: NYSDOT US Customary standard sheets in effect 05/01/24 (680 series revised under EI 23-022). Use the sheets in effect on the letting date.", 2.0, y - 0.4, 0.11)
     notes(s, 18.0, 20.9, "SPECIAL NOTES - ACCESSIBLE PEDESTRIAN SIGNALS (680.8151)", [
         "Furnish APS units with a push-button locator tone, a percussive rapid-tick walk indication (8 to 10 ticks per second), a vibrotactile arrow, a speech push-button information message and an R10-3e sign with arrow (MUTCD 4K.03 to 4K.05, 2B.58).",
@@ -746,7 +759,7 @@ def build():
     for f in ("signal", "lighting", "removals", "basemap"):
         cells.update(json.load(open(ROOT / "mstn/json" / f"{f}.json"))["cells"])
     out = {"levels": LEVELS, "cells": cells, "sheets": [
-        {"n": s.n, "name": f"{s.n:02d} {TITLES[s.n - 1].title()}", "elements": s.el, "refs": s.refs} for s in sheets]}
+        {"n": s.n, "name": f"{s.n:02d} {sheet_title(TITLES[s.n - 1])}", "elements": s.el, "refs": s.refs} for s in sheets]}
     (ROOT / "mstn/json/sheets.json").write_text(json.dumps(out))
     print({s.n: len(s.el) for s in sheets})
 

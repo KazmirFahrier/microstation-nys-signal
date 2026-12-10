@@ -10,6 +10,31 @@ ANSI/IES RP-8-22 and NEC 2023. The site, route numbers and survey are invented.
 printed from MicroStation 2026 through a saved Print Organizer set (Bentley Education license, so
 each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/sheets/`.
 
+**Portfolio PDF:** [`pdf/NY990_CR47_Portfolio.pdf`](pdf/NY990_CR47_Portfolio.pdf), a two-page
+project summary followed by the nine sheets.
+
+![The nine sheets](docs/img/sheets_overview.png)
+
+## Highlights
+
+- **One source for drawings, schedules and quantities.** The geometry, device counts and
+  calculations live in one Python design module; the DGN models, the nine sheets, the schedules and
+  the quantities are all generated from it, so they cannot drift apart.
+- **Quantities taken off the model.** 20 pay items are carried as MicroStation Item Types on 137
+  elements, read back out of the DGN files and checked against the calculated quantities; the check
+  fails if a tag goes missing, moves to the wrong model or changes value.
+- **Priced from real bid data.** All 43 items are NYSDOT pay items, checked against the Pay Item
+  Catalog and priced from NYSDOT bid history: $815,727 with mobilization and contingency.
+- **Lighting checked point by point.** The manufacturer's photometric files show
+  2.41 fc average on the intersection pavement and an average-to-minimum ratio of
+  2.48 (2.91 on a 1 ft grid), against the RP-8-22 criteria of
+  2.04 fc and 3.0. The check changed the design: see [Lighting](#lighting).
+- **Built to NYSDOT practice.** 680 and 670 series items and standard sheets, the 2025 Standard
+  Specifications (grounding loop, cable slack), the MUTCD 11th Edition with the NYS Supplement and
+  NEC 2023 (conduit fill, equipment grounding).
+
+![Signal plan, intersection detail](docs/img/signal_plan_detail.png)
+
 ## Design summary
 
 | Element | Design |
@@ -21,11 +46,11 @@ each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/she
 | Vehicle timing | Yellow 4.3 s and red clearance 1.5 s on NY 990 (45 mph), 3.6 s and 2.5 s on CR 47 (35 mph); initial values for the timing study |
 | Pedestrians | 8 push-button pedestals (8 ft) at the MUTCD 4I.05 locations, each with a countdown head and APS; walk 7 s, flashing don't walk at 3.5 ft/s (13 s and 21 s), buffer 5.8 to 6.1 s, total checked at 3.0 ft/s |
 | Detection | Radar: stop-bar zones by lane group from four approach sensors (NY 990 left-turn lanes 0 to 60 ft with a 3 s delay, all other lanes 0 to 80 ft), plus two advance sensors on NY 990 for the dilemma zone (165 to 365 ft) |
-| Lighting | 8 LED luminaires on 40 ft standards: 4 x 170 W Type III at the corners, 4 x 75 W Type II along NY 990, all metallic titanium; 2.1 fc average by the lumen method against the RP-8-22 target of 22 lux (2.0 fc) |
-| Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V, maximum voltage drop 0.33% |
+| Lighting | 8 LED luminaires on 40 ft standards: 4 x 100 W Type III at the corners, arms radial to the curb returns, and 4 x 59 W Type II along NY 990, all metallic titanium; point by point from the manufacturer's photometric files: 2.41 fc (26 lux) average, avg/min 2.48 (2.91 on a 1 ft grid), against the RP-8-22 intersection criteria of 22 lux and 3.0 |
+| Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V; voltage drop 0.24% on the worst branch, 0.33% with the feeder |
 | Conduit | Signal RPC: 829 LF of 3 in. and 249 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,414 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 534 LF of trenchless road crossings (680.5301: 334 LF signal under all four legs, 200 LF lighting) |
 | Grounding | NYSDOT Standard Specifications 680-3.12: #6 bare stranded copper ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare or the service feeder conduit), bonding the 5/8 in. x 10 ft rods at the poles and pedestals and the cabinet ground bus and closed into a loop around the intersection through the four road crossings (the one under the CR 47 south leg carries only the ground wire); it is also the equipment grounding conductor for the signal cables in each conduit (NEC 250.119(A) Exc. 3, 300.3(B)) |
-| Estimate | 43 pay items, $813,552 including 4% mobilization and 10% contingency |
+| Estimate | 43 pay items, $815,727 including 4% mobilization and 10% contingency |
 
 ## Sheets
 
@@ -33,12 +58,12 @@ each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/she
 |---|---|---|---|
 | 1 | Title sheet | none | Location sketch, index of sheets, design summary |
 | 2 | General notes and legend | none | 14 general notes, legend cells for every device and line type, 63 abbreviations |
-| 3 | Estimate of quantities | none | 43 pay items priced from NYSDOT bid history, mobilization, contingency, total $813,552, pricing notes |
+| 3 | Estimate of quantities | none | 43 pay items priced from NYSDOT bid history, mobilization, contingency, total $815,727, pricing notes |
 | 4 | Removals plan | 1" = 20' | Span-wire signal to remove: wood poles, span and tether wires, heads, cabinet, service equipment and loop lead-in cables; loops and lead-in conduit abandoned in place; existing service disconnected by the utility |
 | 5 | Signal plan | 1" = 20' | Mast-arm poles, heads, push-button pedestals with countdown heads and APS, radar zones and sensors, cabinet, service, pullboxes, conduit, trenchless crossings, NY 990 baseline with stationing, equipment locations by station and offset |
 | 6 | Signal details and schedules | as noted | Pole and head schedules, vehicle and pedestrian timing, detector schedule, signal faces, head and cabinet materials, NEMA dual-ring phasing, conduit, cable and foundation schedules, typical push-button pedestal location (1" = 5') |
 | 7 | Lighting plan | 1" = 40' | Light standards and luminaires, circuits A and B, lighting conduit and pullboxes, road crossings, NY 990 baseline with stationing, locations by station and offset |
-| 8 | Lighting circuits and calculations | none | One-line diagram, luminaire schedule with voltage drop, illuminance check, lighting conduit and cable schedule, service load calculation |
+| 8 | Lighting circuits and calculations | none | One-line diagram, luminaire schedule with voltage drop, point-by-point illuminance check, lighting conduit and cable schedule, service load calculation |
 | 9 | Standard sheets and special notes | none | NYSDOT US Customary standard sheets used (680-01 to 680-16, 670-01 to 670-03, 619 series), APS and radar detection special notes |
 
 ## MicroStation features used
@@ -66,6 +91,38 @@ conduits. `mstn/item_report.py` reads the Item Types back out of the DGN files i
 680.79000001, is carried by the nine elements it removes and counted once); see
 [`calcs/out/item_type_check.md`](calcs/out/item_type_check.md). The other 23 (cable, signal
 modules, foundations, conductors, ground wire, trench) come from the schedules and calculations.
+The 20 model items and the model that carries each are listed in `compare_items.py`; the script
+exits with an error if any of them has no tags, is tagged in the wrong model or differs from the
+calculation, or if the models carry a pay item that is not on the list, so a drawing revision that
+drops or retags elements cannot pass unnoticed.
+
+## Lighting
+
+`calcs/photometry.py` computes the horizontal illuminance over the pavement inside the outer
+crosswalk lines (12,289 sq ft), summing the direct light of all eight luminaires from the
+manufacturer's LM-63 photometric files (Leotek GCM series, `data/photometry/`) with a light loss
+factor of 0.85. It runs on a 5 ft design grid (504 points) and again on a 1 ft check
+grid (12,276 points), so the minimum is not missed between points:
+
+| Grid | Average | Minimum | Avg/min |
+|---|---|---|---|
+| 5 ft (design) | 2.41 fc (26 lux) | 0.97 fc | 2.48 |
+| 1 ft (check) | 2.39 fc (26 lux) | 0.82 fc | 2.91 |
+
+Both meet RP-8-22 for a Major/Collector intersection with medium pedestrian conflict (22 lux =
+2.04 fc average, avg/min 3.0 or less).
+
+The check changed the design. The first layout, sized by the lumen method, put 170 W luminaires
+on the corners with the arms aimed at the intersection center. Checked point by point with the
+photometric file of a real luminaire in that class (172 W, 25,800 lm), it lit the
+intersection to 4.1 fc, twice the target, and on the 1 ft grid its avg/min was
+3.46, over the limit: the outer corners of the CR 47 crosswalks (north and south legs)
+fell behind the corner lights. The final design uses a 100 W luminaire with the arms radial to the curb returns;
+none of the other arm angles tried (20 to 70 deg) did more than a few percent better. The change
+also moved the corner luminaires to a 10-135 W pay item that has real NYSDOT bid history, unlike
+the 136-180 W item.
+
+![Illuminance grid](docs/img/illuminance_grid.png)
 
 ## Calculations and estimate
 
@@ -79,13 +136,13 @@ NYSDOT Pay Item Catalog: 43 items, 0 problems
 ([`calcs/out/item_catalog_check.md`](calcs/out/item_catalog_check.md)).
 
 ```
-python3 calcs/design.py
+python3 calcs/design.py        # also runs the point-by-point lighting check (calcs/photometry.py)
 python3 calcs/price.py
 python3 calcs/item_catalog.py
 ```
 
-These three need only the Python standard library. The drawing scripts need `ezdxf` and
-`pymupdf` (`pip install -r requirements.txt`).
+These three need only the Python standard library. The drawing scripts and the plots need `ezdxf`,
+`pymupdf` and `matplotlib` (`pip install -r requirements.txt`).
 
 ## How the drawings were built
 
@@ -105,6 +162,7 @@ schedules and quantities cannot drift apart.
    `mstn/merge_pdfs.py --po` adds the bookmarks and document properties; `printall` prints each
    sheet model to its own PDF with print key-ins.
 5. `mstn/item_report.py` (inside MicroStation) and `mstn/compare_items.py` check the quantities.
+6. `mstn/portfolio_pdf.py` puts the two-page summary in front of the printed set.
 
 MicroStation ran in a Windows 11 ARM virtual machine (UTM) on a Mac and was driven from the Mac:
 `mstn/vmrun.sh` pushes the scripts in, starts MicroStation through a scheduled task in the user's
@@ -114,18 +172,20 @@ MicroStation's COM interface. Build notes and lessons: [`docs/build_plan.md`](do
 ## Files
 
 - `dgn/` MicroStation design files, the sheet file and the Print Organizer set
-- `pdf/` printed plan set and single sheets
+- `pdf/` printed plan set, single sheets and the portfolio PDF
 - `calcs/` design calculations, quantities, estimate, pay item catalog check and Item Type check
 - `dxf/` generated layouts (DXF)
 - `mstn/` MicroStation build scripts and the Item Type report output
-- `data/` NYSDOT Pay Item Catalog export, cached catalog lookups and bid history
-- `docs/` build notes
+- `data/` NYSDOT Pay Item Catalog export, cached catalog lookups, bid history and the luminaire
+  photometric files
+- `docs/` build notes and the README images
 
 ## Open items
 
 - The conduit line styles are dash patterns; a version with a "C" or "L" symbol every 20 ft is
   not built.
-- Lighting: a point-by-point run (DIALux evo with the manufacturer's IES files) must confirm the
-  average and Eavg/Emin of 3.0 or less; the lumen method gives 2.1 fc against the 2.0 fc target.
+- Lighting: the point-by-point check uses direct light only (no pavement reflectance) and checks
+  illuminance; a full RP-8 roadway design for the NY 990 approaches (luminance and veiling luminance
+  ratio) is outside this intersection's scope.
 - Signal timing values are initial settings; the Engineer's timing study sets the final timing.
 - Foundation depths are assumed; confirm them by borings.

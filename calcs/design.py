@@ -243,23 +243,38 @@ def _corner_light(sx, sy):
 
 
 # All eight luminaires are on 40 ft aluminum light standards (670.1540) with 12 ft davit arms (670.1712):
-# L1 to L4 on the corner returns, arm toward the intersection center; L5 to L8 staggered along NY 990.
+# L1 to L4 on the corner returns, arm radial to the return (45 deg, toward the intersection); L5 to L8
+# staggered along NY 990, arm square to the road. The arm direction was set by the point-by-point check
+# (calcs/photometry.py): aimed at the intersection center instead, the corner lights throw less onto the
+# CR 47 crosswalks and Eavg/Emin rises from 2.6 to 2.8 (limit 3.0; 3.2 with the first, brighter luminaires).
 LIGHT_POLE_XY = {"L1": _corner_light(1, 1), "L2": _corner_light(1, -1), "L3": _corner_light(-1, 1),
                  "L4": _corner_light(-1, -1),
                  "L5": (-200.0, 42.0), "L6": (-420.0, -42.0), "L7": (200.0, -42.0), "L8": (420.0, 42.0)}
 
 LUMINAIRES = [
-    # intersection light standards on the corner returns (12 ft davit arm toward the center, 40 ft mounting)
-    Luminaire("L1 NE corner", *LIGHT_POLE_XY["L1"], 170, 24000, 40, "Type III", "B", "PB-6"),
-    Luminaire("L2 SE corner", *LIGHT_POLE_XY["L2"], 170, 24000, 40, "Type III", "B", "PB-1"),
-    Luminaire("L3 NW corner", *LIGHT_POLE_XY["L3"], 170, 24000, 40, "Type III", "A", "PB-2"),
-    Luminaire("L4 SW corner", *LIGHT_POLE_XY["L4"], 170, 24000, 40, "Type III", "A", "PB-7"),
+    # intersection light standards on the corner returns (12 ft davit arm radial to the return, 40 ft mounting)
+    Luminaire("L1 NE corner", *LIGHT_POLE_XY["L1"], 100, 14790, 40, "Type III", "B", "PB-6"),
+    Luminaire("L2 SE corner", *LIGHT_POLE_XY["L2"], 100, 14790, 40, "Type III", "B", "PB-1"),
+    Luminaire("L3 NW corner", *LIGHT_POLE_XY["L3"], 100, 14790, 40, "Type III", "A", "PB-2"),
+    Luminaire("L4 SW corner", *LIGHT_POLE_XY["L4"], 100, 14790, 40, "Type III", "A", "PB-7"),
     # standalone approach poles on NY 990, staggered
-    Luminaire("L5 west 200", *LIGHT_POLE_XY["L5"], 75, 9500, 40, "Type II", "A", "LB-5"),
-    Luminaire("L6 west 420", *LIGHT_POLE_XY["L6"], 75, 9500, 40, "Type II", "A", "LB-6"),
-    Luminaire("L7 east 200", *LIGHT_POLE_XY["L7"], 75, 9500, 40, "Type II", "B", "LB-7"),
-    Luminaire("L8 east 420", *LIGHT_POLE_XY["L8"], 75, 9500, 40, "Type II", "B", "LB-8"),
+    Luminaire("L5 west 200", *LIGHT_POLE_XY["L5"], 59, 9710, 40, "Type II", "A", "LB-5"),
+    Luminaire("L6 west 420", *LIGHT_POLE_XY["L6"], 59, 9710, 40, "Type II", "A", "LB-6"),
+    Luminaire("L7 east 200", *LIGHT_POLE_XY["L7"], 59, 9710, 40, "Type II", "B", "LB-7"),
+    Luminaire("L8 east 420", *LIGHT_POLE_XY["L8"], 59, 9710, 40, "Type II", "B", "LB-8"),
 ]
+# Photometry basis (watts and lumens above are from these files, data/photometry/; or approved equal):
+LUM_CATALOG = {"Type III": "Leotek GCM2-60J-MV-40K-3R-XX-155", "Type II": "Leotek GCM1-60J-MV-40K-2R-XX-095"}
+LUM_ITEM = {"Type III": "670.01101302", "Type II": "670.01100302"}   # both 10-135 W, metallic titanium
+
+
+def arm_end(l):
+    """Luminaire position at the end of its davit arm: corner lights radial to the curb return (45 deg toward
+    the intersection), approach lights square to NY 990 over the road."""
+    if abs(l.x) < 100:
+        k = ARM_FT / math.sqrt(2)
+        return (l.x - math.copysign(k, l.x), l.y - math.copysign(k, l.y))
+    return (l.x, l.y - math.copysign(ARM_FT, l.y))
 
 
 def _parents(ckt):
@@ -287,12 +302,10 @@ R_CU = {"#12": 1.98, "#10": 1.24, "#8": 0.778, "#6": 0.491, "#4": 0.308}
 LIGHT_COND = "#8"
 
 # RP-8-22 intersection criteria (Major/Collector, medium pedestrian conflict): 22 lux (2.0 fc) average,
-# Eavg/Emin 3.0 or less. The lumen method below checks the average only; the point-by-point run (DIALux evo,
-# with the manufacturer's IES files) must confirm the average and the uniformity before the set is final.
+# Eavg/Emin 3.0 or less. Checked point by point with the manufacturer's IES files in calcs/photometry.py.
 RP8_TARGET_LUX = 22          # IES RP-8-22 intersection, Major/Collector, medium pedestrian conflict
 RP8_TARGET_FC = RP8_TARGET_LUX / 10.764
 RP8_MAX_AVG_MIN = 3.0
-CU = 0.45   # coefficient of utilization, Type III on 12 ft arms at 40 ft over the intersection box (preliminary)
 LLF = 0.85  # light loss factor, LED (LLD x LDD)
 
 # ---------------------------------------------------------------- signal cabinet load (VA)
@@ -340,14 +353,31 @@ def lighting_vd():
     return out, rows
 
 
+def _min_where(pt):
+    x, y = pt
+    if XW_SR[0] - 1 <= abs(x) <= XW_SR[1]:
+        return (f"in the NY 990 {'east' if x > 0 else 'west'} crosswalk at the {'north' if y > 0 else 'south'} curb "
+                f"({x:+.1f}, {y:+.1f} ft)")
+    if XW_CR[0] - 1 <= abs(y) <= XW_CR[1]:
+        return f"in the CR 47 {'north' if y > 0 else 'south'} crosswalk ({x:+.1f}, {y:+.1f} ft)"
+    return f"at ({x:+.1f}, {y:+.1f} ft)"
+
+
+def dark_crosswalks(pt):
+    """Where a layout is darkest, for the report: the crosswalks across NY 990 (east and west legs) or across
+    CR 47 (north and south legs)."""
+    x, y = pt
+    if XW_SR[0] - 1 <= abs(x) <= XW_SR[1]:
+        return "the outer corners of the NY 990 crosswalks (east and west legs)"
+    if XW_CR[0] - 1 <= abs(y) <= XW_CR[1]:
+        return "the outer corners of the CR 47 crosswalks (north and south legs)"
+    return f"the pavement around ({x:+.1f}, {y:+.1f} ft)"
+
+
 def illuminance():
-    # intersection box to the outer crosswalk lines
-    box_x = 2 * XW_SR[1]
-    box_y = 2 * XW_CR[1]
-    area = box_x * box_y
-    lm = sum(l.lumens for l in LUMINAIRES[:4])
-    e_avg = lm * CU * LLF / area
-    return box_x, box_y, area, e_avg
+    """Point-by-point result on the intersection pavement (calcs/photometry.py)."""
+    import photometry
+    return photometry.compute()
 
 
 # Service pedestal branch circuits (one-line diagram, sheet 8)
@@ -702,7 +732,7 @@ def quantities():
         ("670.1712", "Aluminum davit arm, 12 ft", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.0108", "Foundation for light standards, 8 ft long", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.19", "Breakaway transformer base (aluminum)", "EACH", len(LIGHT_POLE_XY), 7),
-        ("670.01111302", "LED highway luminaire, 136-180 W, Type III distribution, metallic titanium", "EACH", 4, 7),
+        ("670.01101302", "LED highway luminaire, 10-135 W, Type III distribution, metallic titanium", "EACH", 4, 7),
         ("670.01100302", "LED highway luminaire, 10-135 W, Type II distribution, metallic titanium", "EACH", 4, 7),
         ("670.2602", "Rigid plastic conduit, 2 in. (lighting)", "LF", lc.get("2in", 0), 7),
         ("670.3006", "Pullboxes 5 to 7.5 cu ft inside volume (lighting)", "EACH", len(LTG_PULLBOXES), 7),
@@ -716,7 +746,7 @@ def quantities():
 def main():
     OUT.mkdir(exist_ok=True)
     vd, vd_rows = lighting_vd()
-    bx, by, area, e_avg = illuminance()
+    ill = illuminance()
     cab, light, total, design, leg_a, leg_b = service()
     ped = ped_timing()
     q = quantities()
@@ -733,10 +763,10 @@ def main():
     worst = max(r[5] for r in vd_rows)
     feeder_vd = 2 * 12 * R_CU["#6"] / 1000 * leg_a / 240 * 100  # service conductors, meter to breakers
     L = []
-    L.append("# Design calculations (preliminary)\n")
-    L.append("Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47. "
-             "Preliminary values for laying out the sheets; the DIALux evo run and the drawn conduit "
-             "routes replace them before the set is issued.\n")
+    L.append("# Design calculations\n")
+    L.append("Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47. Every number on the "
+             "sheets comes from this module. Still assumed: the signal timing (initial settings for the Engineer's "
+             "timing study) and the soils behind the foundation depths (to be confirmed by borings).\n")
     L.append("## 1. Mast arm lengths\n")
     L.append(f"- Poles at the curb-return tangent points ({CORNER_R:.0f} ft returns), {POLE_SETBACK:.0f} ft behind the curb: "
              + ", ".join(f"{k} ({x:+.0f}, {y:+.0f})" for k, (x, y) in POLE_XY.items()) + ".")
@@ -786,16 +816,44 @@ def main():
         L.append("| " + " | ".join(str(x) for x in r) + " |")
     L.append(f"\nAdvance zones {ADV_ZONE[0]} to {ADV_ZONE[1]} ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph (66 ft/s). "
              "Sensor cables are included in the radar items (special specification 680.05050004, Basis of Payment).\n")
-    L.append("## 4. Intersection illuminance (lumen method check)\n")
-    L.append(f"- Intersection box incl. crosswalks: {bx:.0f} ft x {by:.0f} ft = {area:,.0f} sq ft.")
-    L.append(f"- Four 170 W Type III luminaires on the corner light standards (L1 to L4, 40 ft mounting, "
-             f"12 ft arms toward the center), 24,000 lm each, CU {CU}, LLF {LLF}.")
-    L.append(f"- E_avg = {sum(l.lumens for l in LUMINAIRES[:4]):,.0f} x {CU} x {LLF} / {area:,.0f} = **{e_avg:.2f} fc** "
-             f"against {RP8_TARGET_LUX} lux ({RP8_TARGET_FC:.2f} fc; RP-8-22 Major/Collector, medium pedestrian conflict).")
-    L.append(f"- Preliminary: the lumen method checks the average only and the margin is small. RP-8-22 also "
-             f"requires Eavg/Emin <= {RP8_MAX_AVG_MIN:.1f}; the point-by-point run (DIALux evo with the "
-             "manufacturer's IES files, LLF as above) must confirm the average and the uniformity on the "
-             "pavement inside the crosswalks before the set is issued.\n")
+    L.append("## 4. Intersection illuminance (point by point, IES RP-8-22)\n")
+    chk, cs = ill["check"], ill["cases"]
+    first, center = cs["first layout"], cs["final luminaires, arms at the center"]
+    ok = all(r["avg"] >= RP8_TARGET_FC and r["avg_min"] <= RP8_MAX_AVG_MIN for r in (ill, chk))
+    L.append(f"- Method: `calcs/photometry.py` sums the direct horizontal illuminance of all eight luminaires, "
+             f"E = I(C, gamma) cos(gamma) / d^2, from the manufacturer's LM-63 photometric files "
+             f"({LUM_CATALOG['Type III']} Type III, scaled by Leotek from its LM-79 test of the 190 drive-current "
+             f"version, and {LUM_CATALOG['Type II']} Type II, LM-79 test by UL; `data/photometry/`), times LLF "
+             f"{LLF}. Each luminaire is at the end of its 12 ft arm, 40 ft up, street side along the arm.")
+    L.append(f"- Calculation zone: the pavement inside the outer crosswalk lines, both roads curb to curb plus the "
+             f"corner returns ({ill['area']:,.0f} sq ft). Design grid {ill['grid_ft']:.0f} ft ({ill['points']} points, "
+             f"evenly spaced with half a space at the edges); check grid {ill['check_ft']:.0f} ft "
+             f"({chk['points']:,} points), so the minimum is not missed between design points.\n")
+    L.append("| Grid | Average | Minimum | Maximum | Eavg/Emin | Emax/Emin |")
+    L.append("|---|---|---|---|---|---|")
+    for g, r in ((f"{ill['grid_ft']:.0f} ft (design)", ill), (f"{ill['check_ft']:.0f} ft (check)", chk)):
+        L.append(f"| {g} | {r['avg']:.2f} fc ({r['avg'] * 10.764:.0f} lux) | {r['min']:.2f} fc | {r['max']:.2f} fc "
+                 f"| **{r['avg_min']:.2f}** | {r['max_min']:.2f} |")
+    L.append("")
+    L.append(f"- Criteria (RP-8-22 intersection, Major/Collector, medium pedestrian conflict): {RP8_TARGET_LUX} lux "
+             f"({RP8_TARGET_FC:.2f} fc) average, Eavg/Emin {RP8_MAX_AVG_MIN:.1f} or less: "
+             + ("**met on both grids**" if ok else "**NOT MET**")
+             + f"; the average is {100 * (ill['avg'] / RP8_TARGET_FC - 1):.0f}% above the target. The darkest point "
+             f"is {_min_where(chk['at_min'])}.")
+    L.append(f"- How the check changed the design: the first layout, sized by the lumen method, had 170 W corner "
+             f"luminaires (24,000 lm assumed) with the arms aimed at the intersection center. Point by point, with "
+             f"the file of a real luminaire in that class (Leotek GCL1-80J-MV-40K-3R-XX-255, "
+             f"{first['watts']:.0f} W, {first['lumens']:,.0f} lm), it gave {first['avg']:.1f} fc, "
+             f"{first['avg'] / RP8_TARGET_FC:.1f} times the target, and Eavg/Emin {first['avg_min']:.2f} on the design "
+             f"grid but {first['avg_min_check']:.2f} on the check grid, over the limit: "
+             f"{dark_crosswalks(first['at_min_check'])} fall behind the corner lights. The final design uses the "
+             f"100 W, "
+             f"{LUMINAIRES[0].lumens:,} lm luminaire (pay item 670.01101302, 10-135 W) with the arms radial to the "
+             f"curb returns (45 deg). With the arms aimed at the center instead, the final luminaires give "
+             f"Eavg/Emin {center['avg_min']:.2f} and {center['avg_min_check']:.2f}; an arm-angle sweep from 20 to "
+             f"70 deg found nothing better than radial by more than a few percent.")
+    L.append(f"- Direct light only (no pavement interreflection), so the result is slightly conservative. Design grid "
+             f"values: `calcs/out/photometry_grid.csv`; plot: `docs/img/illuminance_grid.png`.\n")
     L.append("## 5. Service load\n")
     L.append("| Load | VA |")
     L.append("|---|---|")

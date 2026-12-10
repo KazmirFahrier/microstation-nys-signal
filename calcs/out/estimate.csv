@@ -1,9 +1,9 @@
 item,description,unit,quantity,unit_price,amount,contracts_priced
 206.03,Conduit excavation and backfill including surface restoration (open-cut trench),LF,1200,53.05,"63,660",91
-619.01,Basic work zone traffic control,LS,1,"64,650.00","64,650",allowance
+619.01,Basic work zone traffic control,LS,1,"64,823.00","64,823",allowance
 670.0108,"Foundation for light standards, 8 ft long",EACH,8,"4,482.89","35,863",8
 670.01100302,"LED highway luminaire, 10-135 W, Type II distribution, metallic titanium",EACH,4,"1,353.08","5,412",2
-670.01111302,"LED highway luminaire, 136-180 W, Type III distribution, metallic titanium",EACH,4,"1,000.00","4,000",see note
+670.01101302,"LED highway luminaire, 10-135 W, Type III distribution, metallic titanium",EACH,4,"1,432.10","5,728",4
 670.1540,"Aluminum light standard for single davit arm, 40 ft mounting height",EACH,8,"5,660.00","45,280",1
 670.1712,"Aluminum davit arm, 12 ft",EACH,8,"3,149.92","25,199",4
 670.19,Breakaway transformer base (aluminum),EACH,8,"1,186.43","9,491",32

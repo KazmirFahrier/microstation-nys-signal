@@ -1,6 +1,6 @@
-# Design calculations (preliminary)
+# Design calculations
 
-Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47. Preliminary values for laying out the sheets; the DIALux evo run and the drawn conduit routes replace them before the set is issued.
+Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47. Every number on the sheets comes from this module. Still assumed: the signal timing (initial settings for the Engineer's timing study) and the soils behind the foundation depths (to be confirmed by borings).
 
 ## 1. Mast arm lengths
 
@@ -67,12 +67,19 @@ Yellow = t + 1.47v/2a (t = 1.0 s, a = 10 ft/s2, level): NY 990 45 mph 4.3 s, CR 
 
 Advance zones 165 to 365 ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph (66 ft/s). Sensor cables are included in the radar items (special specification 680.05050004, Basis of Payment).
 
-## 4. Intersection illuminance (lumen method check)
+## 4. Intersection illuminance (point by point, IES RP-8-22)
 
-- Intersection box incl. crosswalks: 118 ft x 146 ft = 17,228 sq ft.
-- Four 170 W Type III luminaires on the corner light standards (L1 to L4, 40 ft mounting, 12 ft arms toward the center), 24,000 lm each, CU 0.45, LLF 0.85.
-- E_avg = 96,000 x 0.45 x 0.85 / 17,228 = **2.13 fc** against 22 lux (2.04 fc; RP-8-22 Major/Collector, medium pedestrian conflict).
-- Preliminary: the lumen method checks the average only and the margin is small. RP-8-22 also requires Eavg/Emin <= 3.0; the point-by-point run (DIALux evo with the manufacturer's IES files, LLF as above) must confirm the average and the uniformity on the pavement inside the crosswalks before the set is issued.
+- Method: `calcs/photometry.py` sums the direct horizontal illuminance of all eight luminaires, E = I(C, gamma) cos(gamma) / d^2, from the manufacturer's LM-63 photometric files (Leotek GCM2-60J-MV-40K-3R-XX-155 Type III, scaled by Leotek from its LM-79 test of the 190 drive-current version, and Leotek GCM1-60J-MV-40K-2R-XX-095 Type II, LM-79 test by UL; `data/photometry/`), times LLF 0.85. Each luminaire is at the end of its 12 ft arm, 40 ft up, street side along the arm.
+- Calculation zone: the pavement inside the outer crosswalk lines, both roads curb to curb plus the corner returns (12,289 sq ft). Design grid 5 ft (504 points, evenly spaced with half a space at the edges); check grid 1 ft (12,276 points), so the minimum is not missed between design points.
+
+| Grid | Average | Minimum | Maximum | Eavg/Emin | Emax/Emin |
+|---|---|---|---|---|---|
+| 5 ft (design) | 2.41 fc (26 lux) | 0.97 fc | 3.34 fc | **2.48** | 3.44 |
+| 1 ft (check) | 2.39 fc (26 lux) | 0.82 fc | 3.36 fc | **2.91** | 4.10 |
+
+- Criteria (RP-8-22 intersection, Major/Collector, medium pedestrian conflict): 22 lux (2.04 fc) average, Eavg/Emin 3.0 or less: **met on both grids**; the average is 18% above the target. The darkest point is in the NY 990 west crosswalk at the south curb (-58.5, -35.5 ft).
+- How the check changed the design: the first layout, sized by the lumen method, had 170 W corner luminaires (24,000 lm assumed) with the arms aimed at the intersection center. Point by point, with the file of a real luminaire in that class (Leotek GCL1-80J-MV-40K-3R-XX-255, 172 W, 25,800 lm), it gave 4.1 fc, 2.0 times the target, and Eavg/Emin 2.88 on the design grid but 3.46 on the check grid, over the limit: the outer corners of the CR 47 crosswalks (north and south legs) fall behind the corner lights. The final design uses the 100 W, 14,790 lm luminaire (pay item 670.01101302, 10-135 W) with the arms radial to the curb returns (45 deg). With the arms aimed at the center instead, the final luminaires give Eavg/Emin 2.66 and 2.96; an arm-angle sweep from 20 to 70 deg found nothing better than radial by more than a few percent.
+- Direct light only (no pavement interreflection), so the result is slightly conservative. Design grid values: `calcs/out/photometry_grid.csv`; plot: `docs/img/illuminance_grid.png`.
 
 ## 5. Service load
 
@@ -88,26 +95,26 @@ Advance zones 165 to 365 ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph 
 | Cabinet light (40 VA) and GFCI receptacle (180 VA, NEC 220.14(I)) | 220 |
 | Communications modem (future spare) | 30 |
 | **Signal cabinet subtotal** | **1,339** |
-| Lighting: 4 x 170 W + 4 x 75 W at PF 0.9 | 1,089 |
-| **Connected load** | **2,428** |
-| Design load x 1.25 (continuous) | 3,035 |
+| Lighting: 4 x 100 W + 4 x 59 W at PF 0.9 | 707 |
+| **Connected load** | **2,046** |
+| Design load x 1.25 (continuous) | 2,557 |
 
-Design current: leg A **19.6 A** (the 120 V cabinet plus half of the 240 V lighting), leg B **5.7 A**. Service: 120/240 V, 1-phase, 3-wire, 60 A main, the minimum for this service under NEC 230.79(D); #6 Cu THWN-2 service conductors from the utility pole to the meter pedestal at the NE corner (point of service per the utility). Branch circuits in the pedestal: signal cabinet 1P 30 A, 120 V, 2#8 + #8 G (NYSDOT cabinet main is 30 A); lighting circuits A and B 2P 20 A, 240 V, #8 Cu with a #6 Cu equipment ground; both lighting circuits switched after their breakers by a 4P 30 A lighting contactor, 120 V coil, controlled by the photocell (670.60) on a 1P 15 A, 120 V (photocell and contactor coil) circuit. Grounding: at the service, two 5/8 in. x 8 ft ground rods at least 6 ft apart (NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66), included in 680.94000008. Traffic signal grounding system (NYSDOT Standard Specifications 680-3.12, standard sheet 680-04): a 5/8 in. x 10 ft copper-clad ground rod at each mast-arm pole and pedestal pole, included in the pole items (680-5.11), and a #6 bare stranded copper ground wire (680.9403, 1,340 LF) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare communications conduit or the service feeder conduit), bonded to each rod, each pole's grounding lug and the cabinet ground bus and closed into one loop around the intersection through the four road crossings (the PB-4 to PB-8 crossing under the CR 47 south leg carries only the ground wire); the cabinet ground bus bonds to the service electrodes through the cabinet feeder's equipment grounding conductor. The ground wire is also the equipment grounding conductor of the signal cables in each conduit (NEC 250.118(A)(1) and 300.3(B); 250.119(A) Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to the pole base with #6 bare stranded copper (670-3.05), included in the foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits (670.7501) also bonds each standard.
+Design current: leg A **17.6 A** (the 120 V cabinet plus half of the 240 V lighting), leg B **3.7 A**. Service: 120/240 V, 1-phase, 3-wire, 60 A main, the minimum for this service under NEC 230.79(D); #6 Cu THWN-2 service conductors from the utility pole to the meter pedestal at the NE corner (point of service per the utility). Branch circuits in the pedestal: signal cabinet 1P 30 A, 120 V, 2#8 + #8 G (NYSDOT cabinet main is 30 A); lighting circuits A and B 2P 20 A, 240 V, #8 Cu with a #6 Cu equipment ground; both lighting circuits switched after their breakers by a 4P 30 A lighting contactor, 120 V coil, controlled by the photocell (670.60) on a 1P 15 A, 120 V (photocell and contactor coil) circuit. Grounding: at the service, two 5/8 in. x 8 ft ground rods at least 6 ft apart (NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66), included in 680.94000008. Traffic signal grounding system (NYSDOT Standard Specifications 680-3.12, standard sheet 680-04): a 5/8 in. x 10 ft copper-clad ground rod at each mast-arm pole and pedestal pole, included in the pole items (680-5.11), and a #6 bare stranded copper ground wire (680.9403, 1,340 LF) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare communications conduit or the service feeder conduit), bonded to each rod, each pole's grounding lug and the cabinet ground bus and closed into one loop around the intersection through the four road crossings (the PB-4 to PB-8 crossing under the CR 47 south leg carries only the ground wire); the cabinet ground bus bonds to the service electrodes through the cabinet feeder's equipment grounding conductor. The ground wire is also the equipment grounding conductor of the signal cables in each conduit (NEC 250.118(A)(1) and 300.3(B); 250.119(A) Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to the pole base with #6 bare stranded copper (670-3.05), included in the foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits (670.7501) also bonds each standard.
 
 ## 6. Voltage drop, lighting circuits (240 V, 2-wire, distributed loads)
 
 | Circuit | Luminaire | W | Route ft | VD V | VD % |
 |---|---|---|---|---|---|
-| A | L3 NW corner | 170 | 179 | 0.49 | 0.2 |
-| A | L4 SW corner | 170 | 280 | 0.61 | 0.26 |
-| A | L5 west 200 | 75 | 342 | 0.62 | 0.26 |
-| A | L6 west 420 | 75 | 673 | 0.8 | 0.33 |
-| B | L1 NE corner | 170 | 102 | 0.22 | 0.09 |
-| B | L2 SE corner | 170 | 203 | 0.45 | 0.19 |
-| B | L7 east 200 | 75 | 366 | 0.59 | 0.24 |
-| B | L8 east 420 | 75 | 698 | 0.77 | 0.32 |
+| A | L3 NW corner | 100 | 179 | 0.31 | 0.13 |
+| A | L4 SW corner | 100 | 280 | 0.39 | 0.16 |
+| A | L5 west 200 | 59 | 342 | 0.43 | 0.18 |
+| A | L6 west 420 | 59 | 673 | 0.57 | 0.24 |
+| B | L1 NE corner | 100 | 102 | 0.14 | 0.06 |
+| B | L2 SE corner | 100 | 203 | 0.3 | 0.12 |
+| B | L7 east 200 | 59 | 366 | 0.42 | 0.17 |
+| B | L8 east 420 | 59 | 698 | 0.56 | 0.23 |
 
-Worst branch drop **0.33%** (limit 3%); service-to-panel feeder 0.10%; overall 0.43% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, not for voltage drop.
+Worst branch drop **0.24%** (limit 3%); service-to-panel feeder 0.09%; overall 0.33% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, not for voltage drop.
 
 ## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% for three or more conductors, 31% for two)
 

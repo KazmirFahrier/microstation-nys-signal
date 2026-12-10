@@ -127,7 +127,7 @@ def item_for(block, layer, x, y, fname):
     if block == "LTG_POLE":
         return "670.1540", 1
     if block == "LUMINAIRE":
-        return ("670.01111302" if math.hypot(x, y) < 120 else "670.01100302"), 1
+        return (D.LUM_ITEM["Type III"] if math.hypot(x, y) < 120 else D.LUM_ITEM["Type II"]), 1
     return None, 0
 
 

@@ -50,7 +50,5 @@ Lessons kept for the next build:
 ## Open items
 
 - Conduit line style with a "C" (signal) or "L" (lighting) symbol every 20 ft.
-- Lighting report: DIALux evo point-by-point run for average and uniformity; the lumen-method check
-  in `calcs/out/calculations.md` gives 2.1 fc average with four 24,000 lm luminaires over the
-  intersection box, against the RP-8-22 intersection criteria used (2.0 fc average, Eavg/Emin 3.0
-  or less).
+- Lighting: done point by point in `calcs/photometry.py` with the manufacturer's IES files
+  (2.41 fc average, avg/min 2.48 on the 5 ft grid and 2.91 on the 1 ft grid); pavement reflectance is not modeled.
