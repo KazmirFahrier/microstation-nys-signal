@@ -21,24 +21,25 @@ each sheet carries the "Academic use only" stamp). Single sheets are in `pdf/she
 | Vehicle timing | Yellow 4.3 s and red clearance 1.5 s on NY 990 (45 mph), 3.6 s and 2.5 s on CR 47 (35 mph); initial values for the timing study |
 | Pedestrians | 8 push-button pedestals (8 ft) at the MUTCD 4I.05 locations, each with a countdown head and APS; walk 7 s, flashing don't walk at 3.5 ft/s (13 s and 21 s), buffer 5.8 to 6.1 s, total checked at 3.0 ft/s |
 | Detection | Radar: stop-bar zones by lane group from four approach sensors (NY 990 left-turn lanes 0 to 60 ft with a 3 s delay, all other lanes 0 to 80 ft), plus two advance sensors on NY 990 for the dilemma zone (165 to 365 ft) |
-| Lighting | 8 LED luminaires on 40 ft standards: 4 x 170 W Type III at the corners, 4 x 75 W Type II along NY 990; 2.1 fc average by the lumen method against the 2.0 fc RP-8-22 target |
+| Lighting | 8 LED luminaires on 40 ft standards: 4 x 170 W Type III at the corners, 4 x 75 W Type II along NY 990, all metallic titanium; 2.1 fc average by the lumen method against the RP-8-22 target of 22 lux (2.0 fc) |
 | Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V, maximum voltage drop 0.33% |
-| Conduit | Signal RPC: 768 LF of 3 in. and 248 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,411 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 468 LF of trenchless road crossings (680.5301: 268 LF signal, 200 LF lighting) |
-| Estimate | 42 pay items, $794,204 including 4% mobilization and 10% contingency |
+| Conduit | Signal RPC: 768 LF of 3 in. and 251 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,414 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 468 LF of trenchless road crossings (680.5301: 268 LF signal, 200 LF lighting) |
+| Grounding | NYSDOT Standard Specifications 680-3.12: #6 bare stranded copper ground wire (680.9403) in every signal conduit, bonding the 5/8 in. x 10 ft rods at the poles and pedestals and the cabinet ground bus; it is also the equipment grounding conductor for the signal cables (NEC 250.119 Exc. 3) |
+| Estimate | 43 pay items, $799,554 including 4% mobilization and 10% contingency |
 
 ## Sheets
 
 | No. | Title | Scale | Contents |
 |---|---|---|---|
 | 1 | Title sheet | none | Location sketch, index of sheets, design summary |
-| 2 | General notes and legend | none | 14 general notes, legend cells for every device and line type, 19 abbreviations |
-| 3 | Estimate of quantities | none | 42 pay items priced from NYSDOT bid history, mobilization, contingency, total $794,204, pricing notes |
-| 4 | Removals plan | 1" = 20' | Span-wire signal to remove: wood poles, span and tether wires, heads, cabinet and loop lead-in cables; loops and lead-in conduit abandoned in place; existing service disconnected by the utility |
+| 2 | General notes and legend | none | 14 general notes, legend cells for every device and line type, 63 abbreviations |
+| 3 | Estimate of quantities | none | 43 pay items priced from NYSDOT bid history, mobilization, contingency, total $799,554, pricing notes |
+| 4 | Removals plan | 1" = 20' | Span-wire signal to remove: wood poles, span and tether wires, heads, cabinet, service equipment and loop lead-in cables; loops and lead-in conduit abandoned in place; existing service disconnected by the utility |
 | 5 | Signal plan | 1" = 20' | Mast-arm poles, heads, push-button pedestals with countdown heads and APS, radar zones and sensors, cabinet, service, pullboxes, conduit, trenchless crossings, NY 990 baseline with stationing, equipment locations by station and offset |
 | 6 | Signal details and schedules | as noted | Pole and head schedules, vehicle and pedestrian timing, detector schedule, signal faces, head and cabinet materials, NEMA dual-ring phasing, conduit, cable and foundation schedules, typical push-button pedestal location (1" = 5') |
 | 7 | Lighting plan | 1" = 40' | Light standards and luminaires, circuits A and B, lighting conduit and pullboxes, road crossings, NY 990 baseline with stationing, locations by station and offset |
 | 8 | Lighting circuits and calculations | none | One-line diagram, luminaire schedule with voltage drop, illuminance check, lighting conduit and cable schedule, service load calculation |
-| 9 | Standard sheets and special notes | none | NYSDOT standard sheet subjects used, APS and radar detection special notes |
+| 9 | Standard sheets and special notes | none | NYSDOT US Customary standard sheets used (680-01 to 680-16, 670-01 to 670-03, 619 series), APS and radar detection special notes |
 
 ## MicroStation features used
 
@@ -61,10 +62,10 @@ radar sensor, pullbox, cabinet, service, light standard, luminaire, conduit run 
 crossing carries its pay item in an Item Type; conduit runs carry their length times the number of
 conduits. `mstn/item_report.py` reads the Item Types back out of the DGN files inside MicroStation
 (`mstn/out/items_*.csv`) and `mstn/compare_items.py` checks them against the calculated quantities:
-20 of the 42 pay items are measured on the model and all 20 match (the lump-sum removal item,
+20 of the 43 pay items are measured on the model and all 20 match (the lump-sum removal item,
 680.79000001, is carried by the nine elements it removes and counted once); see
-[`calcs/out/item_type_check.md`](calcs/out/item_type_check.md). The other 22 (cable, signal
-modules, foundations, conductors, trench) come from the schedules and calculations.
+[`calcs/out/item_type_check.md`](calcs/out/item_type_check.md). The other 23 (cable, signal
+modules, foundations, conductors, ground wire, trench) come from the schedules and calculations.
 
 ## Calculations and estimate
 
@@ -74,7 +75,7 @@ drop, quantities) and writes `calcs/out/calculations.md`, `quantities.csv` and `
 `calcs/price.py` prices the quantities from NYSDOT bid history (statewide quantity-weighted low
 bids, lettings 12/2023 to 12/2026, cached in `data/bid_history/`) and writes
 `calcs/out/estimate.md`. `calcs/item_catalog.py` checks every item number and unit against the
-NYSDOT Pay Item Catalog: 42 items, 0 problems
+NYSDOT Pay Item Catalog: 43 items, 0 problems
 ([`calcs/out/item_catalog_check.md`](calcs/out/item_catalog_check.md)).
 
 ```

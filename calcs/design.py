@@ -284,21 +284,22 @@ LIGHT_COND = "#8"
 # RP-8-22 intersection criteria (Major/Collector, medium pedestrian conflict): 22 lux (2.0 fc) average,
 # Eavg/Emin 3.0 or less. The lumen method below checks the average only; the point-by-point run (DIALux evo,
 # with the manufacturer's IES files) must confirm the average and the uniformity before the set is final.
-RP8_TARGET_FC = 2.0
+RP8_TARGET_LUX = 22          # IES RP-8-22 intersection, Major/Collector, medium pedestrian conflict
+RP8_TARGET_FC = RP8_TARGET_LUX / 10.764
 RP8_MAX_AVG_MIN = 3.0
 CU = 0.45   # coefficient of utilization, Type III on 12 ft arms at 40 ft over the intersection box (preliminary)
 LLF = 0.85  # light loss factor, LED (LLD x LDD)
 
 # ---------------------------------------------------------------- signal cabinet load (VA)
 CABINET_LOAD = {
-    "Controller (ATC) and malfunction management unit": 75,
+    "Controller (NEMA TS 2) and malfunction management unit": 75,
     "Vehicle signal LED modules, worst case on together (10 heads x 15 W)": 150,
     "Pedestrian countdown modules (8 x 12 W)": 96,
     "APS push-button control units (8 x 6 W)": 48,
     "Radar detection: 4 stop-bar + 2 advance sensors and interface": 120,
     "Cabinet fan and thermostat": 100,
     "Cabinet heater (thermostatic)": 500,
-    "Cabinet light and GFCI receptacle (NEC 220.14(I), 180 VA)": 220,
+    "Cabinet light (40 VA) and GFCI receptacle (180 VA, NEC 220.14(I))": 220,
     "Communications modem (future spare)": 30,
 }
 
@@ -346,7 +347,7 @@ def illuminance():
 
 # Service pedestal branch circuits (one-line diagram, sheet 8)
 MAIN_A = 60                  # NEC 230.79(D) minimum for a 120/240 V service
-CABINET_BRANCH = "1P 30 A, 120 V, 2#8 + #10 G"   # NYSDOT cabinet main breaker is 30 A
+CABINET_BRANCH = "1P 30 A, 120 V, 2#8 + #8 G"   # NYSDOT cabinet main breaker is 30 A; #8 ground sized up with the #8 conductors (NEC 250.122(B))
 LIGHT_BRANCH = "2P 20 A, 240 V"
 CONTACTOR = "4P 30 A lighting contactor, 120 V coil"
 CONTROL_BRANCH = "1P 15 A, 120 V (photocell and contactor coil)"
@@ -391,7 +392,7 @@ def signal_conduit():
         runs[f"{pb} to {ps}"] = (round(dist(NODES[pb], PEDESTALS[ps])) + 3, 1, "2in")
     runs["Cabinet to PB-C"] = (round(dist(CABINET_XY, NODES["PB-C"])) + 4, 2, "3in")
     runs["Spare communications conduit, cabinet to ROW line"] = (round(dist(CABINET_XY, SPARE_END)) + 5, 1, "2in")
-    runs["Service pedestal to cabinet"] = (round(dist(SERVICE_XY, CABINET_XY)) + 4, 1, "2in")
+    runs["Service pedestal to cabinet"] = (round(dist(SERVICE_XY, CABINET_XY)) + 3 + 4, 1, "2in")   # up into both
     return runs
 
 
@@ -403,7 +404,8 @@ def lighting_conduit():
             if (a_, b_) in seen:
                 continue
             seen.add((a_, b_))
-            runs[f"{a_} to {b_}"] = (round(edge_len(a_, b_)), 1, "2in")
+            # the run from the service pedestal rises into the pedestal: 3 ft, like the pole and pedestal runs
+            runs[f"{a_} to {b_}"] = (round(edge_len(a_, b_)) + (3 if a_ == "SVC" else 0), 1, "2in")
     for n, xy in LIGHT_POLE_XY.items():
         node = next(l.node for l in LUMINAIRES if l.name.startswith(n))
         runs[f"{node} to {n} base"] = (round(dist(NODES[node], xy)) + 3, 1, "2in")
@@ -503,6 +505,18 @@ def lighting_cable():
     return int(math.ceil(n8 / 10) * 10), int(math.ceil(g6 / 10) * 10)
 
 
+def signal_ground_wire():
+    """#6 bare stranded copper ground wire (680.9403; NYSDOT Standard Specifications 680-3.12 and standard sheet
+    680-04): one in every signal conduit run that carries cables (the trench runs between pullboxes, the cabinet to
+    PB-C and each pullbox to its poles and pedestals), bonded to the ground rod and grounding lug at each pole and
+    pedestal and to the cabinet ground bus, so every rod is tied into one system. It is also the equipment grounding
+    conductor for the signal cables (NEC 250.118(1), 250.119 Exception No. 3). 10 ft slack at each pullbox, pole,
+    pedestal and the cabinet, as for the lighting ground; rounded up to 10 ft."""
+    ft = sum(f for name, (f, n, size) in SIGNAL_CONDUIT.items() if not name.startswith(("Spare", "Service")))
+    ft += 10 * (len(PULLBOXES) + len(POLE_PB) + len(PEDESTAL_PB) + 1)
+    return int(math.ceil(ft / 10) * 10)
+
+
 # Foundations paid under 680.5001: drilled shafts for the mast-arm poles (depth by arm length, assumed for
 # the estimate; the standard sheet table and the soil borings set the final depth) and the pedestal bases.
 FOUNDATIONS = [("P1", 3.0, 14.0, "45 ft arm"), ("P2", 3.0, 14.0, "45 ft arm"), ("P3", 3.0, 12.0, "35 ft arm"),
@@ -590,7 +604,7 @@ def quantities():
     q = [
         # item, description, unit, qty, sheet
         ("619.01", "Basic work zone traffic control", "LS", 1, 2),
-        ("680.79000001", "Remove traffic signal equipment (span wire, 4 wood poles, heads, cabinet, loop lead-ins; abandon loops)", "LS", 1, 4),
+        ("680.79000001", "Remove traffic signal equipment (span and tether wires, 4 wood poles, heads, cabinet, service, loop lead-ins)", "LS", 1, 4),
         ("206.03", "Conduit excavation and backfill including surface restoration (open-cut trench)", "LF", trench_lf(), 5),
         ("680.5001", "Pole excavation and concrete foundation", "CY", foundations_cy(), 6),
         ("680.5002", "Concrete base for controller cabinet", "EACH", 1, 6),
@@ -620,12 +634,13 @@ def quantities():
         ("680.94000008", "Traffic signal service entrance", "EACH", 1, 5),
         ("680.731914", "Signal cable, 19 conductor, 14 AWG", "LF", cab[CABLE_19], 6),
         ("680.730714", "Signal cable, 7 conductor, 14 AWG", "LF", cab[CABLE_7], 6),
+        ("680.9403", "Ground wire, #6 bare stranded copper (traffic signal grounding system)", "LF", signal_ground_wire(), 6),
         ("670.1540", "Aluminum light standard for single davit arm, 40 ft mounting height", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.1712", "Aluminum davit arm, 12 ft", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.0108", "Foundation for light standards, 8 ft long", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.19", "Breakaway transformer base (aluminum)", "EACH", len(LIGHT_POLE_XY), 7),
         ("670.01111302", "LED highway luminaire, 136-180 W, Type III distribution, metallic titanium", "EACH", 4, 7),
-        ("670.01100202", "LED highway luminaire, 10-135 W, Type II distribution, gray", "EACH", 4, 7),
+        ("670.01100302", "LED highway luminaire, 10-135 W, Type II distribution, metallic titanium", "EACH", 4, 7),
         ("670.2602", "Rigid plastic conduit, 2 in. (lighting)", "LF", lc.get("2in", 0), 7),
         ("670.3006", "Pullboxes 5 to 7.5 cu ft inside volume (lighting)", "EACH", len(LTG_PULLBOXES), 7),
         ("670.7005", "Single conductor cable, no. 8", "LF", l8, 8),
@@ -713,7 +728,7 @@ def main():
     L.append(f"- Four 170 W Type III luminaires on the corner light standards (L1 to L4, 40 ft mounting, "
              f"12 ft arms toward the center), 24,000 lm each, CU {CU}, LLF {LLF}.")
     L.append(f"- E_avg = {sum(l.lumens for l in LUMINAIRES[:4]):,.0f} x {CU} x {LLF} / {area:,.0f} = **{e_avg:.2f} fc** "
-             f"against {RP8_TARGET_FC} fc (22 lux; RP-8-22 Major/Collector, medium pedestrian conflict).")
+             f"against {RP8_TARGET_LUX} lux ({RP8_TARGET_FC:.2f} fc; RP-8-22 Major/Collector, medium pedestrian conflict).")
     L.append(f"- Preliminary: the lumen method checks the average only and the margin is small. RP-8-22 also "
              f"requires Eavg/Emin <= {RP8_MAX_AVG_MIN:.1f}; the point-by-point run (DIALux evo with the "
              "manufacturer's IES files, LLF as above) must confirm the average and the uniformity on the "
@@ -734,10 +749,19 @@ def main():
              f"pedestal: signal cabinet {CABINET_BRANCH} (NYSDOT cabinet main is 30 A); lighting circuits A "
              f"and B {LIGHT_BRANCH}, {LIGHT_COND} Cu with a #6 Cu equipment ground; both lighting circuits "
              f"switched after their breakers by a {CONTACTOR}, controlled by the photocell (670.60) on a "
-             f"{CONTROL_BRANCH} circuit. Grounding: two 5/8 in. x 8 ft ground rods at least 6 ft apart "
-             "(NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66); a "
-             "ground rod at each signal pole and light standard foundation, bonded to the #6 equipment "
-             "ground (included in the foundation and service items).\n")
+             f"{CONTROL_BRANCH} circuit. Grounding: at the service, two 5/8 in. x 8 ft ground rods at least 6 ft "
+             "apart (NEC 250.53(A)(2) and (A)(3)) with a #6 Cu grounding electrode conductor (NEC 250.66), "
+             "included in 680.94000008. Traffic signal grounding system (NYSDOT Standard Specifications 680-3.12, "
+             "standard sheet 680-04): a 5/8 in. x 10 ft copper-clad ground rod at each mast-arm pole and pedestal "
+             "pole, included in the pole items (680-5.11), and a #6 bare stranded copper ground wire (680.9403, "
+             f"{signal_ground_wire():,} LF) in every signal conduit, bonded to each rod, each pole's grounding lug "
+             "and the cabinet ground bus, which bonds to the service electrodes through the cabinet feeder's "
+             "equipment grounding conductor. The ground wire is also the equipment grounding conductor of the "
+             "signal cables (NEC 250.118(1); 250.119 Exception No. 3 lets the green signal conductors carry the "
+             "green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to "
+             "the pole base with #6 bare stranded copper (670-3.05), included in the "
+             "foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits "
+             "(670.7501) also bonds each standard.\n")
     L.append("## 6. Voltage drop, lighting circuits (240 V, 2-wire, distributed loads)\n")
     L.append("| Circuit | Luminaire | W | Route ft | VD V | VD % |")
     L.append("|---|---|---|---|---|---|")

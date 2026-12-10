@@ -33,11 +33,13 @@ LEVELS = {
     "PR-SIG-SENSOR": (2, 1, 0, "Proposed stop-bar radar sensors"),
     "PR-SIG-CABINET": (1, 2, 0, "Proposed controller cabinet"),
     "PR-CONDUIT-SIG": (1, 2, "NYS Signal Conduit", "Proposed signal conduit"),
-    "PR-PULLBOX": (1, 2, 0, "Proposed pullboxes"),
+    "PR-PULLBOX": (1, 2, 0, "Proposed signal pullboxes (680.510601)"),
+    "PR-LTG-PULLBOX": (6, 2, 0, "Proposed lighting pullboxes (670.3006)"),
     "PR-LTG-POLE": (6, 3, 0, "Proposed light standards, arms, luminaires"),
     "PR-CONDUIT-LTG": (6, 2, "NYS Lighting Conduit", "Proposed lighting conduit"),
     "PR-SERVICE": (1, 2, 0, "Proposed electric service (meter pedestal)"),
-    "PR-CONDUIT-BORE": (1, 1, 0, "Proposed trenchless conduit crossings (680.5301)"),
+    "PR-CONDUIT-BORE": (1, 1, 0, "Proposed trenchless signal conduit crossings (680.5301)"),
+    "PR-LTG-BORE": (6, 1, 0, "Proposed trenchless lighting conduit crossings (680.5301)"),
     "PR-REF-SIG": (8, 0, 0, "Signal equipment shown for reference on the lighting plan (not paid there)"),
     "PR-TEXT": (0, 0, 0, "Proposed labels"),
     "PR-BASELINE": (0, 0, 7, "NY 990 baseline and stationing"),
@@ -83,7 +85,7 @@ RUNS = conduit_runs()
 def conduit_item(kind, p0, p1):
     """Match a drawn conduit line to its run (lighting lines are drawn 1.5 ft beside the trench)."""
     def near(a, b):
-        return math.hypot(a[0] - b[0], a[1] - b[1]) < 2.6
+        return math.hypot(a[0] - b[0], a[1] - b[1]) < 3.0   # ends stop at pullbox outlines or sit 1.5 ft aside
     for k, a, b, (ft, n, size) in RUNS:
         if k == kind and ((near(p0, a) and near(p1, b)) or (near(p0, b) and near(p1, a))):
             if kind == "ltg":
@@ -125,7 +127,7 @@ def item_for(block, layer, x, y, fname):
     if block == "LTG_POLE":
         return "670.1540", 1
     if block == "LUMINAIRE":
-        return ("670.01111302" if math.hypot(x, y) < 120 else "670.01100202"), 1
+        return ("670.01111302" if math.hypot(x, y) < 120 else "670.01100302"), 1
     return None, 0
 
 
@@ -175,7 +177,7 @@ def export(name):
             if d["t"] == "text" and name == "lighting":
                 d["h"] *= 1.8   # lighting plan prints at 1" = 40'
 
-            if d["lv"] == "PR-CONDUIT-BORE" and d["t"] == "shape":
+            if d["lv"] in ("PR-CONDUIT-BORE", "PR-LTG-BORE") and d["t"] == "shape":
                 # the outline stops at the pullbox edges; the pay length is pullbox to pullbox (D.CROSSINGS)
                 pts = d["p"]
                 mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)

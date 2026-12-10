@@ -31,9 +31,11 @@ CONTINGENCY = 0.10        # of items plus mobilization
 # Items whose bid history in the window is too thin to price; unit price and reason shown in the estimate.
 OVERRIDES = {
     "680.80149305": (17500.00, "one low bid in the window ($3,210 on an I-81 contract, likely partial), so "
-                     "priced at the 2021 Region 5 low bid for a complete controller and cabinet"),
+                     "priced at the 2021 Region 5 low bid for a complete controller and cabinet (2021 dollars, not "
+                     "escalated; confirm with a current supplier quote)"),
     "670.01111302": (1000.00, "no low bids in the window; priced from the next size up, 670.01120302 "
-                     "(181-190 W), weighted average $1,000 over 6 contracts"),
+                     "(181-190 W), weighted average $1,000 over 6 contracts; that is below the smaller Type II item "
+                     "(670.01100302, 2 contracts), so confirm both before letting"),
 }
 # Items with no low bids in the window: priced from a wider window (start date), same method.
 WIDE = {}   # items priced from a wider window (none at present)
@@ -139,7 +141,7 @@ def main():
     with open(OUT / "estimate.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["item", "description", "unit", "quantity", "unit_price", "amount", "contracts_priced"])
-        w.writerows(lines)
+        w.writerows(sorted(lines, key=lambda l: l[0]))
     with open(OUT / "estimate_totals.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["line", "amount"])
@@ -153,7 +155,7 @@ def main():
           "Self-directed portfolio project; fictional site.\n",
           "| Item | Description | Unit | Qty | Unit price $ | Amount $ | Contracts |",
           "|---|---|---|---|---|---|---|"]
-    md += ["| " + " | ".join(str(x) for x in l) + " |" for l in lines]
+    md += ["| " + " | ".join(str(x) for x in l) + " |" for l in sorted(lines, key=lambda l: l[0])]
     md += [f"| | **Subtotal, items** | | | | **{total:,}** | |",
            f"| 699.040001 | Mobilization ({MOBILIZATION:.0%} of items) | | | | {mob:,} | |",
            f"| | Contingency ({CONTINGENCY:.0%} of items and mobilization) | | | | {cont:,} | |",

@@ -5,7 +5,7 @@ Each item number on sheet 03 looked up in the NYSDOT Pay Item Catalog (US Custom
 | Item | Unit (plan / catalog) | Catalog description | Catalog status | Plan description |
 |---|---|---|---|---|
 | 619.01 | LS / LS | BASIC WORK ZONE TRAFFIC CONTROL | General | Basic work zone traffic control |
-| 680.79000001 | LS / LS | REMOVE TRAFFIC SIGNAL EQUIPMENT | General | Remove traffic signal equipment (span wire, 4 wood poles, heads, cabinet, loop lead-ins; abandon loops) |
+| 680.79000001 | LS / LS | REMOVE TRAFFIC SIGNAL EQUIPMENT | General | Remove traffic signal equipment (span and tether wires, 4 wood poles, heads, cabinet, service, loop lead-ins) |
 | 206.03 | LF / LF | CONDUIT EXCAVATION AND BACKFILL INCLUDING SURFACE RESTORATION | General | Conduit excavation and backfill including surface restoration (open-cut trench) |
 | 680.5001 | CY / CY | POLE EXCAVATION AND CONCRETE FOUNDATION | General | Pole excavation and concrete foundation |
 | 680.5002 | EACH / EACH | CONCRETE BASE FOR CONTROLLER CABINET | General | Concrete base for controller cabinet |
@@ -35,16 +35,17 @@ Each item number on sheet 03 looked up in the NYSDOT Pay Item Catalog (US Custom
 | 680.94000008 | EACH / EACH | TRAFFIC SIGNAL SERVICE ENTRANCE | General | Traffic signal service entrance |
 | 680.731914 | LF / LF | SIGNAL CABLE 19 CONDUCTORS, 14 AWG | General | Signal cable, 19 conductor, 14 AWG |
 | 680.730714 | LF / LF | SIGNAL CABLE 7 CONDUCTORS, 14 AWG | General | Signal cable, 7 conductor, 14 AWG |
+| 680.9403 | LF / LF | Ground Wire | General | Ground wire, #6 bare stranded copper (traffic signal grounding system) |
 | 670.1540 | EACH / EACH | ALUMINUM LIGHT STANDARDS FOR SINGLE DAVIT ARM, 40 FEETMOUNTING HEIGHT | General | Aluminum light standard for single davit arm, 40 ft mounting height |
 | 670.1712 | EACH / EACH | ALUMINUM DAVIT ARM, 12 FEET LONG | General | Aluminum davit arm, 12 ft |
 | 670.0108 | EACH / EACH | FOUNDATION FOR LIGHT STANDARDS, 8 FEET LONG | General | Foundation for light standards, 8 ft long |
 | 670.19 | EACH / EACH | BREAKAWAY TRANSFORMER BASE (ALUMINUM) | General | Breakaway transformer base (aluminum) |
 | 670.01111302 | EACH / EACH | LED HIGHWAY LUMINAIRE - 136-180 WATTS, TYPE III DISTRIBUTIONMETALLIC TITANIUM | General | LED highway luminaire, 136-180 W, Type III distribution, metallic titanium |
-| 670.01100202 | EACH / EACH | LED HIGHWAY LUMINAIRE - 10-135 WATTS, TYPE II DISTRIBUTION,GRAY | General | LED highway luminaire, 10-135 W, Type II distribution, gray |
+| 670.01100302 | EACH / EACH | LED HIGHWAY LUMINAIRE - 10-135 WATTS, TYPE II DISTRIBUTION,METALLIC TITANIUM | General | LED highway luminaire, 10-135 W, Type II distribution, metallic titanium |
 | 670.2602 | LF / LF | RIGID PLASTIC CONDUIT, 2" | General | Rigid plastic conduit, 2 in. (lighting) |
 | 670.3006 | EACH / EACH | PULLBOXES 5 CUBIC FEET TO 7.5 CUBIC FEET,  INSIDE VOLUME(LIGHTING) | General | Pullboxes 5 to 7.5 cu ft inside volume (lighting) |
 | 670.7005 | LF / LF | SINGLE CONDUCTOR CABLE, NUMBER 8 GAGE | General | Single conductor cable, no. 8 |
 | 670.7501 | LF / LF | GROUND WIRE NO. 6 AWG | General | Ground wire, no. 6 AWG |
 | 670.60 | EACH / EACH | PHOTOELECTRIC CONTROLS | General | Photoelectric controls |
 
-42 items checked, 0 problems.
+43 items checked, 0 problems.

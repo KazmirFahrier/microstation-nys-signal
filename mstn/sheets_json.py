@@ -26,6 +26,7 @@ LEVELS = {
     "SHT-SENSOR": (2, 1, 0, "Legend: radar sensor"),
     "SHT-BASELINE": (0, 0, 7, "Legend: NY 990 baseline"),
     "SHT-EXIST": (9, 0, 0, "Legend and details: existing features"),
+    "SHT-REF": (8, 0, 0, "Legend: signal equipment shown for reference on the lighting plan"),
     "SHT-EXIST-DASH": (9, 1, 2, "Legend: existing loop, abandoned in place"),
     "SHT-ROW": (9, 0, 4, "Legend: existing right of way"),
     "SHT-REMOVE": (3, 2, 0, "Legend: equipment to be removed"),
@@ -207,8 +208,8 @@ def build():
             ["VEHICLE HEADS", "10 (FYA 4-SECTION ON NY 990 LEFTS)"],
             ["PEDESTRIAN", "8 PEDESTALS, EACH WITH A COUNTDOWN HEAD AND APS; 3.5 FT/S"],
             ["DETECTION", "RADAR: STOP BAR BY LANE GROUP (D1-D8) + 2 ADVANCE (D9, D10)"],
-            ["LIGHTING", "8 LED ON 40 FT STANDARDS: 4 x 170 W TYPE III, 4 x 75 W TYPE II"],
-            ["ILLUMINANCE (RP-8-22)", f"{fc:.1f} FC AVG., PRELIMINARY (TARGET 2.0 FC, AVG/MIN 3.0 MAX)"],
+            ["LIGHTING", "8 LED LUMINAIRES ON 40 FT STANDARDS: 4 x 170 W TYPE III, 4 x 75 W TYPE II"],
+            ["ILLUMINANCE (RP-8-22)", f"{fc:.1f} FC AVG., PRELIMINARY (TARGET {D.RP8_TARGET_LUX} LUX = {D.RP8_TARGET_FC:.1f} FC, AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX)"],
             ["SERVICE", f"120/240 V, 1-PHASE, 3-WIRE, {D.MAIN_A} A"],
             ["ENGINEER'S ESTIMATE", f"${tot_val[-1]:,} (SEE SHEET 03)"]]
     s.text("DESIGN SUMMARY", 16.0, 11.4, 0.18, lv="SHT-TITLE")
@@ -222,22 +223,22 @@ def build():
         "Maintain the existing span-wire signal in operation until the new mast-arm signal is tested and accepted. Use flashing operation only as approved by the Engineer. Work zone traffic control per the 619 standard sheets (619.01).",
         "Mast-arm poles, foundations, pedestal poles, pullboxes and conduit shall be furnished and installed per the NYSDOT standard sheets listed on sheet 09.",
         "Signal heads shall be 12 in. LED with retroreflective-border backplates, on one-way mast-arm brackets (680.81210004). NY 990 left turns use 4-section flashing yellow arrow heads.",
-        "Pedestrian signals shall be 16 x 18 in. countdown modules, post-top mounted on 8 ft pedestals (680.670802, 680.8142), one pedestal at each crosswalk end carrying the APS for that crossing. APS have a locator tone, a percussive rapid-tick walk indication and a vibrotactile arrow (MUTCD 4K.03).",
+        "Pedestrian signals shall be 16 x 18 in. countdown modules, post-top mounted on 8 ft pedestals (680.670802, 680.8142), one pedestal at each crosswalk end carrying the APS for that crossing. APS have a locator tone, a percussive rapid-tick walk indication and a vibrotactile arrow (MUTCD 4K.03, 4K.04).",
         "Detection is by radar: one stop-bar system with four approach sensors (zones by lane group) and two advance sensors on NY 990 for dilemma-zone protection, zones 165 to 365 ft from the stop bar. Sensor cables are included in the radar items. Zones and settings are in the detector schedule on sheet 06.",
         "Conduit shall be rigid plastic (RPC), minimum 24 in. cover, with a pull rope in each spare conduit. Open-cut trench is paid once per run as 206.03, whatever the number of conduits in it. Road crossings are by trenchless installation (680.5301), pullbox to pullbox, clear of the crosswalks and curb ramps; the lighting conduit shares the signal bores at the intersection.",
         f"Lighting: two 240 V circuits from 2-pole 20 A breakers in the service pedestal, switched by a lighting contactor and photocell, 2#8 + #6 ground in 2 in. conduit. Maximum voltage drop is {100 * vmax / D.V_LIGHT:.2f}% (limit 3%).",
-        "Grounding: two 5/8 in. x 8 ft rods 6 ft apart at the service (NEC 250.53(A)(2), (A)(3)) with a #6 Cu electrode conductor (NEC 250.66), included in 680.94000008; a ground rod at each signal pole and light standard foundation, bonded to the #6 equipment ground.",
-        "Pay quantities for the items carried as Item Types on the design-model elements are taken off the models; the rest come from the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (sheet 03). Both agree with the calculation workbook.",
-        "Removal of the existing signal (680.79000001) includes the wood poles, span and tether wires, heads, cabinet and loop lead-in cables. The existing loops and lead-in conduit are abandoned in place. The utility disconnects the existing signal service.",
+        "Grounding: at the service, two 5/8 in. x 8 ft rods 6 ft apart (NEC 250.53(A)(2), (A)(3)) and a #6 Cu grounding electrode conductor (NEC 250.66), in 680.94000008. Signal: a 5/8 in. x 10 ft copper-clad rod at each mast-arm pole and pedestal pole (standard sheet 680-04), included in the pole items (Std. Spec. 680-5.11), and #6 bare stranded copper ground wire (680.9403) in every signal conduit, bonded to each rod, pole and the cabinet ground bus (Std. Spec. 680-3.12); it is the equipment grounding conductor for the signal cables (NEC 250.119 Exc. 3). Light standards: a 5/8 in. x 10 ft rod at each foundation, bonded with #6 bare copper (Std. Spec. 670-3.05), in 670.0108.",
+        "Pay quantities for the items carried as Item Types on the design-model elements are taken off the models; the rest come from the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (sheet 03). Both agree with the design calculations.",
+        "Removal of the existing signal (680.79000001) includes the wood poles, span and tether wires, heads, cabinet, service equipment and loop lead-in cables. The existing loops and lead-in conduit are abandoned in place. The utility disconnects the existing signal service.",
         "Existing sidewalks and curb ramps are shown in gray. Keep a 4 ft minimum clear pedestrian access route past every pole and pedestal, during construction and after.",
         "Signal timing on sheet 06 gives initial values; the Engineer's timing study sets the final timing before turn-on.",
     ]
-    notes(s, 2.0, 20.8, "GENERAL NOTES", gen, 0.13, 0.26, 140)
+    y_notes = notes(s, 2.0, 20.8, "GENERAL NOTES", gen, 0.13, 0.26, 140)
     lg = [("SIG_POLE", "MAST-ARM SIGNAL POLE (680.621845 / 680.621835)"), ("SIG_HEAD_3", "3-SECTION VEHICLE SIGNAL HEAD"),
           ("SIG_HEAD_FYA", "4-SECTION FLASHING YELLOW ARROW HEAD"), ("PED_HEAD", "PEDESTRIAN COUNTDOWN SIGNAL"),
           ("APS", "ACCESSIBLE PEDESTRIAN SIGNAL PUSH BUTTON"), ("PED_POST", "PEDESTAL POLE, POST-TOP MOUNT"),
           ("RADAR", "RADAR SENSOR: S1 TO S4 STOP BAR, A1 AND A2 ADVANCE"),
-          ("PULLBOX", "PULLBOX (SIGNAL 680.510601 / LIGHTING 670.3006)"),
+          ("PULLBOX", "PULLBOX: SIGNAL 680.510601 (BLUE), LIGHTING 670.3006 (ORANGE)"),
           ("CABINET", "CONTROLLER CABINET ON CONCRETE BASE"), ("SERVICE", "ELECTRIC SERVICE / METER PEDESTAL"),
           ("LTG_POLE", "LIGHT STANDARD ON TRANSFORMER BASE"), ("LUMINAIRE", "LED LUMINAIRE ON DAVIT ARM"),
           ("UTIL_POLE", "EXISTING UTILITY POLE (SERVICE LATERAL BY THE UTILITY)")]
@@ -245,9 +246,16 @@ def build():
     s.text("LEGEND", x, y, 0.16, lv="SHT-TITLE"); y -= 0.6
     lv_of = {"RADAR": "SHT-SENSOR", "LTG_POLE": "SHT-DETAIL-LTG", "LUMINAIRE": "SHT-DETAIL-LTG", "UTIL_POLE": "SHT-EXIST"}
     for name, desc in lg:
+        if name == "PULLBOX":                              # signal (blue) and lighting (orange) pullboxes
+            s.cell(name, x + 0.25, y, 0.2, "SHT-SYMBOL"); s.cell(name, x + 0.8, y, 0.2, "SHT-DETAIL-LTG")
+            s.text(desc, x + 1.4, y, 0.11)
+            y -= 0.62
+            continue
         s.cell(name, x + 0.5 - (0.26 if name == "LUMINAIRE" else 0.0), y, 0.2, lv_of.get(name, "SHT-SYMBOL"))
         if name == "PED_HEAD":
             s.text("P", x + 0.5, y, 0.15, "MIDDLE_CENTER", lv="SHT-SYMBOL")
+        if name == "SIG_HEAD_FYA":
+            s.text("FYA", x + 0.5, y, 0.12, "MIDDLE_CENTER", lv="SHT-SYMBOL")
         s.text(desc, x + 1.4, y, 0.11)
         y -= 0.62 if name in ("SIG_POLE", "SIG_HEAD_3", "SIG_HEAD_FYA", "PED_HEAD", "RADAR", "PULLBOX", "CABINET") else 0.5
     s.cell("WOOD_POLE", x + 0.5, y, 0.2, "SHT-REMOVE"); s.line((x + 0.65, y), (x + 1.0, y), "SHT-REMOVE")
@@ -259,28 +267,48 @@ def build():
     for desc, style in (("SIGNAL CONDUIT (RPC)", "SHT-CONDUIT-SIG"), ("LIGHTING CONDUIT (RPC)", "SHT-CONDUIT-LTG"),
                         ("EXISTING RIGHT OF WAY", "SHT-ROW"), ("EXISTING CURB, SIDEWALK AND CURB RAMP", "SHT-EXIST")):
         s.line((x, y), (x + 1.0, y), style); s.text(desc, x + 1.4, y, 0.11); y -= 0.5
-    s.rect(x, y - 0.07, x + 1.0, y + 0.07, "SHT-DETAIL"); s.line((x, y), (x + 1.0, y), "SHT-CONDUIT-SIG")
-    s.text("TRENCHLESS CONDUIT CROSSING (680.5301)", x + 1.4, y, 0.11); y -= 0.5
-    s.circle((x + 0.5, y), 0.1, "SHT-EXIST"); s.text("SIGNAL EQUIPMENT IN GRAY ON THE LIGHTING PLAN: REFERENCE ONLY", x + 1.4, y, 0.11)
+    s.rect(x, y - 0.05, x + 0.45, y + 0.05, "SHT-DETAIL"); s.line((x, y), (x + 0.45, y), "SHT-CONDUIT-SIG")
+    s.rect(x + 0.55, y - 0.05, x + 1.0, y + 0.05, "SHT-DETAIL-LTG"); s.line((x + 0.55, y), (x + 1.0, y), "SHT-CONDUIT-LTG")
+    s.text("TRENCHLESS CONDUIT CROSSING (680.5301): SIGNAL (BLUE), LIGHTING (ORANGE)", x + 1.4, y, 0.11); y -= 0.5
+    s.circle((x + 0.3, y), 0.1, "SHT-REF"); s.rect(x + 0.55, y - 0.075, x + 0.85, y + 0.075, "SHT-REF")
+    s.text("SIGNAL EQUIPMENT IN GRAY ON THE LIGHTING PLAN: REFERENCE ONLY", x + 1.4, y, 0.11)
     y -= 0.5
     s.line((x, y), (x + 1.0, y), "SHT-BASELINE"); s.line((x + 0.5, y - 0.08), (x + 0.5, y + 0.08), "SHT-BASELINE")
     s.text("NY 990 BASELINE, STATION TICKS (STA 10+00.00 AT THE CR 47 CENTERLINE)", x + 1.4, y, 0.11)
-    y -= 0.6
-    s.text("ABBREVIATIONS", x, y, 0.14, lv="SHT-TITLE"); y -= 0.35
-    abbrev = [("APS", "ACCESSIBLE PEDESTRIAN SIGNAL"), ("CKT", "CIRCUIT"), ("EB, WB", "EASTBOUND, WESTBOUND"),
-              ("EX.", "EXISTING"), ("FC", "FOOTCANDLE"), ("FDW", "FLASHING DON'T WALK"),
-              ("FYA", "FLASHING YELLOW ARROW"), ("G", "EQUIPMENT GROUND CONDUCTOR"), ("LB", "LIGHTING PULLBOX"),
-              ("LT/RT", "LEFT/RIGHT (TURN, OR OF BASELINE)"), ("NB, SB", "NORTHBOUND, SOUTHBOUND"), ("PB", "SIGNAL PULLBOX"),
-              ("PS", "PUSH-BUTTON PEDESTAL"), ("ROW", "RIGHT OF WAY"), ("RPC", "RIGID PLASTIC CONDUIT"),
-              ("STA", "STATION"), ("THRU", "THROUGH"), ("VD", "VOLTAGE DROP"), ("ø", "PHASE (NEMA)")]
-    for k, (ab, meaning) in enumerate(abbrev):          # 7 rows x 3 columns, read down each column
-        cx, cy = x + 3.85 * (k // 7), y - 0.24 * (k % 7)
-        s.text(ab, cx, cy, 0.10); s.text(meaning, cx + 0.75, cy, 0.10)
+    x, y = 2.0, y_notes - 0.5          # abbreviations under the general notes, 4 columns
+    s.text("ABBREVIATIONS", x, y, 0.14, lv="SHT-TITLE"); y -= 0.38
+    abbrev = [("1P, 2P, 4P", "1-, 2-, 4-POLE (BREAKER, CONTACTOR)"), ("/C", "CONDUCTORS (19/C = 19-CONDUCTOR CABLE)"),
+              ("4I.05 P04", "MUTCD SECTION 4I.05, PARAGRAPH 04"), ("APS", "ACCESSIBLE PEDESTRIAN SIGNAL"),
+              ("ART.", "ARTICLE (NEC)"), ("AVG.", "AVERAGE"), ("AWG", "AMERICAN WIRE GAGE"), ("CKT", "CIRCUIT"),
+              ("COEFF.", "COEFFICIENT"), ("COMM.", "COMMUNICATIONS"), ("CR", "COUNTY ROAD"), ("CU", "COPPER"),
+              ("CY, LF", "CUBIC YARD, LINEAR FOOT"), ("DIA.", "DIAMETER"), ("EB, WB", "EASTBOUND, WESTBOUND"),
+              ("ED.", "EDITION"), ("EI", "NYSDOT ENGINEERING INSTRUCTION"), ("EIT", "ENGINEER IN TRAINING"),
+              ("EX.", "EXISTING"), ("EXC.", "EXCEPTION (NEC)"), ("FC", "FOOTCANDLE"),
+              ("FDW", "FLASHING DON'T WALK"), ("FYA", "FLASHING YELLOW ARROW"), ("G", "EQUIPMENT GROUNDING CONDUCTOR"),
+              ("GFCI", "GROUND-FAULT CIRCUIT INTERRUPTER"), ("IES", "ILLUMINATING ENGINEERING SOCIETY"),
+              ("INCL.", "INCLUDED"), ("LB", "LIGHTING PULLBOX"), ("LED", "LIGHT-EMITTING DIODE"),
+              ("LLF", "LIGHT LOSS FACTOR"), ("LM", "LUMENS"), ("LS, SF", "LUMP SUM, SQUARE FOOT"),
+              ("LT/RT", "LEFT/RIGHT (TURN, OR OF BASELINE)"), ("MAX., MIN.", "MAXIMUM, MINIMUM"),
+              ("MUTCD", "MANUAL ON UNIFORM TRAFFIC CONTROL DEVICES"), ("NB, SB", "NORTHBOUND, SOUTHBOUND"),
+              ("NE, NW", "NORTHEAST, NORTHWEST (CORNER)"), ("NEC", "NATIONAL ELECTRICAL CODE (NFPA 70)"),
+              ("NEMA", "NATIONAL ELECTRICAL MANUFACTURERS ASSOCIATION"), ("NO.", "NUMBER"),
+              ("NY, NYS", "NEW YORK (STATE ROUTE), NEW YORK STATE"), ("NYSDOT", "NEW YORK STATE DEPARTMENT OF TRANSPORTATION"),
+              ("PB", "SIGNAL PULLBOX"), ("PC", "PHOTOCELL"), ("PED", "PEDESTRIAN"), ("PF", "POWER FACTOR"),
+              ("PS", "PUSH-BUTTON PEDESTAL"), ("R1, R2", "RING 1, RING 2 (NEMA)"), ("ROW", "RIGHT OF WAY"),
+              ("RP", "RECOMMENDED PRACTICE (IES)"), ("RPC", "RIGID PLASTIC CONDUIT"),
+              ("SE, SW", "SOUTHEAST, SOUTHWEST (CORNER)"), ("SN", "SHEET NUMBER"), ("STA", "STATION"),
+              ("STD. SPEC.", "NYSDOT STANDARD SPECIFICATIONS"), ("THRU", "THROUGH"),
+              ("THWN-2", "CONDUCTOR INSULATION TYPE (NEC 310)"), ("TS 2", "NEMA TRAFFIC CONTROLLER STANDARD"),
+              ("TYP.", "TYPICAL"), ("US", "UNITED STATES (US CUSTOMARY UNITS)"), ("VA", "VOLT-AMPERES"), ("VD", "VOLTAGE DROP"), ("ø", "PHASE (NEMA)")]
+    rows_ = -(-len(abbrev) // 4)
+    for k, (ab, meaning) in enumerate(abbrev):          # 4 columns, read down each column
+        cx, cy = x + 4.6 * (k // rows_), y - 0.24 * (k % rows_)
+        s.text(ab, cx, cy, 0.10); s.text(meaning, cx + 0.8, cy, 0.10)
 
     # 3 quantities ---------------------------------------------------------
     s = sheets[2]; s.frame("NONE")
     rows = [["ITEM NO.", "DESCRIPTION", "UNIT", "QUANTITY", "UNIT PRICE ($)", "AMOUNT ($)"]]
-    for r in est:
+    for r in sorted(est, key=lambda r: r["item"]):
         d = r["description"]
         q = float(r["quantity"])
         qs = f"{q:,.0f}" if q.is_integer() else f"{q:,.1f}"
@@ -297,9 +325,9 @@ def build():
     thin = [n.split(":")[0] for n in est_notes if "priced from" in n and "contract" in n and "only" in n]
     notes(s, 18.5, 20.8, "ESTIMATE NOTES", [
         "Unit prices are statewide quantity-weighted averages of the low bids in the NYSDOT Pay Item Catalog bid history, lettings 12/2023 to 12/2026, after dropping low bids outside 0.2 to 5 times the median unit price. Unit prices are rounded to cents and amounts to dollars.",
-        "680.80149305 controller and cabinet: one low bid in the window (likely partial), so priced at the 2021 Region 5 low bid for a complete controller and cabinet.",
-        "670.01111302 (170 W luminaire): no low bids in the window; priced from the next size up, 670.01120302.",
-        f"206.03 trench ({D.trench_lf():,} LF) is measured once per open-cut run, horizontally from center to center of the boxes, bases and pedestals it joins, then rounded up to 10 LF; the conduit lengths in the schedules add 3 to 5 ft at each end for risers. The road crossings (680.5301) and the lighting conduit laid in the signal trenches are not counted again.",
+        "680.80149305 controller and cabinet: one low bid in the window (likely partial), so priced at the 2021 Region 5 low bid for a complete controller and cabinet, in 2021 dollars, not escalated; confirm with a current supplier quote.",
+        "670.01111302 (170 W luminaire): no low bids in the window; priced from the next size up, 670.01120302. That price is below the smaller Type II item (670.01100302, 2 contracts); confirm both before letting.",
+        f"206.03 trench ({D.trench_lf():,} LF) is measured once per open-cut run, horizontally from center to center of the boxes, bases and pedestals it joins; the sum of the runs is rounded up to the next 10 LF. The scheduled conduit lengths are longer: each run that rises into a pole, pedestal or light standard base adds 3 ft, and each run into the cabinet 4 to 5 ft; runs between pullboxes add none. The road crossings (680.5301) and the lighting conduit laid in the signal trenches are not counted again.",
         "Priced from one or two contracts only; confirm before letting: " + ", ".join(thin) + ".",
         "619.01 Basic work zone traffic control: lump sum allowance of 10% of the other items.",
         "Mobilization (699.040001) is 4% of the items. Contingency is 10% of the items plus mobilization.",
@@ -325,7 +353,7 @@ def build():
         s.text("FEET", 6.35, 3.675, 0.09)
     s = sheets[3]
     notes(s, 2.2, 7.6, "REMOVAL NOTES", [
-        "Remove the existing span-wire signal: 4 wood poles, span and tether wires, 4 heads, cabinet and loop lead-ins (680.79000001). Abandon the existing loops in place.",
+        "Remove the existing span-wire signal: 4 wood poles, span and tether wires, 4 heads, cabinet, service equipment and loop lead-ins (680.79000001). Abandon the existing loops in place.",
         "Keep the existing signal operating until the new signal is accepted; removals follow the switch-over.",
         "Backfill pole holes and restore sidewalk and turf to match adjacent surfaces.",
         "Coordinate with the utility to disconnect the existing signal service after the switch-over; remove the existing service equipment at the cabinet (included in 680.79000001). The utility pole remains.",
@@ -333,9 +361,9 @@ def build():
     s = sheets[4]
     notes(s, 2.2, 7.6, "SIGNAL PLAN NOTES", [
         f"Stop-bar zones by lane group: NY 990 left-turn lanes (D1, D3) 0 to {D.LT_ZONE_FT} ft with a 3 s delay; all other lanes, including the CR 47 left-turn lanes (D5, D7), 0 to {D.STOPBAR_ZONE_FT} ft. NY 990 advance zones D9 and D10 are {D.ADV_ZONE[0]} to {D.ADV_ZONE[1]} ft from the stop bar (2.5 to 5.5 s at 45 mph), sensors A1 and A2 on the P1 and P2 arms. Detector schedule on sheet 06.",
-        "Conduit: (2) 3 in. RPC between pullboxes and from the cabinet to PB-C; (1) 3 in. RPC to each pole; (1) 2 in. RPC to each pedestal and from the service pedestal to the cabinet; (1) 2 in. spare RPC from the cabinet to the ROW line, capped with a pull rope. Trench 206.03; road crossings by trenchless installation (680.5301). Schedules on sheet 06.",
+        "Conduit: (2) 3 in. RPC between pullboxes and from the cabinet to PB-C; (1) 3 in. RPC to each pole; (1) 2 in. RPC to each pedestal and from the service pedestal to the cabinet; (1) 2 in. spare RPC from the cabinet to the ROW line, capped with a pull rope. Trench 206.03; road crossings by trenchless installation (680.5301). #6 bare ground wire (680.9403) in every signal conduit. Schedules on sheet 06.",
         "Mast-arm poles are 6 ft behind the curb. Pedestals PS1 to PS8 are 3 ft behind the curb and 2.5 ft beyond the outer crosswalk line, beside the curb ramps (MUTCD 4I.05); each carries the countdown head and APS for its crossing. Keep a 4 ft minimum clear route past them.",
-        "Heads 7 and 8 (NB) and 9 and 10 (SB) are both over the CR 47 through lane, 8 ft apart, and not over the left-turn lane. The lighting conduit in the signal trenches is shown on sheet 07.",
+        "Heads 7 and 8 (NB) and heads 9 and 10 (SB): each pair is over its approach's through lane, 8 ft apart (MUTCD 4D.07 P03), and not over the left-turn lane (4D.07 P12). The lighting conduit in the signal trenches and bores is shown on sheet 07.",
     ], 0.11, 0.22, 160)
     s.text("SIGNAL EQUIPMENT LOCATIONS (NY 990 BASELINE, STA 10+00.00 AT THE CR 47 CENTERLINE)", 2.2, 20.9, 0.14, lv="SHT-TITLE")
     rows = [["TAG", "STATION", "OFFSET", "FED FROM"]]
@@ -371,8 +399,8 @@ def build():
     notes(s, 2.2, 9.4, "LIGHTING PLAN NOTES", [
         "L1 to L4: 40 ft aluminum light standards (670.1540) on breakaway transformer bases (670.19) and 8 ft foundations (670.0108) on the corner returns, 6 ft behind the curb, 12 ft davit arms (670.1712) toward the intersection. L5 to L8: the same standards along NY 990, arms square to the road.",
         "Circuits A and B leave the service pedestal in one 2 in. RPC to PB-C, run in the signal trenches to the corner pullboxes, then in their own trench along NY 990 to the lighting pullboxes.",
-        "NY 990 crossings at L6 and L8 by trenchless installation (680.5301). The lighting conduit also crosses NY 990 between PB-6 and PB-1 and between PB-2 and PB-7, and CR 47 between PB-3 and PB-5, in the signal bores (paid on sheet 05). Signal poles, pullboxes, bores, the cabinet and the service pedestal are shown in gray for reference.",
-        "Lighting pullboxes LB-5 to LB-8 are 670.3006, behind the sidewalk. Stations and offsets are from the NY 990 baseline shown on the plan.",
+        "NY 990 crossings at L6 and L8 by trenchless installation (680.5301). The lighting conduit also crosses NY 990 between PB-6 and PB-1 and between PB-2 and PB-7, and CR 47 between PB-3 and PB-5, in the signal bores (scheduled on sheet 06). Signal poles, pullboxes, bores, the cabinet and the service pedestal are shown in gray for reference.",
+        "Lighting pullboxes LB-5, LB-6N, LB-6, LB-7, LB-8S and LB-8 (670.3006) are behind the sidewalk. Stations and offsets are from the NY 990 baseline shown on the plan.",
     ], 0.11, 0.22, 78)
 
     # 6 signal details -----------------------------------------------------
@@ -400,13 +428,13 @@ def build():
     notes(s, XA, y - 0.4, "TIMING AND DETECTION NOTES", [
         f"Yellow = t + 1.47v/(2a); red clearance = (W + L)/(1.47v). t = {D.PERCEPTION_S} s, a = {D.DECEL:.0f} ft/s/s (level grade), v = 45 mph on NY 990 and 35 mph on CR 47, L = {D.VEH_LEN:.0f} ft, W = stop bar to the far edge of the last conflicting lane ({D.W_SR:.0f} ft on NY 990, {D.W_CR:.0f} ft on CR 47). Protected lefts {D.LT_YELLOW} s yellow, {D.LT_RED} s red.",
         "Flashing DON'T WALK ends at the start of the concurrent vehicle yellow, so the buffer (steady DON'T WALK before conflicting traffic moves) is that phase's yellow plus red clearance, at least 2 s (4I.06 P04). Walk + FDW covers the push button to the far curb at 3.0 ft/s.",
-        "FYA heads 1 and 4 show the flashing yellow arrow with the opposing through phase (head 1 with ø6, head 4 with ø2), so a permissive left never sees the opposing through end first. D1 and D3 call the protected left after a 3 s delay.",
-        "Each ped phase times with its parallel through phase and sits in the ring of the protected left that turns across its crosswalk (4F.02). All values are initial settings for the Engineer's timing study.",
+        "FYA heads 1 and 4 show the flashing yellow arrow with the opposing through phase (head 1 with ø6, head 4 with ø2), so the permissive left never ends while the opposing through is still green (no yellow trap). D1 and D3 call the protected left after a 3 s delay.",
+        "Each ped phase times with its parallel through phase. ø2P and ø6P each sit in the ring of the protected NY 990 left that turns across its crosswalk (4F.02 P05); ø4P and ø8P run with ø4 and ø8, and the CR 47 permissive lefts and the right turns yield to them (4F.02 P02, 4F.09 P02). All values are initial settings for the Engineer's timing study.",
     ], 0.10, 0.2, 185)
     # column B: faces, ring diagram, conduit, foundations
     x0, y0 = XB, 20.6
-    s.text("SIGNAL FACE DETAILS (12 IN. LED)", x0, y0 + 0.3, 0.16, lv="SHT-TITLE")
-    for k, (nm, lamps) in enumerate([("3-SECTION", ["R", "Y", "G"]), ("FYA 4-SECTION", ["R<", "Y<", "FY<", "G<"])]):
+    s.text("SIGNAL FACE DETAILS (NOT TO SCALE)", x0, y0 + 0.3, 0.16, lv="SHT-TITLE")
+    for k, (nm, lamps) in enumerate([("3-SECTION, 12 IN. LED", ["R", "Y", "G"]), ("FYA 4-SECTION, 12 IN. LED", ["R<", "Y<", "FY<", "G<"])]):
         bx = x0 + 0.7 + k * 2.2
         hgt = 0.9 * len(lamps)
         s.rect(bx - 0.6, y0 - 0.4 - hgt, bx + 0.6, y0 - 0.2, "SHT-DETAIL")
@@ -425,12 +453,13 @@ def build():
     s.text("00", bx + 0.4, y0 - 1.2, 0.3, "MIDDLE_CENTER")
     s.text("PED COUNTDOWN 16 x 18 IN.", bx, y0 - 2.45, 0.10, "MIDDLE_CENTER")
     s.text("(POST-TOP, 680.8142)", bx, y0 - 2.65, 0.09, "MIDDLE_CENTER")
-    s.text("LENSES: R RED, Y YELLOW, G GREEN, FY FLASHING YELLOW, < LEFT ARROW. OUTER OUTLINE: BACKPLATE WITH", x0, 15.95, 0.085)
-    s.text("2 IN. RETROREFLECTIVE BORDER (680.8199); INNER OUTLINE: SIGNAL HOUSING (680.810601 SECTIONS).", x0, 15.77, 0.085)
+    s.text("LENSES: R RED, Y YELLOW, G GREEN, FY FLASHING YELLOW, < LEFT ARROW. VEHICLE FACES: OUTER OUTLINE = BACKPLATE", x0, 15.98, 0.085)
+    s.text("WITH 2 IN. RETROREFLECTIVE BORDER (680.8199), INNER OUTLINE = SIGNAL HOUSING (680.810601 SECTIONS). PED HEAD:", x0, 15.81, 0.085)
+    s.text("OUTER OUTLINE = PED SIGNAL SECTION (680.813109), INNER OUTLINE = COUNTDOWN MODULE (680.815002); NO BACKPLATE.", x0, 15.64, 0.085)
     # signal head and cabinet materials, counted from the head schedule (quantities on sheet 03)
     qty = {r["item"]: r for r in csv.DictReader(open(ROOT / "calcs/out/quantities.csv"))}
     mat = [("680.810601", "SIGNAL SECTION, 12 IN."), ("680.810101", "MODULE, RED BALL"), ("680.810103", "MODULE, YELLOW BALL"),
-           ("680.810105", "MODULE, GREEN BALL"), ("680.810102", "MODULE, RED ARROW"), ("680.810104", "MODULE, YELLOW ARROW (Y AND FY)"),
+           ("680.810105", "MODULE, GREEN BALL"), ("680.810102", "MODULE, RED ARROW"), ("680.810104", "MODULE, YELLOW ARROW (STEADY AND FLASHING)"),
            ("680.810106", "MODULE, GREEN ARROW"), ("680.8199", "BACKPLATE, RETROREFLECTIVE BORDER"),
            ("680.81210004", "BRACKET, ONE WAY, MAST ARM"), ("680.813109", "PED SIGNAL SECTION, 16 x 18 IN."),
            ("680.815002", "PED MODULE, COUNTDOWN"), ("680.8142", "PED POST-TOP MOUNT"), ("680.5002", "CONTROLLER CABINET BASE")]
@@ -440,8 +469,8 @@ def build():
     ym = s.table(MX, 20.6, [1.15, 2.3, 0.45], rows, 0.085, 0.215, left=(0,))
     s.text("SECTIONS: 8 HEADS x 3 + 2 FYA HEADS x 4 = 32; ONE MODULE PER", MX, ym - 0.18, 0.08)
     s.text("SECTION; ONE BACKPLATE AND BRACKET PER HEAD.", MX, ym - 0.34, 0.08)
-    rx, ry = XB, 15.05
-    s.text("PHASING (NEMA DUAL RING, LEAD-LEAD LEFTS, FYA ON NY 990)", rx, ry + 0.3, 0.16, lv="SHT-TITLE")
+    rx, ry = XB, 14.9
+    s.text("PHASING (NEMA DUAL RING, LEAD-LEAD LEFTS, FYA ON NY 990), NOT TO SCALE", rx, ry + 0.3, 0.16, lv="SHT-TITLE")
     ph = [("R1", ["ø1 WB LT", "ø2 EB THRU/RT", "ø4 SB"], ["", "ø2P SOUTH CROSSWALK", "ø4P WEST CROSSWALK"]),
           ("R2", ["ø5 EB LT", "ø6 WB THRU/RT", "ø8 NB"], ["", "ø6P NORTH CROSSWALK", "ø8P EAST CROSSWALK"])]
     widths = [1.8, 3.8, 3.8]
@@ -465,13 +494,13 @@ def build():
     rows = [["RUN", "CONDUITS", "SIZE", "LENGTH (FT)", "TOTAL (LF)", "INSTALLATION"]]
     sig_rows = [r for r in D.conduit_schedule() if r[0] == "signal"]
     for r in sig_rows:
-        rows.append([r[1].replace("Spare communications conduit, cabinet to ROW line", "Cabinet to ROW line (spare, comm.)"),
+        rows.append([r[1].replace("Spare communications conduit, cabinet to ROW line", "Cabinet to ROW line (spare, comm.)").upper(),
                      r[2], r[3], r[4], r[5], "TRENCH (206.03)" if r[6] == "TRENCH" else r[6]])
     t3 = sum(r[5] for r in sig_rows if r[3].startswith("3")); t2 = sum(r[5] for r in sig_rows if r[3].startswith("2"))
     bore_sig = sum(r[4] for r in sig_rows if r[6].startswith("TRENCHLESS"))
     rows.append(["TOTAL: 3 IN. (680.520708) / 2 IN. (680.520706)", "", "", "", f"{t3} / {t2}", f"TRENCHLESS {bore_sig} LF"])
-    s.text("SIGNAL CONDUIT SCHEDULE (RIGID PLASTIC)", XB, 12.45, 0.16, lv="SHT-TITLE")
-    y = s.table(XB, 12.15, [3.6, 0.9, 0.7, 1.1, 1.1, 2.4], rows, 0.09, 0.235)
+    s.text("SIGNAL CONDUIT SCHEDULE (RIGID PLASTIC)", XB, 12.3, 0.16, lv="SHT-TITLE")
+    y = s.table(XB, 12.0, [3.6, 0.9, 0.7, 1.1, 1.1, 2.4], rows, 0.09, 0.235)
     s.text(f"TRENCHLESS 680.5301 (BORE LENGTH, PULLBOX TO PULLBOX): {bore_sig} LF SIGNAL + {D.trenchless_lf() - bore_sig} LF LIGHTING (SHEET 08) = {D.trenchless_lf()} LF.", XB, y - 0.22, 0.085)
     s.text(f"OPEN-CUT TRENCH 206.03, SIGNAL AND LIGHTING: {D.trench_lf():,} LF, ONE TRENCH PER RUN, MEASURED CENTER TO CENTER (SEE SHEET 03).", XB, y - 0.4, 0.085)
     y -= 0.2
@@ -505,11 +534,15 @@ def build():
     rows.append(["PAY ITEM", "680.731914", "680.730714", "INCL. IN 680.05050004 / 680.05060004"])
     s.text("SIGNAL CABLE SCHEDULE", XC, 20.9, 0.16, lv="SHT-TITLE")
     s.text("10 FT SLACK AT THE CABINET AND AT EACH PULLBOX; 19/C TO THE ARM HEADS, 7/C TO EACH PEDESTAL", XC, 20.62, 0.085)
-    y = s.table(XC, 20.4, [2.0, 1.25, 1.25, 3.3], rows, 0.09, 0.235, left=(3,))
+    y = s.table(XC, 20.4, [2.0, 1.25, 1.25, 3.3], rows, 0.09, 0.235, right=(3,))
     s.text("RADAR SENSOR CABLES ARE INCLUDED IN THE RADAR ITEMS; LENGTHS ARE FOR THE SHOP DRAWINGS.", XC, y - 0.22, 0.085)
+    s.text(f"#6 BARE STRANDED CU GROUND WIRE (680.9403, {D.signal_ground_wire():,} LF) IN EVERY SIGNAL CONDUIT, BONDED TO EACH", XC, y - 0.39, 0.085)
+    s.text("POLE, PEDESTAL, GROUND ROD AND THE CABINET GROUND BUS (STD. SPEC. 680-3.12); IT IS THE EQUIPMENT", XC, y - 0.56, 0.085)
+    s.text("GROUNDING CONDUCTOR FOR THE SIGNAL CABLES (NEC 250.119 EXC. 3). INCL. 10 FT SLACK AT EACH BOX AND BASE.", XC, y - 0.73, 0.085)
+    y -= 0.51
     k_ = 0.2      # detail scale, in. per ft (1" = 5')
     ox, oy = XC + 0.9, y - 2.75
-    s.text("TYPICAL PUSH-BUTTON PEDESTAL LOCATION, PLAN (1\" = 5')", XC, y - 0.7, 0.14, lv="SHT-TITLE")
+    s.text("TYPICAL PUSH-BUTTON PEDESTAL LOCATION, PLAN (1\" = 5')", XC, y - 0.7, 0.16, lv="SHT-TITLE")
     P = lambda a, b: (ox + k_ * a, oy + k_ * b)
     s.line(P(-4, 0), P(30, 0), "SHT-EXIST"); s.line(P(-4, 8), P(30, 8), "SHT-EXIST")
     s.line(P(0, 0), P(0, -8), "SHT-EXIST"); s.line(P(10, 0), P(10, -8), "SHT-EXIST")
@@ -531,6 +564,15 @@ def build():
     s.text("CURB RAMP", *P(5, 3), 0.08, "MIDDLE_CENTER")
     s.text("CURB FACE", *P(20, -0.8), 0.08)
     s.text("8 FT WALK", *P(-3.8, 6.4), 0.08)
+    for i in range(2):                                    # graphic scale, 0 to 10 ft at 1" = 5'
+        a0_, a1_ = P(21 + 5 * i, -7.4), P(26 + 5 * i, -6.65)
+        s.rect(a0_[0], a0_[1], a1_[0], a1_[1], "SHT-TABLE")
+        if i == 0:
+            for j in range(1, 5):
+                s.line((a0_[0], a0_[1] + 0.03 * j), (a1_[0], a0_[1] + 0.03 * j), "SHT-TABLE")
+    for v in (0, 5, 10):
+        s.text(f"{v}", *P(21 + v, -5.95), 0.08, "MIDDLE_CENTER")
+    s.text("FEET", *P(31.6, -7.02), 0.08)
     notes(s, XC, oy - 1.9, "PEDESTAL LOCATION NOTES", [
         "Pedestal on the side of the curb ramp away from the intersection, outside the flare: 2.5 ft beyond the outer crosswalk line (5 ft max., not past the stop line) and 3 ft from the curb face (1.5 to 6 ft), MUTCD 4I.05 P04.",
         "Push button face parallel to its crosswalk, 3.5 ft above the walk (4 ft max.), with an R10-3e sign; level landing beside it and a 4 ft min. clear route behind the pedestal.",
@@ -558,7 +600,7 @@ def build():
 
     brk(18.6, "1P 30 A, 120 V: SIGNAL CABINET")
     s.line((3.6, 18.6), (10.8, 18.6), L)
-    s.text("2#8 + #10 G, 2 IN. RPC", 8.2, 18.76, 0.08)
+    s.text("FEEDER 2#8 + #8 G IN 2 IN. RPC (CONDUCTORS IN 680.94000008)", 10.8, 18.98, 0.08)
     s.rect(10.8, 18.35, 14.6, 18.85, "SHT-DETAIL"); s.text("SIGNAL CABINET (680.80149305)", 12.7, 18.6, 0.09, "MIDDLE_CENTER")
     brk(18.0, "2P 20 A, 240 V: CKT A")
     brk(17.4, "2P 20 A, 240 V: CKT B")
@@ -610,7 +652,7 @@ def build():
     rows = [["LUMINAIRE", "CKT", "FED FROM", "WATTS", "LUMENS", "MOUNT (FT)", "ARM (FT)", "IES TYPE", "PAY ITEM", "VD (V / %)"]]
     for ckt in sorted(vd):
         for l, v in vd[ckt][2]:
-            item = "670.01111302" if l.watts > 135 else "670.01100202"
+            item = "670.01111302" if l.watts > 135 else "670.01100302"
             tag = l.name.split()[0]
             where = f"{l.name.split()[1]} CORNER" if abs(l.x) < 100 else f"STA {sta(l.x)}"
             rows.append([f"{tag} {where}", ckt, l.node, l.watts, f"{l.lumens:,}", l.mount_ft, f"{D.ARM_FT:.0f}", l.dist.upper(), item,
@@ -621,15 +663,15 @@ def build():
     rows = [["QUANTITY", "VALUE"],
             ["INTERSECTION BOX (OUTER CROSSWALK LINES)", f"{box_x:.0f} x {box_y:.0f} FT, {area:,.0f} SF"],
             ["LUMINAIRES OVER THE BOX", "L1 TO L4, 4 x 24,000 LM"],
-            ["CU / LLF (PRELIMINARY)", f"{D.CU} / {D.LLF}"],
+            ["COEFF. OF UTILIZATION / LLF (PRELIMINARY)", f"{D.CU} / {D.LLF}"],
             ["AVERAGE ILLUMINANCE (LUMEN METHOD)", f"{fc:.2f} FC"],
-            ["CRITERIA (MAJOR/COLLECTOR, MEDIUM PED. CONFLICT)", f"{D.RP8_TARGET_FC:.1f} FC AVG., AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX"],
+            ["CRITERIA (MAJOR/COLLECTOR, MEDIUM PED. CONFLICT)", f"{D.RP8_TARGET_LUX} LUX ({D.RP8_TARGET_FC:.1f} FC) AVG., AVG/MIN {D.RP8_MAX_AVG_MIN:.1f} MAX"],
             ["STATUS", "PRELIMINARY: CONFIRM AVERAGE AND UNIFORMITY BY A POINT-BY-POINT RUN"]]
     y = s.table(2.0, y - 0.75, [4.0, 5.6], rows, 0.09, 0.27, left=(1,))
     notes(s, 2.0, y - 0.45, "LIGHTING NOTES", [
         f"Voltage drop on each radial circuit: every run carries the current of all luminaires downstream; #8 Cu {D.R_CU[D.LIGHT_COND]} ohm/kft (NEC Ch. 9 Table 8); maximum {vmax:.2f} V ({100 * vmax / D.V_LIGHT:.2f}%), limit 3%.",
         "The lumen method checks the average only. A point-by-point run with the manufacturer's photometric files must confirm the RP-8 average and uniformity before the set is final.",
-        "Bond the #6 equipment ground to each light standard and to a 5/8 in. x 8 ft ground rod at each light standard foundation.",
+        "Bond each light standard to the #6 Cu equipment grounding conductor and, with #6 bare stranded copper, to a 5/8 in. x 10 ft copper-clad rod at its foundation (Std. Spec. 670-3.05); rod and bond wire are in 670.0108.",
     ], 0.10, 0.2, 80)
     # lighting conduit and cable schedule
     rows = [["RUN", "CKT", "CONDUIT", "LENGTH (FT)", "NO. 8", "NO. 6 G", "INSTALLATION"]]
@@ -643,10 +685,10 @@ def build():
 
     for r in [r for r in D.conduit_schedule() if r[0] == "lighting"]:
         _, run, n, size, ft, tot_, method, k = r
-        rows.append([run, run_ckts(run), f"{n}-{size}", ft, 2 * k, 1, method])
+        rows.append([run.replace("SVC", "PEDESTAL").upper(), run_ckts(run), f"({n}) {size}", ft, 2 * k, 1, method])
     n8, g6 = D.lighting_cable()
     rows.append(["TOTAL 670.2602 2 IN. RPC (LF)", "", "", f"{sum(r[4] for r in D.conduit_schedule() if r[0] == 'lighting'):,}", "", "", ""])
-    rows.append(["670.7005 NO. 8 / 670.7501 NO. 6 (LF)", "", "", "", f"{n8:,}", f"{g6:,}", "incl. pole, arm, slack"])
+    rows.append(["670.7005 NO. 8 / 670.7501 NO. 6 (LF)", "", "", "", f"{n8:,}", f"{g6:,}", "INCL. POLE, ARM AND SLACK"])
     s.text("LIGHTING CONDUIT AND CABLE SCHEDULE", 14.4, 13.6, 0.16, lv="SHT-TITLE")
     s.table(14.4, 13.3, [1.9, 0.6, 0.8, 0.9, 0.6, 0.7, 1.8], rows, 0.08, 0.235, left=(1,))
     # service load
@@ -658,33 +700,35 @@ def build():
         ["DESIGN CURRENT, LEG A / LEG B", f"{leg_a:.1f} A / {leg_b:.1f} A"],
         ["SERVICE RATING", f"{D.MAIN_A} A, 120/240 V (NEC 230.79(D) MINIMUM)"]]
     s.text("SERVICE LOAD CALCULATION (NEC 2023 ART. 220/230)", 23.8, 13.6, 0.16, lv="SHT-TITLE")
-    y = s.table(23.8, 13.3, [6.0, 3.6], rows, 0.09, 0.25, right=(1,))
+    y = s.table(23.8, 13.3, [5.2, 3.0], rows, 0.09, 0.25, right=(1,))
     notes(s, 23.8, y - 0.4, "SERVICE NOTES", [
-        "Service: 120/240 V, 1-phase, 3-wire from the utility at the ROW line; the utility sets the point of service and the meter location. Service conductors #6 Cu THWN-2.",
+        "Service: 120/240 V, 1-phase, 3-wire. Service lateral by the utility from the existing utility pole to the meter pedestal (#6 Cu THWN-2 minimum for the 60 A main); the utility sets the point of service and the meter.",
         f"Pedestal: {D.MAIN_A} A 2P main; signal cabinet branch {D.CABINET_BRANCH}; {D.LIGHT_BRANCH} for CKT A and B; {D.CONTACTOR}; {D.CONTROL_BRANCH}.",
         "Service grounding: two 5/8 in. x 8 ft rods 6 ft apart, #6 Cu electrode conductor; included in 680.94000008.",
     ], 0.09, 0.19, 88)
 
     # 9 standard sheets ------------------------------------------------------
     s = sheets[8]; s.frame("NONE")
-    rows = [["STANDARD SHEET SUBJECT (NYSDOT 619 / 670 / 680 SERIES)", "USED FOR"],
-            ["Traffic signal mast-arm poles, arms and anchor bolts", "P1 to P4 (680.621845, 680.621835)"],
-            ["Signal pole and pedestal foundations", "Drilled shafts and pedestal bases (680.5001)"],
-            ["Pedestal (post-top) poles and bases", "PS1 to PS8, 8 ft overall (680.670802)"],
-            ["Signal head mounting and backplates", "10 heads on one-way mast-arm brackets (680.81210004, 680.8199)"],
-            ["Pedestrian signal and APS mounting", "Post-top ped heads (680.8142) and push buttons (680.8151)"],
-            ["Pullboxes and conduit installation", "PB-C, PB-1 to PB-7 (680.510601), conduit (680.520706, 680.520708, 670.2602), trench (206.03), crossings (680.5301)"],
-            ["Controller cabinet concrete base", "Cabinet base (680.5002)"],
-            ["Electric service and meter pedestal", "Service entrance and grounding (680.94000008)"],
-            ["Light standards, davit arms, transformer bases", "L1 to L8 (670.1540, 670.1712, 670.19)"],
-            ["Light standard foundations", "L1 to L8 (670.0108)"],
-            ["Lighting pullboxes", "LB-5, LB-6N, LB-6, LB-7, LB-8S, LB-8 (670.3006)"],
-            ["Work zone traffic control", "Basic work zone traffic control (619.01)"]]
+    rows = [["STANDARD SHEET (NYSDOT, US CUSTOMARY)", "USED FOR"],
+            ["680-01 Traffic signal pole foundations", "P1 to P4 drilled shafts and PS1 to PS8 bases (680.5001)"],
+            ["680-02 Precast standard rectangular pullboxes, frames and covers", "PB-C, PB-1 to PB-7 (680.510601) and the lighting pullboxes (670.3006)"],
+            ["680-03 Standard circular pullboxes, frames and covers", "24 in. circular option of 680.510601"],
+            ["680-04 Pullbox, conduit and ground rod installation details", "Conduit (680.520706, 680.520708, 670.2602), trench (206.03), crossings (680.5301), ground rods and #6 ground wire (680.9403)"],
+            ["680-05 Base- and pole-mounted cabinet installation details", "Cabinet base (680.5002) and cabinet (680.80149305)"],
+            ["680-06 Standard traffic signal poles", "P1 to P4 mast-arm poles, arms and anchor bolts (680.621845, 680.621835)"],
+            ["680-08 Mast arm and pole mounted traffic signal installation details", "10 heads on one-way mast-arm brackets (680.81210004), backplates (680.8199)"],
+            ["680-10 Pedestrian signals and flashing beacon installation details", "PS1 to PS8 pedestal poles (680.670802), post-top ped heads (680.8142), APS (680.8151)"],
+            ["680-11 Signal head assembly details", "Vehicle and pedestrian signal sections and modules (680.8101xx, 680.8106xx, 680.8131xx)"],
+            ["680-16 Utility clearances to traffic signals", "Mast arms, heads and service near the existing utility pole and lines"],
+            ["670-01 Lamppost foundations", "L1 to L8 foundations (670.0108)"],
+            ["670-02 Light standard details", "L1 to L8 standards and transformer bases (670.1540, 670.19)"],
+            ["670-03 Davit arm, wood pole bracket arm and deep foundations", "12 ft davit arms (670.1712)"],
+            ["619 series, work zone traffic control", "Basic work zone traffic control (619.01): the sheets for each stage's closures"]]
     s.text("NYSDOT STANDARD SHEETS REFERENCED", 2.0, 20.9, 0.16, lv="SHT-TITLE")
     y = s.table(2.0, 20.6, [7.0, 7.6], rows, 0.11, 0.34)
-    s.text("Use the standard sheets in effect on the letting date; sheet numbers are listed on the NYSDOT Engineering Standard Sheets page.", 2.0, y - 0.4, 0.11)
+    s.text("Sheet numbers and titles: NYSDOT US Customary standard sheets in effect 05/01/24 (680 series revised under EI 23-022). Use the sheets in effect on the letting date.", 2.0, y - 0.4, 0.11)
     notes(s, 18.0, 20.9, "SPECIAL NOTES - ACCESSIBLE PEDESTRIAN SIGNALS (680.8151)", [
-        "Furnish APS units with a push-button locator tone, a percussive rapid-tick walk indication (8 to 10 ticks per second), a vibrotactile arrow, a speech push-button information message and an R10-3e sign with arrow (MUTCD 4K.03, 2B.58).",
+        "Furnish APS units with a push-button locator tone, a percussive rapid-tick walk indication (8 to 10 ticks per second), a vibrotactile arrow, a speech push-button information message and an R10-3e sign with arrow (MUTCD 4K.03 to 4K.05, 2B.58).",
         "Mount each push button on its pedestal at 3.5 ft above the walk (4 ft max.), face parallel to the crosswalk, beside the curb ramp on the side away from the intersection and outside the flare: within 5 ft of the outer crosswalk line, not past the stop line, 1.5 to 6 ft from the curb face, with a level landing and a 4 ft clear route (MUTCD 4I.05 P04, criteria A to K).",
         "PS1 to PS8: one pedestal at each crosswalk end; the two push buttons on each corner are about 50 ft apart (10 ft min., 4I.05 P07).",
         "Set the audible walk indication to no more than 5 dBA over ambient sound, with automatic volume adjustment (4K.03).",

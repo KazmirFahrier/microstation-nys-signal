@@ -1,0 +1,125 @@
+[
+ {
+  "key": "03",
+  "totalAwardAMT": "$3.96",
+  "totalEXTAMT": "$4,324.32",
+  "totalQty": 1092.0,
+  "weightedAverage": "$3.96",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$3.08",
+  "records": [
+   {
+    "item": "680.9403",
+    "contid": "D265835",
+    "cnpcn": "350201",
+    "cndtlet": "10/29/2026",
+    "cndescr": "I-81 BROOME COUNTY LINE TO NORTH",
+    "btuprice": "$3.96",
+    "btxtamt": "$4,324.32",
+    "btoqty": 1092.0,
+    "cndistr": "03",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ },
+ {
+  "key": "09",
+  "totalAwardAMT": "$14.76",
+  "totalEXTAMT": "$5,607.90",
+  "totalQty": 1530.0,
+  "weightedAverage": "$3.67",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "$3.08",
+  "totalsumofbyregion": "$1,816.67",
+  "overallAverageRegionsBidRankPrice": "$3.08",
+  "records": [
+   {
+    "item": "680.9403",
+    "contid": "D265744",
+    "cnpcn": "935854",
+    "cndtlet": "3/26/2026",
+    "cndescr": "PAVEMENT MAINTENANCE - Various Locations.",
+    "btuprice": "$6.35",
+    "btxtamt": "$2,540.00",
+    "btoqty": 400.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.9403",
+    "contid": "D265736",
+    "cnpcn": "906797",
+    "cndtlet": "3/12/2026",
+    "cndescr": "I86 CRACK & SEAT, OWEGO TO APALACHIN",
+    "btuprice": "$2.61",
+    "btxtamt": "$1,409.40",
+    "btoqty": 540.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   },
+   {
+    "item": "680.9403",
+    "contid": "D265446",
+    "cnpcn": "935852",
+    "cndtlet": "3/27/2025",
+    "cndescr": "I88 RESURFACING AND JOINT REPAIRS",
+    "btuprice": "$2.65",
+    "btxtamt": "$1,060.00",
+    "btoqty": 400.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "$1,094.67",
+    "contractAverageBidRankPrice": "$2.74"
+   },
+   {
+    "item": "680.9403",
+    "contid": "D265289",
+    "cnpcn": "935851",
+    "cndtlet": "8/8/2024",
+    "cndescr": "I88 - REST AREA TRUCK PARKING EXPANSION",
+    "btuprice": "$3.15",
+    "btxtamt": "$598.50",
+    "btoqty": 190.0,
+    "cndistr": "09",
+    "bidRank": 1,
+    "averageBidRankPrice": "$722.00",
+    "contractAverageBidRankPrice": "$3.80"
+   }
+  ]
+ },
+ {
+  "key": "07",
+  "totalAwardAMT": "$2.67",
+  "totalEXTAMT": "$53.40",
+  "totalQty": 20.0,
+  "weightedAverage": "$2.67",
+  "totalBidWeightedAverage": 0,
+  "totalAverageBidRankPrice": "NA",
+  "totalsumofbyregion": "NA",
+  "overallAverageRegionsBidRankPrice": "$3.08",
+  "records": [
+   {
+    "item": "680.9403",
+    "contid": "D265458",
+    "cnpcn": "7SUP14",
+    "cndtlet": "3/13/2025",
+    "cndescr": "INTERSECTION IMPROVEMENTS",
+    "btuprice": "$2.67",
+    "btxtamt": "$53.40",
+    "btoqty": 20.0,
+    "cndistr": "07",
+    "bidRank": 1,
+    "averageBidRankPrice": "NA",
+    "contractAverageBidRankPrice": "NA"
+   }
+  ]
+ }
+]

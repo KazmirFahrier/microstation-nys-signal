@@ -1,80 +1,80 @@
 Model,ElementId,PayItem,Description,Unit,Quantity
-Signal Plan,618,680.621845,"Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm",EACH,1.0
-Signal Plan,621,680.621845,"Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm",EACH,1.0
-Signal Plan,624,680.621835,"Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm",EACH,1.0
-Signal Plan,627,680.621835,"Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm",EACH,1.0
-Signal Plan,634,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,4.0
-Signal Plan,638,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,622,680.621845,"Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm",EACH,1.0
+Signal Plan,625,680.621845,"Traffic signal pole, mast arm, 18 ft mounting height, 45 ft arm",EACH,1.0
+Signal Plan,628,680.621835,"Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm",EACH,1.0
+Signal Plan,631,680.621835,"Traffic signal pole, mast arm, 18 ft mounting height, 35 ft arm",EACH,1.0
+Signal Plan,638,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,4.0
 Signal Plan,641,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,644,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,4.0
-Signal Plan,648,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,651,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,654,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,657,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,660,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,663,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
-Signal Plan,666,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
-Signal Plan,669,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
-Signal Plan,672,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
-Signal Plan,675,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
-Signal Plan,678,680.05060004,Advance radar sensor assembly (cable included),EACH,1.0
-Signal Plan,681,680.05060004,Advance radar sensor assembly (cable included),EACH,1.0
-Signal Plan,684,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,687,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,691,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,694,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,697,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,701,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,704,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,707,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,711,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,714,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,717,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,721,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,724,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,727,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,731,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,734,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,737,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,741,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,744,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,747,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,751,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,754,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
-Signal Plan,757,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
-Signal Plan,761,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
-Signal Plan,784,680.80149305,NEMA TS 2 actuated traffic signal controller and cabinet,EACH,1.0
-Signal Plan,787,680.94000008,Traffic signal service entrance,EACH,1.0
-Signal Plan,790,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,793,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,796,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,799,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,802,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,805,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,808,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,811,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
-Signal Plan,814,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,58.0
-Signal Plan,815,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,132.0
-Signal Plan,816,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,18.0
-Signal Plan,817,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,54.0
-Signal Plan,818,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
-Signal Plan,819,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
-Signal Plan,820,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,32.0
-Signal Plan,821,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
-Signal Plan,822,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
-Signal Plan,823,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
-Signal Plan,824,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
-Signal Plan,825,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,826,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,32.0
-Signal Plan,827,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,828,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
-Signal Plan,829,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
-Signal Plan,830,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,644,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,647,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,4.0
+Signal Plan,650,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,653,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,656,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,659,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,662,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,665,680.810601,"Traffic signal section, polycarbonate, type I, 12 in.",EACH,3.0
+Signal Plan,670,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
+Signal Plan,673,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
+Signal Plan,676,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
+Signal Plan,679,680.05050004,"Radar detection system, stop bar (one system, four approach sensors, cables included)",EACH,0.25
+Signal Plan,682,680.05060004,Advance radar sensor assembly (cable included),EACH,1.0
+Signal Plan,685,680.05060004,Advance radar sensor assembly (cable included),EACH,1.0
+Signal Plan,688,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,691,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,695,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,698,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,701,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,705,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,708,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,711,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,715,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,718,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,721,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,725,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,728,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,731,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,735,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,738,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,741,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,745,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,748,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,751,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,755,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,758,680.670802,"Pedestrian signal pole, post top mount, 8 ft overall, aluminum",EACH,1.0
+Signal Plan,761,680.815002,"Pedestrian signal module, 16x18 in., hand/man with countdown, LED",EACH,1.0
+Signal Plan,765,680.8151,"Accessible pedestrian signal (APS), without post",EACH,1.0
+Signal Plan,788,680.80149305,NEMA TS 2 actuated traffic signal controller and cabinet,EACH,1.0
+Signal Plan,791,680.94000008,Traffic signal service entrance,EACH,1.0
+Signal Plan,794,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,797,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,800,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,803,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,806,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,809,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,812,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,815,680.510601,"Pullbox, 26x18 in. rectangular or 24 in. circular, reinforced concrete",EACH,1.0
+Signal Plan,818,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,58.0
+Signal Plan,819,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,132.0
+Signal Plan,820,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,18.0
+Signal Plan,821,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,54.0
+Signal Plan,822,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
+Signal Plan,823,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,202.0
+Signal Plan,824,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,32.0
+Signal Plan,825,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
+Signal Plan,826,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,15.0
+Signal Plan,827,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
+Signal Plan,828,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,9.0
+Signal Plan,829,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,830,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,32.0
 Signal Plan,831,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
-Signal Plan,832,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,16.0
-Signal Plan,833,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,22.0
-Signal Plan,834,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,26.0
-Signal Plan,835,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,16.0
-Signal Plan,836,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
-Signal Plan,837,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
-Signal Plan,838,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,66.0
+Signal Plan,832,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,833,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,23.0
+Signal Plan,834,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,835,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,28.0
+Signal Plan,836,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,16.0
+Signal Plan,837,680.520708,"Traffic signal conduit, rigid plastic, class 1 or 2, 3 in.",LF,22.0
+Signal Plan,838,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,26.0
+Signal Plan,839,680.520706,"Traffic signal conduit, rigid plastic, class 1 or 2, 2 in.",LF,19.0
+Signal Plan,840,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
+Signal Plan,841,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,101.0
+Signal Plan,842,680.5301,"Trenchless installation method for conduit (road crossings, pullbox to pullbox)",LF,66.0

@@ -47,6 +47,8 @@ LAYERS = {
     "PR-CONDUIT-SIG": (5, "HIDDEN"),
     "PR-PULLBOX": (5, "CONTINUOUS"),
     "PR-LTG-POLE": (6, "CONTINUOUS"),
+    "PR-LTG-PULLBOX": (6, "CONTINUOUS"),
+    "PR-LTG-BORE": (6, "CONTINUOUS"),
     "PR-CONDUIT-LTG": (6, "HIDDEN"),
     "PR-SERVICE": (5, "CONTINUOUS"),
     "PR-CONDUIT-BORE": (5, "CONTINUOUS"),
@@ -71,11 +73,10 @@ def blocks(doc):
     b.add_circle((0, 0), 0.4)
     b = doc.blocks.new("SIG_HEAD_3")          # 3-section head plan symbol, faces +y
     b.add_lwpolyline([(-1, -0.6), (1, -0.6), (1, 0.6), (-1, 0.6)], close=True)
-    b.add_line((0, 0.6), (0, 1.6))
-    b = doc.blocks.new("SIG_HEAD_FYA")        # 4-section FYA head
+    b.add_line((0, 0.6), (0, 1.2))
+    b = doc.blocks.new("SIG_HEAD_FYA")        # 4-section FYA head; "FYA" is added as upright text where it is placed
     b.add_lwpolyline([(-1.3, -0.6), (1.3, -0.6), (1.3, 0.6), (-1.3, 0.6)], close=True)
-    b.add_line((0, 0.6), (0, 1.6))
-    b.add_text("FYA", height=0.8).set_placement((0, 0), align=ezdxf.enums.TextEntityAlignment.MIDDLE_CENTER)
+    b.add_line((0, 0.6), (0, 1.2))
     b = doc.blocks.new("PED_HEAD")            # countdown pedestrian head, faces +y
     b.add_lwpolyline([(-0.75, -0.75), (0.75, -0.75), (0.75, 0.75), (-0.75, 0.75)], close=True)
     b.add_line((0, 0.75), (0, 1.5))          # the "P" is added as upright text where the head is placed
@@ -176,6 +177,20 @@ def _text_box(e, ts):
     return (min(xs), min(ys), max(xs), max(ys))
 
 
+def _cross(a, b, c, d):
+    """True if segments ab and cd intersect (touching counts)."""
+    def orient(p, q, r):
+        v = (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        return 0 if abs(v) < 1e-9 else (1 if v > 0 else -1)
+
+    def on(p, q, r):
+        return min(p[0], r[0]) - 1e-9 <= q[0] <= max(p[0], r[0]) + 1e-9 and min(p[1], r[1]) - 1e-9 <= q[1] <= max(p[1], r[1]) + 1e-9
+    o1, o2, o3, o4 = orient(a, b, c), orient(a, b, d), orient(c, d, a), orient(c, d, b)
+    if o1 != o2 and o3 != o4:
+        return True
+    return (o1 == 0 and on(a, c, b)) or (o2 == 0 and on(a, d, b)) or (o3 == 0 and on(c, a, d)) or (o4 == 0 and on(c, b, d))
+
+
 def _hits(box, a, b):
     """True if segment ab touches the axis-aligned box (Liang-Barsky)."""
     x0, y0, x1, y1 = box
@@ -199,8 +214,10 @@ def _hits(box, a, b):
 class Placer:
     """Puts each label at the first spot around its anchor that touches no linework and no other label."""
 
-    def __init__(self, docs, ts=1.0, window=None):
-        self.ts, self.segs, self.boxes, self.window = ts, [], [], window
+    def __init__(self, docs, ts=1.0, window=None, stroke=0.0):
+        """stroke: extra clearance in model feet for the plotted width of the linework (the hit test uses centerlines).
+        keepout: boxes (such as pullbox outlines) that leader lines may not cross."""
+        self.ts, self.segs, self.boxes, self.window, self.stroke, self.keepout = ts, [], [], window, stroke, []
         for doc in docs:
             own = 1.0 if doc is docs[0] and len(docs) > 1 else ts
             for e in doc.modelspace():
@@ -220,17 +237,22 @@ class Placer:
         return not any(_hits(b, a, c) for a, c in self.segs)
 
     def place(self, m, s, anchor, h, r=2.0, dirs=("E", "W", "N", "S", "NE", "NW", "SE", "SW"), layer="PR-TEXT",
-              pad=0.35, steps=(0, 1.5, 3, 5, 8), leader=None):
-        """leader: symbol radius; when given, a leader line runs from the symbol edge to the label."""
+              pad=0.35, steps=(0, 1.5, 3, 5, 8), leader=None, stroke=None, leader_clear=False):
+        """leader: symbol radius; when given, a leader line runs from the symbol edge to the label
+        (drawn only when the label sits far enough away for the leader to read). leader_clear: segments
+        (such as conduit lines) the leader may not cross."""
+        st = self.stroke if stroke is None else stroke
         hh1 = h * self.ts
+        desc = 0.22 * hh1 if any(ch in s for ch in "(),;Q") else 0.0     # parentheses and commas hang below the line
         lines = s.split("\n")                       # multi-line labels: lines 1.6 x the text height apart
         hh = hh1 * (1 + 1.6 * (len(lines) - 1))
         w = CHAR_W * hh1 * max(len(t) for t in lines)
         ax, ay = anchor
         first = None
-        for dr in steps:
+        for clear, dr, dn in [(c, dr, dn) for c in ([leader_clear, False] if leader_clear else [False])
+                              for dr in steps for dn in dirs]:
             d = r + dr
-            for dn in dirs:
+            if True:
                 ex = (1 if "E" in dn else -1 if "W" in dn else 0) * (0.75 if len(dn) == 2 else 1.0)
                 ny = (1 if "N" in dn else -1 if "S" in dn else 0) * (0.75 if len(dn) == 2 else 1.0)
                 if ex > 0:
@@ -240,11 +262,14 @@ class Placer:
                 else:
                     x0, al = ax - w / 2, "MIDDLE_CENTER"
                 yc = ay + ny * d + (ny and math.copysign(hh / 2, ny))
-                box = (x0, yc - hh / 2, x0 + w, yc + hh / 2)
+                if ny > 0:                                 # above the anchor: lift the descenders clear of it
+                    yc += desc
+                box = (x0, yc - hh / 2 - desc, x0 + w, yc + hh / 2)
                 ins = (x0 if al == "MIDDLE_LEFT" else x0 + w if al == "MIDDLE_RIGHT" else x0 + w / 2, yc)
                 if first is None:
                     first = (box, ins, al)
-                if self.free(box, pad * self.ts) and (leader is None or self._leader_ok(anchor, box, leader)):
+                self.gap = 0.4 + 0.3 * hh1                 # leader stops short of the text, clear of the glyphs
+                if self.free(box, pad * self.ts + st) and (leader is None or self._leader_ok(anchor, box, leader, clear)):
                     self._emit(m, lines, ins, h, hh1, layer, al)
                     self.boxes.append(box)
                     if leader is not None:
@@ -256,22 +281,27 @@ class Placer:
         self.boxes.append(box)
         return box
 
-    @staticmethod
-    def _leader_pts(anchor, box, rs):
+    def _leader_pts(self, anchor, box, rs):
         ax, ay = anchor
         bx, by = min(max(ax, box[0]), box[2]), min(max(ay, box[1]), box[3])   # nearest point of the label box
         d = math.hypot(bx - ax, by - ay)
-        if d <= rs + 0.5:
+        g = getattr(self, "gap", 0.4)
+        if d <= rs + g + 1.2 * self.ts:                 # under about 0.06 in. printed: no leader
             return None
         ux, uy = (bx - ax) / d, (by - ay) / d
-        return (ax + ux * rs, ay + uy * rs), (bx - ux * 0.4, by - uy * 0.4)
+        return (ax + ux * rs, ay + uy * rs), (bx - ux * g, by - uy * g)
 
-    def _leader_ok(self, anchor, box, rs):
+    def _leader_ok(self, anchor, box, rs, clear=False):
         pts = self._leader_pts(anchor, box, rs)
         if pts is None:
             return True
         a, b = pts
-        return not any(_hits(o, a, b) for o in self.boxes)
+        g = 0.3 * self.ts                                   # leaders keep a little room off other labels
+        if any(_hits((o[0] - g, o[1] - g, o[2] + g, o[3] + g), a, b) for o in self.boxes):
+            return False
+        if any(_hits(o, a, b) for o in self.keepout):
+            return False
+        return not (clear and any(_cross(a, b, c, d) for c, d in clear))
 
     def _leader(self, m, anchor, box, rs, layer):
         pts = self._leader_pts(anchor, box, rs)
@@ -412,13 +442,17 @@ def baseline(m, pl, x0, x1, tick, every, h, k=1.0, skip=(), tag_at=150.0, lbl_li
         if x % every == 0 and abs(x) <= lim and not any(c0 <= x <= c1 for c0, c1 in cuts):
             v = 1000 + x
             pl.place(m, f"{v // 100}+{v % 100:02d}", (x, 0), h, r=r * k, dirs=("S", "N"), layer="PR-BASELINE",
-                     steps=(0, 0.3, 0.6, 1.2, 2.0), pad=pad)
+                     steps=(0, 0.3, 0.6, 1.2, 2.0), pad=pad, stroke=0.0)
     pl.place(m, "NY 990 BASELINE", (tag_at, 0), h, r=r * k, dirs=("N", "S"), layer="PR-BASELINE",
-             steps=(0, 0.3, 0.6, 1.2, 2.0), pad=pad)
+             steps=(0, 0.3, 0.6, 1.2, 2.0), pad=pad, stroke=0.0)
 
 
 # ------------------------------------------------------------------ removals
 WIN20 = (-306.0, -168.0, 306.0, 168.0)    # 1" = 20' sheet window, model feet, less a margin
+
+
+EX_WOOD_POLES = [(-44, 59), (52, 52), (43, -59), (-48, -54)]   # NW, NE, SE, SW span-wire poles 1 to 4
+EX_CABINET_XY = (58, 54)
 
 
 def removals(base):
@@ -426,15 +460,22 @@ def removals(base):
     m = doc.modelspace()
     names20(m)
     K = SIG_K
-    wp = [(-40, 48), (40, 48), (40, -48), (-40, -48)]
+    # existing span-wire poles and cabinet (fictional survey), at least 6 ft clear of every new pullbox, bore pit,
+    # foundation and trench, so the new work can be built while the old signal runs (general note 3)
+    wp = EX_WOOD_POLES
     for xy in wp:
         blk(m, "WOOD_POLE", xy, "RM-SIGNAL", K)
-    m.add_line(wp[0], wp[2], dxfattribs={"layer": "RM-SIGNAL"})   # span wire y = -1.2 x
-    m.add_line(wp[1], wp[3], dxfattribs={"layer": "RM-SIGNAL"})   # span wire y = +1.2 x
+    m.add_line(wp[0], wp[2], dxfattribs={"layer": "RM-SIGNAL"})   # span wire NW to SE
+    m.add_line(wp[1], wp[3], dxfattribs={"layer": "RM-SIGNAL"})   # span wire NE to SW
+
+    def on_span(a, b, x):
+        return (x, a[1] + (b[1] - a[1]) * (x - a[0]) / (b[0] - a[0]))
     # one head per approach, on the span wires, facing its approach
-    for xy, rot in (((10, -12), 90), ((-10, 12), 270), ((10, 12), 180), ((-10, -12), 0)):
+    heads = ((on_span(wp[0], wp[2], 10), 90), (on_span(wp[0], wp[2], -10), 270),
+             (on_span(wp[1], wp[3], 10), 180), (on_span(wp[1], wp[3], -10), 0))
+    for xy, rot in heads:
         blk(m, "SIG_HEAD_3", xy, "RM-SIGNAL", K, rot)
-    blk(m, "CABINET", (44, 56), "RM-SIGNAL")
+    blk(m, "CABINET", EX_CABINET_XY, "RM-SIGNAL")
     # loops: 6 x 30 ft in each approach lane behind the stop bar, abandoned in place
     LP = {"layer": "AB-LOOP"}
     stop_x, stop_y = D.STOP_SR, D.STOP_CR
@@ -446,16 +487,17 @@ def removals(base):
         for x in lanes:
             y0 = sy * (stop_y + 2)
             m.add_lwpolyline([(x - 3, y0), (x + 3, y0), (x + 3, y0 + sy * 30), (x - 3, y0 + sy * 30)], close=True, dxfattribs=LP)
-    pl = Placer([base, doc], window=WIN20)
+    pl = Placer([base, doc], window=WIN20, stroke=0.3)
     for i, xy in enumerate(wp, 1):
-        pl.place(m, f"EX. WOOD POLE {i}", xy, 2.0, r=2.4, layer="RM-SIGNAL")
-    pl.place(m, "EX. CABINET", (44, 56), 2.0, r=3.4, layer="RM-SIGNAL")
+        pl.place(m, f"EX. WOOD POLE {i}", xy, 2.0, r=3.0, layer="RM-SIGNAL")
+    pl.place(m, "EX. CABINET", EX_CABINET_XY, 2.0, r=3.4, layer="RM-SIGNAL")
     pl.place(m, "EX. UTILITY POLE TO REMAIN", D.UTIL_POLE_XY, 2.0, r=2.2, dirs=("E", "NE", "SE"), layer="EX-UTIL")
-    pl.place(m, "EX. SIGNAL HEAD (TYP.)", (10, 12), 2.0, r=3.0, dirs=("E", "NE", "SE"), layer="RM-SIGNAL")
-    pl.place(m, "EX. SPAN AND TETHER WIRE (TYP.)", (25, 30), 2.0, r=1.2, dirs=("SE", "E", "NW", "W"), layer="RM-SIGNAL")
+    pl.place(m, "EX. SIGNAL HEAD (TYP.)", heads[2][0], 2.0, r=3.0, dirs=("E", "NE", "SE"), layer="RM-SIGNAL")
+    pl.place(m, "EX. SPAN AND TETHER WIRE (TYP.)", on_span(wp[1], wp[3], 30), 2.0, r=1.2, dirs=("SE", "E", "NW", "W"),
+             layer="RM-SIGNAL")
     pl.place(m, "EX. LOOP, ABANDON IN PLACE (TYP.)", (-stop_x - 32, -24), 2.0, r=1.5, dirs=("W", "SW", "NW"), layer="EX-TEXT")
     text(m, "REMOVE SPAN-WIRE SIGNAL: 4 WOOD POLES, SPAN AND TETHER WIRES,", 84, 104, 2.5, "RM-SIGNAL")
-    text(m, "4 HEADS, CABINET AND LOOP LEAD-INS (680.79000001)", 84, 99.5, 2.5, "RM-SIGNAL")
+    text(m, "4 HEADS, CABINET, SERVICE AND LOOP LEAD-INS (680.79000001)", 84, 99.5, 2.5, "RM-SIGNAL")
     text(m, "EX. LOOPS (GRAY, DASHED): ABANDON IN PLACE. REMOVE THE LEAD-IN", -250, -52, 2.5, "RM-SIGNAL")
     text(m, "CABLES TO THE EX. CABINET; ABANDON THE EX. LEAD-IN CONDUIT.", -250, -56.5, 2.5, "RM-SIGNAL")
     doc.saveas(OUT / "removals.dxf")
@@ -487,6 +529,8 @@ def signal(base):
         blk(m, "SIG_HEAD_3", (x, y3), H, K, 180); heads.append((n, (x, y3), "N"))
     for x, n in zip(D.CR_HEAD_X, ("9", "10")):
         blk(m, "SIG_HEAD_3", (-x, y4), H, K, 0); heads.append((n, (-x, y4), "S"))
+    for hx in (x1, x2):                                   # "FYA" reads bottom to top in both heads
+        text(m, "FYA", hx, 0, 0.8 * K, H, rot=90, align="MIDDLE_CENTER")
     # radar sensors: stop-bar S1 to S4 (680.05050004) and advance A1, A2 (680.05060004), clear of the heads
     SB = D.STOPBAR_SENSOR_ARM_FT
     sensors = [("S1", (x1, y1 + SB["P1"]), 90, "PR-SIG-SENSOR", "E"), ("S2", (x2, y2 - SB["P2"]), 270, "PR-SIG-SENSOR", "W"),
@@ -505,8 +549,8 @@ def signal(base):
             nc, nx = (math.copysign(1, x), 0.0), (0.0, math.copysign(1, y))
         blk(m, "PED_POST", (x, y), PD, K)
         face = math.degrees(math.atan2(-nc[1], -nc[0])) - 90.0     # across the crosswalk
-        blk(m, "PED_HEAD", (x + 3.4 * nc[0], y + 3.4 * nc[1]), PD, K, face)
-        text(m, "P", x + 3.4 * nc[0], y + 3.4 * nc[1], 0.8 * K, PD, align="MIDDLE_CENTER")   # upright at any face
+        blk(m, "PED_HEAD", (x + 3.0 * nc[0], y + 3.0 * nc[1]), PD, K, face)        # inside the 8 ft walk
+        text(m, "P", x + 3.0 * nc[0], y + 3.0 * nc[1], 0.8 * K, PD, align="MIDDLE_CENTER")   # upright at any face
         blk(m, "APS", (x + 2.8 * nx[0], y + 2.8 * nx[1]), PD, K)
         ped_lbl.append((ps.split()[0], (x + 1.6 * nx[0] + 1.6 * nc[0], y + 1.6 * nx[1] + 1.6 * nc[1])))
     # radar detection zones by lane group: NY 990 left-turn lanes (D1, D3) 0-60 ft, all other lanes 0-80 ft
@@ -534,19 +578,32 @@ def signal(base):
     for n, p in D.PULLBOXES.items():
         blk(m, "PULLBOX", p, "PR-PULLBOX", K)
     C = {"layer": "PR-CONDUIT-SIG"}
+    PBH = (1.1 * K, 0.75 * K)                                    # pullbox half width and half depth
+
+    def pb_edge(c, toward):
+        """Where the conduit from pullbox center c toward `toward` crosses the pullbox outline."""
+        dx_, dy_ = toward[0] - c[0], toward[1] - c[1]
+        L_ = math.hypot(dx_, dy_)
+        ux_, uy_ = dx_ / L_, dy_ / L_
+        t_ = min(PBH[0] / abs(ux_) if abs(ux_) > 1e-9 else 1e9, PBH[1] / abs(uy_) if abs(uy_) > 1e-9 else 1e9)
+        return (c[0] + ux_ * t_, c[1] + uy_ * t_)
+
+    def conduit(a_xy, b_xy, a_pb=False, b_pb=False):            # conduits stop at the pullbox outlines
+        m.add_line(pb_edge(a_xy, b_xy) if a_pb else a_xy, pb_edge(b_xy, a_xy) if b_pb else b_xy, dxfattribs=C)
+
     for a_, b_, n in D.SIG_EDGES:
-        m.add_line(D.NODES[a_], D.NODES[b_], dxfattribs=C)
+        conduit(D.NODES[a_], D.NODES[b_], a_ in D.PULLBOXES, b_ in D.PULLBOXES)
     for p, pb in D.POLE_PB.items():
-        m.add_line(D.NODES[pb], P[p], dxfattribs=C)
+        conduit(D.NODES[pb], P[p], True)
     for ps, pb in D.PEDESTAL_PB.items():
-        m.add_line(D.NODES[pb], D.PEDESTALS[ps], dxfattribs=C)
+        conduit(D.NODES[pb], D.PEDESTALS[ps], True)
     cx, cy = D.CABINET_XY
-    m.add_line((cx, cy - 1.5), D.NODES["PB-C"], dxfattribs=C)    # cabinet to PB-C, (2) 3 in.
+    conduit((cx, cy - 1.5), D.NODES["PB-C"], False, True)       # cabinet to PB-C, (2) 3 in.
     m.add_line((cx + 1.5, cy + 1.5), D.SPARE_END, dxfattribs=C)  # spare 2 in. for communications, to the ROW line
     m.add_line((D.SERVICE_XY[0] - 1.5, D.SERVICE_XY[1]), (cx + 2.5, cy), dxfattribs=C)   # service pedestal to cabinet, 2 in.
     for a_, b_ in D.CROSSINGS:                                   # road crossings by trenchless method
         if a_ in D.PULLBOXES and b_ in D.PULLBOXES:
-            bore(m, D.NODES[a_], D.NODES[b_], box=(1.1 * K, 0.75 * K))
+            bore(m, D.NODES[a_], D.NODES[b_], half=1.0, box=PBH)       # 2 ft band, clear of the CR 47 arm heads
     ux, uy = D.UTIL_POLE_XY
     m.add_line((ux - 1.5, uy), (D.SERVICE_XY[0] + 1.5, D.SERVICE_XY[1]), dxfattribs={"layer": "EX-UTIL"})
     # labels: fixed ones first, then the placer for the rest
@@ -555,22 +612,24 @@ def signal(base):
     text(m, '(2) 3 IN. RPC, TRENCHLESS', ex - 3.6, 2.5, 1.8, rot=90)
     text(m, '(2) 3 IN. RPC, TRENCHLESS', -ex + 3.6, 2.5, 1.8, rot=90)
     text(m, '(2) 3 IN. RPC, TRENCHLESS', -16, ny - 3.6, 1.8)
-    pl = Placer([base, doc], window=WIN20)
+    pl = Placer([base, doc], window=WIN20, stroke=0.3)
+    pl.keepout = [(x - PBH[0], y - PBH[1], x + PBH[0], y + PBH[1]) for x, y in D.PULLBOXES.values()]
+    feeds = [sg for e in m if e.dxf.layer == "PR-CONDUIT-SIG" for sg in _segs(doc, e)]   # pole tag leaders stay off these
     # the baseline breaks at the FYA heads 1 and 4 (on y = 0), including their mounting stubs
     baseline(m, pl, -306, 306, 50, 100, 1.8, skip=((x2 - 1.8, x2 + 3.6), (x1 - 3.6, x1 + 1.8)))
     for n, xy, d in heads:
         d = {"1": "N", "4": "S"}.get(n, d)       # heads 1 and 4 are on the baseline; their arm comes from the other side
-        pl.place(m, n, xy, 2.0, r=1.6 if d in "EW" else 3.0, dirs=(d,), steps=(0, 0.8, 1.6, 2.6, 4))
+        pl.place(m, n, xy, 2.0, r=1.6 if d in "EW" else (3.6 if n in ("1", "4") else 3.0), dirs=(d,), steps=(0, 0.8, 1.6, 2.6, 4))
     for tag, xy, rot, lay, d in sensors:
         pl.place(m, tag, xy, 1.8, r=1.6, dirs=(d,), layer=lay if lay == "PR-SIG-DETECT" else "PR-SIG-DETECT",
                  steps=(0, 0.8, 1.6, 2.6, 4))
-    for n, xy in P.items():
-        pl.place(m, n, xy, 2.5, r=3.4)
+    for n, xy in P.items():                               # a leader when the tag sits away from its pole
+        pl.place(m, n, xy, 2.5, r=3.4, leader=1.0 * K + 0.4, leader_clear=feeds, steps=(0, 1.5, 3, 5, 8, 11))
     for tag, xy in ped_lbl:
-        pl.place(m, tag, xy, 1.8, r=2.8)
+        pl.place(m, tag, xy, 1.8, r=3.4)
     for n, p in D.PULLBOXES.items():
         pl.place(m, n, p, 1.8, r=3.2, dirs=("E", "W", "N", "S", "NE", "NW", "SE", "SW") if n != "PB-3" else ("E", "NE", "N"))
-    pl.place(m, "CONTROLLER CABINET\nON CONCRETE BASE", D.CABINET_XY, 2.0, r=3.2, dirs=("NW", "N", "W", "SW"))
+    pl.place(m, "CONTROLLER\nCABINET ON\nCONCRETE BASE", D.CABINET_XY, 2.0, r=3.2, dirs=("NW", "N", "W", "SW"))
     pl.place(m, "120/240 V, 60 A SERVICE, METER PEDESTAL", D.SERVICE_XY, 2.0, r=2.2, dirs=("SE", "S", "E"))
     pl.place(m, "EX. UTILITY POLE; SERVICE LATERAL BY UTILITY", D.UTIL_POLE_XY, 2.0, r=2.2, dirs=("E", "NE", "SE"))
     pl.place(m, 'SPARE 2 IN. RPC (COMM.),\nCAPPED AT THE ROW LINE', D.SPARE_END, 1.8, r=2.0, dirs=("NE", "E", "N", "NW"))
@@ -593,9 +652,16 @@ def bore(m, a, b, off=(0.0, 0.0), half=1.5, box=(0.0, 0.0), layer="PR-CONDUIT-BO
 
 
 def ltg_offset(a, b):
-    """Lighting conduit is drawn 1.5 ft beside its trench line, on the side away from the road."""
+    """Lighting conduit is drawn 1.5 ft beside its trench line, on the side away from the road. Mainly north-south
+    runs shift sideways only and mainly east-west runs up or down only, so each still runs box to box."""
     mx, my = (a[0] + b[0]) / 2, (a[1] + b[1]) / 2
-    return (math.copysign(1.5, mx) if abs(mx) > 1 else 1.5, math.copysign(1.5, my) if abs(my) > 1 else 1.5)
+    ox, oy = (math.copysign(1.5, mx) if abs(mx) > 1 else 1.5, math.copysign(1.5, my) if abs(my) > 1 else 1.5)
+    dx, dy = abs(b[0] - a[0]), abs(b[1] - a[1])
+    if dy > 2 * dx:
+        return (ox, 0.0)
+    if dx > 2 * dy:
+        return (0.0, oy)
+    return (ox, oy)
 
 
 WIN40 = (-600.0, -330.0, 600.0, 330.0)
@@ -622,7 +688,7 @@ def lighting(base):
     blk(m, "SERVICE", (sx, sy), "PR-REF-SIG", 2.0)          # meter pedestal, the legend symbol in gray
     for a_, b_ in D.CROSSINGS:                              # signal bores, which also carry the lighting conduit
         if a_ in D.PULLBOXES and b_ in D.PULLBOXES:
-            bore(m, D.NODES[a_], D.NODES[b_], box=(2.2, 1.5), layer="PR-REF-SIG")
+            bore(m, D.NODES[a_], D.NODES[b_], half=1.0, box=(2.2, 1.5), layer="PR-REF-SIG")
     # light standards: L1 to L4 on the corner returns, arm toward the intersection center;
     # L5 to L8 along NY 990, arm square to the road
     lum_lbl = []
@@ -652,43 +718,52 @@ def lighting(base):
                 t = min(2.0 / abs(ux), 2.0 / abs(uy))
                 m.add_line((pa[0] + ux * t, pa[1] + uy * t), pb, dxfattribs=C)
                 continue
-            o = ltg_offset(pa, pb)
-            m.add_line((pa[0] + o[0], pa[1] + o[1]), (pb[0] + o[0], pb[1] + o[1]), dxfattribs=C)
+            # road crossings: the conduit runs down the middle of its bore (the gray signal bores carry it too)
+            o = (0.0, 0.0) if D.is_crossing(a_, b_) else ltg_offset(pa, pb)
+            start = pa if a_ == "PB-C" else (pa[0] + o[0], pa[1] + o[1])     # PB-C runs leave from the box center
+            m.add_line(start, (pb[0] + o[0], pb[1] + o[1]), dxfattribs=C)
             if D.is_crossing(a_, b_) and a_ in D.LTG_PULLBOXES and b_ in D.LTG_PULLBOXES:
-                bore(m, pa, pb, o, box=(1.1 * K, 0.75 * K))
+                bore(m, pa, pb, o, box=(1.1 * K, 0.75 * K), layer="PR-LTG-BORE")
                 bores.append((pa[0] + o[0], 0.0))
     for n, p in D.LTG_PULLBOXES.items():
-        blk(m, "PULLBOX", p, "PR-PULLBOX", K)
+        blk(m, "PULLBOX", p, "PR-LTG-PULLBOX", K)
     for n, xy in D.LIGHT_POLE_XY.items():
         node = next(l.node for l in D.LUMINAIRES if l.name.startswith(n))
         m.add_line(D.NODES[node], xy, dxfattribs=C)
-    for bx_, _ in bores:
-        text(m, '2 IN. RPC, TRENCHLESS', bx_ + 4.2, 3.0, 1.8, rot=90)
-    pl = Placer([base, doc], ts=1.8, window=WIN40)
+    pl = Placer([base, doc], ts=1.8, window=WIN40, stroke=0.5)
+    LBH = (1.1 * K, 0.75 * K)
+    pl.keepout = ([(x - 2.2, y - 1.5, x + 2.2, y + 1.5) for x, y in D.PULLBOXES.values()] +
+                  [(x - LBH[0], y - LBH[1], x + LBH[0], y + LBH[1]) for x, y in D.LTG_PULLBOXES.values()])
     # 1" = 40': only 6 ft (0.15 in.) between the baseline and the lane lines, so short ticks and a tight pad
-    baseline(m, pl, -XMAX, XMAX, 50, 100, 1.8, k=1.8, tag_at=300.0, lbl_lim=500, r=1.0, tk=0.8, pad=0.15)
+    baseline(m, pl, -XMAX, XMAX, 50, 100, 1.8, k=1.8, tag_at=325.0, lbl_lim=500, r=1.0, tk=0.8, pad=0.15)
     # gray signal pullbox tags first, close to their boxes (the lighting location table is "fed from" them);
     # the gray poles are not tagged here (sheet 05)
     for n, (x, y) in D.PULLBOXES.items():
-        pl.place(m, n, (x, y), 1.6, r=2.8, layer="PR-REF-SIG", pad=0.15, steps=(0, 1, 2, 3.5, 5),
-                 dirs=("E", "W", "N", "S", "NE", "NW", "SE", "SW"))
+        pl.place(m, n, (x, y), 1.8, r=2.8, layer="PR-REF-SIG", pad=0.45, steps=(0, 1, 2, 3.5, 5, 8, 12),
+                 dirs=("E", "W", "N", "S", "NE", "NW", "SE", "SW"), leader=2.7)
     away = {"NE": ("NE", "N", "E"), "SE": ("SE", "S", "E"), "NW": ("NW", "N", "W"), "SW": ("SW", "S", "W")}
     for (s_, xy), l in zip(lum_lbl, D.LUMINAIRES):
         corner = l.name.split()[1] if abs(l.x) < 100 else None
         if corner:     # crowded corner returns: label out past the sidewalk, with a leader to the light standard
-            pl.place(m, s_, xy, 2.0, r=10.0, dirs=away[corner], steps=(0, 3, 6, 10, 14, 19, 25), leader=0.9 * K + 0.6)
-        else:
-            pl.place(m, s_, xy, 2.0, r=3.6, dirs=("N", "S", "E", "W", "NE", "NW", "SE", "SW"))
+            pl.place(m, s_, xy, 2.0, r=10.0, dirs=away[corner], steps=(0, 3, 6, 10, 14, 19, 25), leader=0.9 * K + 0.6,
+                     pad=0.2)
+        else:          # beside the pole in the sidewalk band, clear of the lighting pullbox behind it
+            pl.place(m, s_, (xy[0], math.copysign(D.SR_HALF + D.SIDEWALK_W / 2, xy[1])), 2.0, r=4.6,
+                     dirs=("E", "W", "N", "S", "NE", "NW", "SE", "SW"))
     for n, p in D.LTG_PULLBOXES.items():
         pl.place(m, n, p, 1.8, r=4.5)
-    pl.place(m, "SIGNAL CABINET", D.CABINET_XY, 1.6, r=3.0, layer="PR-REF-SIG", dirs=("W", "NW", "N"))
+    for bx_, _ in bores:     # horizontal, behind the curb on the outer side of each crossing, leader to the bore
+        pl.place(m, '2 IN. RPC, TRENCHLESS', (bx_, D.SR_HALF + D.SIDEWALK_W / 2 + 0.2), 1.5, r=2.5, leader=0.6,
+                 dirs=("E", "NE") if bx_ > 0 else ("W", "NW"), steps=(0, 1, 2, 4, 7, 10))
+    pl.place(m, "EX. UTILITY POLE", D.UTIL_POLE_XY, 1.8, r=2.2, dirs=("E", "NE", "N", "SE"), layer="EX-UTIL")
+    pl.place(m, "SIGNAL\nCABINET", D.CABINET_XY, 1.8, r=3.0, layer="PR-REF-SIG", dirs=("N", "W", "NW"))
     svc = pl.place(m, "SERVICE PEDESTAL: METER, 60 A MAIN, CKT A AND B BREAKERS, CONTACTOR, PHOTOCELL",
                    (sx, sy), 1.8, r=7.0, dirs=("E", "NE", "SE"))
     ld = ((sx + 2.0, sy), (svc[0] - 0.6, (svc[1] + svc[3]) / 2))
     m.add_line(*ld, dxfattribs={"layer": "PR-TEXT"})   # leader to the pedestal
     pl.segs.append(ld)
     pl.place(m, 'TO PB-C: CKT A + B, 4#8 + #6 G IN 2 IN. RPC', ((sx + D.NODES["PB-C"][0]) / 2, (sy + D.NODES["PB-C"][1]) / 2),
-             1.8, r=2.4, dirs=("SE", "E", "S"))
+             1.8, r=2.4, dirs=("SE", "E", "S"), steps=(0, 1.5, 3, 5, 8, 12, 16))
     pl.place(m, 'CIRCUIT A: 2#8 + #6 G IN 2 IN. RPC', (-310, 51.5), 2.2, r=2.0, dirs=("N", "S"))
     pl.place(m, 'CIRCUIT B: 2#8 + #6 G IN 2 IN. RPC', (310, -51.5), 2.2, r=2.0, dirs=("S", "N"))
     doc.saveas(OUT / "lighting.dxf")
