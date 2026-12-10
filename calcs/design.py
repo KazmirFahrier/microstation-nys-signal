@@ -573,7 +573,7 @@ def signal_ground_wire():
     which carries its own #8 equipment ground. Bonded to the ground rod and grounding lug at each pole and pedestal
     and to the cabinet ground bus; the four road crossings close it into one loop around the intersection, which
     ties every rod together (680-3.12). It is the equipment grounding conductor for the signal cables (NEC
-    250.118(A)(1), 250.119 Exception No. 3). 5 ft at each end of each wire for bonding; rounded up to 10 ft."""
+    250.118(A)(1), 250.119(A) Exception No. 3). 5 ft at each end of each wire for bonding; rounded up to 10 ft."""
     runs = [(f, n) for name, (f, n, size) in SIGNAL_CONDUIT.items() if not name.startswith(("Spare", "Service"))]
     ft = sum(f * n for f, n in runs) + 2 * GW_END_FT * sum(n for _, n in runs)
     return int(math.ceil(ft / 10) * 10)
@@ -824,7 +824,7 @@ def main():
              "the CR 47 south leg carries only the ground wire); the cabinet ground bus bonds to the service "
              "electrodes through the cabinet feeder's equipment grounding conductor. The ground wire is also the "
              "equipment grounding conductor of the signal cables in each conduit (NEC 250.118(A)(1) and 300.3(B); "
-             "250.119 Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to "
+             "250.119(A) Exception No. 3 lets the green signal conductors carry the green indications). Light standards: a 5/8 in. x 10 ft copper-clad rod at each foundation, bonded to "
              "the pole base with #6 bare stranded copper (670-3.05), included in the "
              "foundation item 670.0108 (670-5.02); the #6 Cu equipment grounding conductor of the lighting circuits "
              "(670.7501) also bonds each standard.\n")
@@ -836,7 +836,7 @@ def main():
     L.append(f"\nWorst branch drop **{worst:.2f}%** (limit 3%); service-to-panel feeder {feeder_vd:.2f}%; "
              f"overall {worst + feeder_vd:.2f}% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, "
              "not for voltage drop.\n")
-    L.append("## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% maximum)\n")
+    L.append("## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% for three or more conductors, 31% for two)\n")
     L.append("| Run | Conduits | Size | Cables | Cable area (sq in.) | All cables in one conduit, with a #6 | "
              "Cables split over the conduits, a #6 in each |")
     L.append("|---|---|---|---|---|---|---|")
@@ -850,7 +850,11 @@ def main():
              f"{CONDUIT_AREA['2in']} sq in. (Chapter 9, Table 4, PVC Schedule 40 and HDPE). All {fill[0][3]} cables "
              f"leave the cabinet through the two cabinet to PB-C conduits: in one conduit they would fill "
              f"{fill[0][5]:.1f}%, so they are split between both ({fill[0][6]:.1f}% each). Every other run is at or "
-             f"below {fill[1][5]:.1f}% even with all its cables in one conduit; the six fullest runs are listed.\n")
+             f"below {fill[1][5]:.1f}% even with all its cables in one conduit; the six fullest runs are listed. Each listed "
+             f"run holds three or more conductors (a multiconductor cable counts as one, Chapter 9 Note 9, and the #6 "
+             f"counts, Note 3), so 40% applies. The pedestal conduits and PB-1 to PB-8 hold one 7/C cable and the #6, "
+             f"two conductors, so 31% applies: they fill {max(r[5] for r in fill if r[3] == 1):.1f}% or less. The "
+             f"PB-4 to PB-8 crossing holds only the #6.\n")
     L.append("## 7. Quantities\n")
     L.append("See `quantities.csv`; priced in `estimate.md`.\n")
     (OUT / "calculations.md").write_text("\n".join(L))
