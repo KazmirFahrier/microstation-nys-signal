@@ -2,10 +2,11 @@
 written by item_report.py inside MicroStation) with the calculated pay quantities
 (calcs/out/quantities.csv). Writes calcs/out/item_type_check.md.
 
-MODEL_ITEMS lists every pay item that must be measured on the models, with the model that carries it. The
+MODEL_ITEMS lists every pay item that must be carried on the models, with the model that carries it. The
 check fails (exit status 1) when any of them has no tagged elements, is tagged in the wrong model, or differs
 from the calculated quantity, and when the models carry a pay item that is not on this list or not in the
-estimate. So a drawing revision that drops or retags elements cannot pass silently."""
+estimate. So a drawing revision that drops or retags elements cannot pass silently. The tagged quantities
+are calculated in calcs/design.py: the check proves the models and the estimate agree, not the lengths."""
 import csv, collections, pathlib, sys
 
 root = pathlib.Path(__file__).resolve().parent.parent
@@ -61,7 +62,7 @@ L = ["# Item Type quantity check", "",
      "Pay quantities read from the Item Types on the elements of the MicroStation design models",
      f"({', '.join(f.stem.replace('items_', '').replace('_', ' ') for f in files)}), compared with the",
      "calculated quantities in `calcs/out/quantities.csv` that the estimate prices. The "
-     f"{len(MODEL_ITEMS)} items measured on the models are listed in `mstn/compare_items.py`; a missing, "
+     f"{len(MODEL_ITEMS)} items carried on the models are listed in `mstn/compare_items.py`; a missing, "
      "misplaced or extra tag fails the check.", "",
      "| Item | Description | Unit | Model | Tagged elements | Model quantity | Calculated | Check |",
      "|---|---|---|---|---:|---:|---:|---|"]
@@ -82,7 +83,7 @@ for item, r in calc.items():
                  f"{q:g} | {'matches' if good else 'DIFFERS' if count[item] else 'MISSING'} |")
     else:
         L.append(f"| {item} | {r['description']} | {r['unit']} | | 0 | | {q:g} | from schedules and calcs |")
-L += ["", f"{ok} of {len(MODEL_ITEMS)} model-measured pay items match; {bad} differ or are missing; "
+L += ["", f"{ok} of {len(MODEL_ITEMS)} pay items carried on the models match; {bad} differ or are missing; "
       f"{sum(1 for i in calc if i not in MODEL_ITEMS)} come from the schedules and calculations "
       "(cable, signal modules, foundations, conductors) rather than from single plan elements.", "",
       "Conduit lines carry the run length times the number of conduits in the trench, plus the riser",

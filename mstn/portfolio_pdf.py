@@ -28,7 +28,7 @@ b { color: #0f172a; }
 total = next(int(r["amount"]) for r in csv.DictReader(open(root / "calcs/out/estimate_totals.csv")) if r["line"] == "Total")
 qty = list(csv.DictReader(open(root / "calcs/out/quantities.csv")))
 check = (root / "calcs/out/item_type_check.md").read_text()
-m = re.search(r"(\d+) of (\d+) model-measured pay items match; (\d+) differ", check)
+m = re.search(r"(\d+) of (\d+) pay items carried on the models match; (\d+) differ", check)
 match, n_model, differ = (int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else (0, 0, -1)
 if not m or differ or match != n_model:
     sys.exit("calcs/out/item_type_check.md does not show every model item matching: run compare_items.py first")
@@ -38,6 +38,7 @@ worst_fill = max(r[6] if r[6] is not None else r[5] for r in D.conduit_fill())
 tagged = sum(1 for f in (root / "mstn/out").glob("items_*.csv") for _ in csv.DictReader(open(f)))
 img = root / "docs" / "img"
 vd = re.search(r"Worst branch drop \*\*([\d.]+)%\*\*.*?overall ([\d.]+)%", (root / "calcs/out/calculations.md").read_text())
+cab_vd = f"{sum(D.cabinet_vd(D.service()[4])):.2f}"
 
 
 def place(pg, x0, y0, w, h, name):
@@ -117,10 +118,10 @@ illuminance, service load, voltage drop, conduit fill and quantities.</li>
 </ul>
 <h2>Standards</h2>
 <p>NYSDOT Standard Specifications (2025) sections 619, 670 and 680 with their pay items and standard
-sheets; MUTCD 11th Edition with the New York State Supplement; ANSI/IES RP-8-22; NEC 2023.</p>
+sheets; MUTCD 11th Edition with the New York State Supplement (2010); ANSI/IES RP-8-22; NEC 2023.</p>
 <h2>Checks</h2>
 <ul>
-<li><b>Quantities off the model:</b> {n_model} pay items are measured from Item Types on {tagged}
+<li><b>Quantities on the model:</b> {n_model} pay items are carried as Item Types on {tagged}
 MicroStation elements, and all {match} match the calculated quantities. The check fails on any
 missing, misplaced or extra tag.</li>
 <li><b>Estimate:</b> all {len(qty)} items checked against the NYSDOT Pay Item Catalog and priced from
@@ -130,7 +131,7 @@ contingency.</li>
 average and avg/min {ill['avg_min']:.2f} on a 5 ft grid ({chk['avg_min']:.2f} on a 1 ft grid), against the
 RP-8-22 intersection criteria of {D.RP8_TARGET_FC:.2f} fc and 3.0.</li>
 <li><b>Electrical:</b> voltage drop {vd.group(1)}% on the worst lighting branch, {vd.group(2)}% with the feeder
-(limits 3% and 5%); the fullest signal conduit at {worst_fill:.1f}% fill (NEC
+(limits 3% and 5%), {cab_vd}% at the signal cabinet; the fullest signal conduit at {worst_fill:.1f}% fill (NEC
 Chapter 9 limit 40%); #6 bare ground wire in every signal conduit, closed into a loop around the
 intersection (NYSDOT 680-3.12).</li>
 </ul>

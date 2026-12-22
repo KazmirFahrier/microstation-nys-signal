@@ -63,7 +63,7 @@ FAR_SIDE = {"EB/WB": SR_PX + STOP_SR, "NB/SB": CR_PY + STOP_CR}  # stop bar to h
 # crosswalk and the APS push button for that crossing. MUTCD 11th Ed. 4I.05 P04: on the side of the curb ramp
 # away from the intersection, within 5 ft of the outer crosswalk line and no farther out than the stop line
 # (the stop bars are 4 ft beyond the crosswalks), 1.5 to 6 ft from the curb face, outside the ramp flares,
-# leaving a 4 ft clear route. The two APS on each corner end up 45 to 50 ft apart (percussive walk tone).
+# leaving a 4 ft clear route. The two APS on each corner end up 51.6 ft apart (percussive walk tone).
 PED_SETBACK = 3.0   # pedestal center behind the curb face
 PED_BEYOND = 2.5    # pedestal center beyond the outer crosswalk line
 _XE, _YE = XW_SR[1] + PED_BEYOND, SR_HALF + PED_SETBACK      # crosswalks across NY 990
@@ -207,6 +207,22 @@ DETECTORS = [
     ("D10", "WB through lanes, advance", f"{ADV_ZONE[0]}-{ADV_ZONE[1]}", "-", "ø6 (dilemma zone)", 0, "A2 (P2 arm)"),
 ]
 
+
+def detector_reach():
+    """Distance from the far-side sensors to the far edge of the zones they cover, ft."""
+    return {"NY 990 left-turn lanes": FAR_SIDE["EB/WB"] + LT_ZONE_FT,
+            "NY 990 through lanes": FAR_SIDE["EB/WB"] + STOPBAR_ZONE_FT,
+            "CR 47": FAR_SIDE["NB/SB"] + STOPBAR_ZONE_FT,
+            "NY 990 advance zones": FAR_SIDE["EB/WB"] + ADV_ZONE[1]}
+
+
+def headway(zone_ft, mph=45):
+    """Longest gap between vehicles that still holds the green (ø2, ø6): zone plus vehicle length at speed,
+    plus the passage time."""
+    passage = next(r[3] for r in vehicle_timing() if r[0] == "ø2")
+    return (zone_ft + VEH_LEN) / (1.467 * mph) + passage
+
+
 # ---------------------------------------------------------------- lighting
 @dataclass
 class Luminaire:
@@ -246,7 +262,7 @@ def _corner_light(sx, sy):
 # L1 to L4 on the corner returns, arm radial to the return (45 deg, toward the intersection); L5 to L8
 # staggered along NY 990, arm square to the road. The arm direction was set by the point-by-point check
 # (calcs/photometry.py): aimed at the intersection center instead, the corner lights throw less onto the
-# CR 47 crosswalks and Eavg/Emin rises from 2.6 to 2.8 (limit 3.0; 3.2 with the first, brighter luminaires).
+# CR 47 crosswalks and Eavg/Emin rises from 2.48 to 2.66 (limit 3.0; 2.88 with the first, brighter luminaires).
 LIGHT_POLE_XY = {"L1": _corner_light(1, 1), "L2": _corner_light(1, -1), "L3": _corner_light(-1, 1),
                  "L4": _corner_light(-1, -1),
                  "L5": (-200.0, 42.0), "L6": (-420.0, -42.0), "L7": (200.0, -42.0), "L8": (420.0, 42.0)}
@@ -353,6 +369,16 @@ def lighting_vd():
     return out, rows
 
 
+def cabinet_vd(leg_a):
+    """Percent voltage drop at the signal cabinet, on its 120 V base: (service conductors, cabinet branch).
+    The cabinet is a 120 V load on leg A, so its current returns on the neutral: 2 x length x R x I. Leg A
+    current is used on both service conductors, which is slightly conservative."""
+    svc = 2 * SERVICE_COND_FT * R_CU["#6"] / 1000 * leg_a / 120 * 100
+    ft = SIGNAL_CONDUIT["Service pedestal to cabinet"][0]
+    amps = 1.25 * sum(CABINET_LOAD.values()) / 120.0
+    return svc, 2 * ft * R_CU["#8"] / 1000 * amps / 120 * 100
+
+
 def _min_where(pt):
     x, y = pt
     if XW_SR[0] - 1 <= abs(x) <= XW_SR[1]:
@@ -381,6 +407,7 @@ def illuminance():
 
 
 # Service pedestal branch circuits (one-line diagram, sheet 8)
+SERVICE_COND_FT = 12         # service conductors, meter to breakers
 MAIN_A = 60                  # NEC 230.79(D) minimum for a 120/240 V service
 CABINET_BRANCH = "1P 30 A, 120 V, 2#8 + #8 G"   # NYSDOT cabinet main breaker is 30 A; #8 ground sized up with the #8 conductors (NEC 250.122(B))
 LIGHT_BRANCH = "2P 20 A, 240 V"
@@ -761,7 +788,8 @@ def main():
         w.writerows(vd_rows)
 
     worst = max(r[5] for r in vd_rows)
-    feeder_vd = 2 * 12 * R_CU["#6"] / 1000 * leg_a / 240 * 100  # service conductors, meter to breakers
+    feeder_vd = 2 * SERVICE_COND_FT * R_CU["#6"] / 1000 * leg_a / 240 * 100  # on the lighting's 240 V base
+    cab_svc_vd, cab_branch_vd = cabinet_vd(leg_a)
     L = []
     L.append("# Design calculations\n")
     L.append("Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47. Every number on the "
@@ -775,7 +803,7 @@ def main():
     L.append(f"- NY 990 arms reach the left-turn head over the LT lane center: {ARM_CHECK['EB/WB']:.0f} ft needed, 45 ft arm (680.621845).")
     L.append(f"- CR 47 arms: heads {CR_PX - CR_HEAD_X[1]:.0f} and {CR_PX - CR_HEAD_X[0]:.0f} ft out, stop-bar sensor {STOPBAR_SENSOR_ARM_FT['P3']} ft out: "
              f"{ARM_CHECK['NB/SB']:.0f} ft needed, 35 ft arm (680.621835).\n")
-    L.append("## 2. Signal heads (MUTCD 11th Edition Part 4, NYS Supplement)\n")
+    L.append("## 2. Signal heads (MUTCD 11th Edition Part 4, NYS Supplement 2010)\n")
     L.append("| Head | Approach | Type | Sections | Phase | Position |")
     L.append("|---|---|---|---|---|---|")
     for h in HEADS:
@@ -816,6 +844,16 @@ def main():
         L.append("| " + " | ".join(str(x) for x in r) + " |")
     L.append(f"\nAdvance zones {ADV_ZONE[0]} to {ADV_ZONE[1]} ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph (66 ft/s). "
              "Sensor cables are included in the radar items (special specification 680.05050004, Basis of Payment).\n")
+    reach = detector_reach()
+    L.append("Range needed from the far-side sensors to the far edge of the zones: "
+             + ", ".join(f"{k} {v:.0f} ft" for k, v in reach.items())
+             + ". Some stop-bar radars are rated to only about 140 ft, so the special note has to state the range, or "
+             "S1 to S4 have to move to the near-side arms (README, Open items).\n")
+    adv, both = headway(ADV_ZONE[1] - ADV_ZONE[0]), headway(ADV_ZONE[1])
+    L.append(f"Maximum allowable headway on NY 990 at 45 mph, (zone + {VEH_LEN:.0f} ft vehicle) / speed + passage time: "
+             f"{adv:.1f} s when only the advance zones extend the green, but **{both:.1f} s** as scheduled, because D2 and D4 "
+             "also extend and a vehicle reaches them before the passage time runs out. That is too long to gap out in "
+             "steady traffic. D2 and D4 should extend only until the initial queue clears (README, Open items).\n")
     L.append("## 4. Intersection illuminance (point by point, IES RP-8-22)\n")
     chk, cs = ill["check"], ill["cases"]
     first, center = cs["first layout"], cs["final luminaires, arms at the center"]
@@ -894,6 +932,9 @@ def main():
     L.append(f"\nWorst branch drop **{worst:.2f}%** (limit 3%); service-to-panel feeder {feeder_vd:.2f}%; "
              f"overall {worst + feeder_vd:.2f}% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, "
              "not for voltage drop.\n")
+    L.append(f"Signal cabinet, on its own 120 V base: service-to-panel feeder {cab_svc_vd:.2f}% and the "
+             f"{SIGNAL_CONDUIT['Service pedestal to cabinet'][0]} ft #8 cabinet branch {cab_branch_vd:.2f}%, "
+             f"**{cab_svc_vd + cab_branch_vd:.2f}%** at the cabinet (limit 5%).\n")
     L.append("## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% for three or more conductors, 31% for two)\n")
     L.append("| Run | Conduits | Size | Cables | Cable area (sq in.) | All cables in one conduit, with a #6 | "
              "Cables split over the conduits, a #6 in each |")

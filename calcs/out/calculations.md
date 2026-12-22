@@ -9,7 +9,7 @@ Self-directed portfolio project. Fictional site: NY Route 990 at County Road 47.
 - NY 990 arms reach the left-turn head over the LT lane center: 42 ft needed, 45 ft arm (680.621845).
 - CR 47 arms: heads 12 and 20 ft out, stop-bar sensor 30 ft out: 30 ft needed, 35 ft arm (680.621835).
 
-## 2. Signal heads (MUTCD 11th Edition Part 4, NYS Supplement)
+## 2. Signal heads (MUTCD 11th Edition Part 4, NYS Supplement 2010)
 
 | Head | Approach | Type | Sections | Phase | Position |
 |---|---|---|---|---|---|
@@ -67,6 +67,10 @@ Yellow = t + 1.47v/2a (t = 1.0 s, a = 10 ft/s2, level): NY 990 45 mph 4.3 s, CR 
 
 Advance zones 165 to 365 ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph (66 ft/s). Sensor cables are included in the radar items (special specification 680.05050004, Basis of Payment).
 
+Range needed from the far-side sensors to the far edge of the zones: NY 990 left-turn lanes 170 ft, NY 990 through lanes 190 ft, CR 47 218 ft, NY 990 advance zones 475 ft. Some stop-bar radars are rated to only about 140 ft, so the special note has to state the range, or S1 to S4 have to move to the near-side arms (README, Open items).
+
+Maximum allowable headway on NY 990 at 45 mph, (zone + 20 ft vehicle) / speed + passage time: 5.3 s when only the advance zones extend the green, but **7.8 s** as scheduled, because D2 and D4 also extend and a vehicle reaches them before the passage time runs out. That is too long to gap out in steady traffic. D2 and D4 should extend only until the initial queue clears (README, Open items).
+
 ## 4. Intersection illuminance (point by point, IES RP-8-22)
 
 - Method: `calcs/photometry.py` sums the direct horizontal illuminance of all eight luminaires, E = I(C, gamma) cos(gamma) / d^2, from the manufacturer's LM-63 photometric files (Leotek GCM2-60J-MV-40K-3R-XX-155 Type III, scaled by Leotek from its LM-79 test of the 190 drive-current version, and Leotek GCM1-60J-MV-40K-2R-XX-095 Type II, LM-79 test by UL; `data/photometry/`), times LLF 0.85. Each luminaire is at the end of its 12 ft arm, 40 ft up, street side along the arm.
@@ -115,6 +119,8 @@ Design current: leg A **17.6 A** (the 120 V cabinet plus half of the 240 V light
 | B | L8 east 420 | 59 | 698 | 0.56 | 0.23 |
 
 Worst branch drop **0.24%** (limit 3%); service-to-panel feeder 0.09%; overall 0.33% (limit 5%). #8 is kept for pulling strength and NYSDOT practice, not for voltage drop.
+
+Signal cabinet, on its own 120 V base: service-to-panel feeder 0.17% and the 19 ft #8 cabinet branch 0.34%, **0.52%** at the cabinet (limit 5%).
 
 ## 6a. Signal conduit fill (NEC Chapter 9, Table 1: 40% for three or more conductors, 31% for two)
 

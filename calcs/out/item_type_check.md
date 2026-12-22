@@ -2,7 +2,7 @@
 
 Pay quantities read from the Item Types on the elements of the MicroStation design models
 (Lighting Plan, Removals, Signal Plan), compared with the
-calculated quantities in `calcs/out/quantities.csv` that the estimate prices. The 20 items measured on the models are listed in `mstn/compare_items.py`; a missing, misplaced or extra tag fails the check.
+calculated quantities in `calcs/out/quantities.csv` that the estimate prices. The 20 items carried on the models are listed in `mstn/compare_items.py`; a missing, misplaced or extra tag fails the check.
 
 | Item | Description | Unit | Model | Tagged elements | Model quantity | Calculated | Check |
 |---|---|---|---|---:|---:|---:|---|
@@ -50,7 +50,7 @@ calculated quantities in `calcs/out/quantities.csv` that the estimate prices. Th
 | 670.7501 | Ground wire, no. 6 AWG | LF | | 0 | | 2040 | from schedules and calcs |
 | 670.60 | Photoelectric controls | EACH | | 0 | | 1 | from schedules and calcs |
 
-20 of 20 model-measured pay items match; 0 differ or are missing; 23 come from the schedules and calculations (cable, signal modules, foundations, conductors) rather than from single plan elements.
+20 of 20 pay items carried on the models match; 0 differ or are missing; 23 come from the schedules and calculations (cable, signal modules, foundations, conductors) rather than from single plan elements.
 
 Conduit lines carry the run length times the number of conduits in the trench, plus the riser
 allowance used in the calculation. The stop-bar radar system is one pay unit spread over its four
