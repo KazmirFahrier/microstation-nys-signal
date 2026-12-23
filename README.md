@@ -3,8 +3,8 @@
 Self-directed portfolio project. A MicroStation plan set that replaces a span-wire traffic signal
 with a mast-arm signal and adds LED roadway lighting at a fictional New York State intersection,
 NY Route 990 at County Road 47, following NYSDOT practice: 680-series signal items and 670-series
-lighting items, NYSDOT standard sheets, the MUTCD 11th Edition with the New York State Supplement,
-ANSI/IES RP-8-22 and NEC 2023. The site, route numbers and survey are invented.
+lighting items, NYSDOT standard sheets, the MUTCD 11th Edition with the 2010 New York State
+Supplement, ANSI/IES RP-8-22 and NEC 2023. The site, route numbers and survey are invented.
 
 **Plan set:** [`pdf/NY990_CR47_Plan_Set.pdf`](pdf/NY990_CR47_Plan_Set.pdf), nine 34 x 22 in. sheets
 printed from MicroStation 2026 through a saved Print Organizer set (Bentley Education license, so
@@ -20,7 +20,7 @@ project summary followed by the nine sheets.
 - **One source for drawings, schedules and quantities.** The geometry, device counts and
   calculations live in one Python design module; the DGN models, the nine sheets, the schedules and
   the quantities are all generated from it, so they cannot drift apart.
-- **Quantities taken off the model.** 20 pay items are carried as MicroStation Item Types on 137
+- **Quantities carried on the model.** 20 pay items are carried as MicroStation Item Types on 137
   elements, read back out of the DGN files and checked against the calculated quantities; the check
   fails if a tag goes missing, moves to the wrong model or changes value.
 - **Priced from real bid data.** All 43 items are NYSDOT pay items, checked against the Pay Item
@@ -30,7 +30,7 @@ project summary followed by the nine sheets.
   2.48 (2.91 on a 1 ft grid), against the RP-8-22 criteria of
   2.04 fc and 3.0. The check changed the design: see [Lighting](#lighting).
 - **Built to NYSDOT practice.** 680 and 670 series items and standard sheets, the 2025 Standard
-  Specifications (grounding loop, cable slack), the MUTCD 11th Edition with the NYS Supplement and
+  Specifications (grounding loop, cable slack), the MUTCD 11th Edition with the 2010 NYS Supplement and
   NEC 2023 (conduit fill, equipment grounding).
 
 ![Signal plan, intersection detail](docs/img/signal_plan_detail.png)
@@ -47,7 +47,7 @@ project summary followed by the nine sheets.
 | Pedestrians | 8 push-button pedestals (8 ft) at the MUTCD 4I.05 locations, each with a countdown head and APS; walk 7 s, flashing don't walk at 3.5 ft/s (13 s and 21 s), buffer 5.8 to 6.1 s, total checked at 3.0 ft/s |
 | Detection | Radar: stop-bar zones by lane group from four approach sensors (NY 990 left-turn lanes 0 to 60 ft with a 3 s delay, all other lanes 0 to 80 ft), plus two advance sensors on NY 990 for the dilemma zone (165 to 365 ft) |
 | Lighting | 8 LED luminaires on 40 ft standards: 4 x 100 W Type III at the corners, arms radial to the curb returns, and 4 x 59 W Type II along NY 990, all metallic titanium; point by point from the manufacturer's photometric files: 2.41 fc (26 lux) average, avg/min 2.48 (2.91 on a 1 ft grid), against the RP-8-22 intersection criteria of 22 lux and 3.0 |
-| Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V; voltage drop 0.24% on the worst branch, 0.33% with the feeder |
+| Service | 120/240 V, 1-phase, 3-wire, 60 A service pedestal; lighting circuits A and B at 240 V; voltage drop 0.24% on the worst branch, 0.33% with the feeder, 0.52% at the signal cabinet |
 | Conduit | Signal RPC: 829 LF of 3 in. and 249 LF of 2 in. (including a spare to the ROW line); lighting RPC: 1,414 LF of 2 in.; 1,200 LF of open-cut trench (206.03); 534 LF of trenchless road crossings (680.5301: 334 LF signal under all four legs, 200 LF lighting) |
 | Grounding | NYSDOT Standard Specifications 680-3.12: #6 bare stranded copper ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare or the service feeder conduit), bonding the 5/8 in. x 10 ft rods at the poles and pedestals and the cabinet ground bus and closed into a loop around the intersection through the four road crossings (the one under the CR 47 south leg carries only the ground wire); it is also the equipment grounding conductor for the signal cables in each conduit (NEC 250.119(A) Exc. 3, 300.3(B)) |
 | Estimate | 43 pay items, $815,727 including 4% mobilization and 10% contingency |
@@ -82,19 +82,21 @@ project summary followed by the nine sheets.
 
 ## Quantity check
 
-The pay quantities are taken off the model. Each pole, head, pedestal, pedestrian signal, APS,
+The pay quantities are carried on the model. Each pole, head, pedestal, pedestrian signal, APS,
 radar sensor, pullbox, cabinet, service, light standard, luminaire, conduit run and trenchless
 crossing carries its pay item in an Item Type; conduit runs carry their length times the number of
 conduits. `mstn/item_report.py` reads the Item Types back out of the DGN files inside MicroStation
 (`mstn/out/items_*.csv`) and `mstn/compare_items.py` checks them against the calculated quantities:
-20 of the 43 pay items are measured on the model and all 20 match (the lump-sum removal item,
+20 of the 43 pay items are carried on the model and all 20 match (the lump-sum removal item,
 680.79000001, is carried by the nine elements it removes and counted once); see
 [`calcs/out/item_type_check.md`](calcs/out/item_type_check.md). The other 23 (cable, signal
 modules, foundations, conductors, ground wire, trench) come from the schedules and calculations.
 The 20 model items and the model that carries each are listed in `compare_items.py`; the script
 exits with an error if any of them has no tags, is tagged in the wrong model or differs from the
 calculation, or if the models carry a pay item that is not on the list, so a drawing revision that
-drops or retags elements cannot pass unnoticed.
+drops or retags elements cannot pass unnoticed. The tagged lengths and counts are calculated in
+`calcs/design.py`, so the check proves that the models and the estimate agree; it does not measure
+the drawn lines.
 
 ## Lighting
 
@@ -189,3 +191,22 @@ MicroStation's COM interface. Build notes and lessons: [`docs/build_plan.md`](do
   ratio) is outside this intersection's scope.
 - Signal timing values are initial settings; the Engineer's timing study sets the final timing.
 - Foundation depths are assumed; confirm them by borings.
+- RP-8-22 is the lighting basis. RP-8-25 has been published since; compare its criteria before
+  reusing the design.
+- New York uses the 2010 State Supplement with the MUTCD 11th Edition, subject to NYSDOT's interim
+  guidance, until the revised Supplement is adopted.
+
+### Corrections for the next sheet print
+
+A design review after the set was printed found these. They change the sheets, so they need a new
+MicroStation print; until then the printed set still shows the old text.
+
+| Sheet | Correction |
+|---|---|
+| 6, 9 | Stop-bar zones D2 and D4 extend ø2 and ø6 only until the initial queue clears, then only the advance zones extend. As scheduled, one vehicle can hold the green for 7.8 s ([calculations](calcs/out/calculations.md), 3b) |
+| 9 | State the radar range needed from the far-side arms (190 ft on NY 990, 218 ft on CR 47, 475 ft for the advance zones), or move S1 to S4 to the near-side arms |
+| 2, 3 | Note 11 and the pricing notes: 20 items are carried on the models, not taken off or measured on them |
+| 3 | Replace the $17,500 controller cabinet price (a 2021 bid, not escalated) with a current quote |
+| 7, 8 | Call out breakaway fused connectors in the base of each light standard |
+| 8 | One-line diagram: add the utility's available fault current, breaker interrupting ratings (NEC 110.9) and surge protection at the service |
+| All | Title block: name the 2010 edition of the State Supplement |
