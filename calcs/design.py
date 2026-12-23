@@ -186,7 +186,8 @@ def vehicle_timing():
 # ---------------------------------------------------------------- radar detection
 # Stop-bar zones by lane group: NY 990 left-turn lanes (D1, D3) 60 ft with a 3 s delay; all other lanes, including
 # the permissive CR 47 left-turn lanes (D5, D7), 80 ft. NY 990 advance zones over the 45 mph dilemma
-# zone, 2.5 to 5.5 s of travel from the stop bar (66 ft/s: 165 to 365 ft).
+# zone, 2.5 to 5.5 s of travel from the stop bar (66 ft/s: 165 to 365 ft). D2 and D4 are queue detectors: they
+# extend ø2 and ø6 only until the initial queue clears; then the advance zones alone extend the green.
 LT_ZONE_FT, STOPBAR_ZONE_FT = 60, 80
 ADV_ZONE = (165, 365)
 STOPBAR_SENSOR_ARM_FT = {"P1": 36, "P2": 36, "P3": 30, "P4": 30}   # P1/P2: between heads 1 and 2   # sensor position out along each arm
@@ -196,9 +197,9 @@ ARM_CHECK["NB/SB"] = max(CR_PX - min(CR_HEAD_X), STOPBAR_SENSOR_ARM_FT["P3"])
 DETECTORS = [
     # zone, approach and lanes, ft from the stop bar, calls, extends, delay s, sensor
     ("D1", "EB left-turn lane", f"0-{LT_ZONE_FT}", "ø5", "ø5", 3, "S1 (P1 arm)"),
-    ("D2", "EB through lanes", f"0-{STOPBAR_ZONE_FT}", "ø2", "ø2", 0, "S1 (P1 arm)"),
+    ("D2", "EB through lanes", f"0-{STOPBAR_ZONE_FT}", "ø2", "ø2 (initial queue)", 0, "S1 (P1 arm)"),
     ("D3", "WB left-turn lane", f"0-{LT_ZONE_FT}", "ø1", "ø1", 3, "S2 (P2 arm)"),
-    ("D4", "WB through lanes", f"0-{STOPBAR_ZONE_FT}", "ø6", "ø6", 0, "S2 (P2 arm)"),
+    ("D4", "WB through lanes", f"0-{STOPBAR_ZONE_FT}", "ø6", "ø6 (initial queue)", 0, "S2 (P2 arm)"),
     ("D5", "NB left-turn lane", f"0-{STOPBAR_ZONE_FT}", "ø8", "ø8", 0, "S3 (P3 arm)"),
     ("D6", "NB through lane", f"0-{STOPBAR_ZONE_FT}", "ø8", "ø8", 0, "S3 (P3 arm)"),
     ("D7", "SB left-turn lane", f"0-{STOPBAR_ZONE_FT}", "ø4", "ø4", 0, "S4 (P4 arm)"),
@@ -847,13 +848,16 @@ def main():
     reach = detector_reach()
     L.append("Range needed from the far-side sensors to the far edge of the zones: "
              + ", ".join(f"{k} {v:.0f} ft" for k, v in reach.items())
-             + ". Some stop-bar radars are rated to only about 140 ft, so the special note has to state the range, or "
-             "S1 to S4 have to move to the near-side arms (README, Open items).\n")
+             + ". Some stop-bar radars are rated to only about 140 ft, so the special note on sheet 9 states the range; "
+             "a sensor that cannot reach goes on the near-side arm.\n")
     adv, both = headway(ADV_ZONE[1] - ADV_ZONE[0]), headway(ADV_ZONE[1])
+    L.append("D2 and D4 are set as queue detectors: they extend ø2 and ø6 only until the initial queue clears, then stay "
+             "off until a conflicting phase starts. D9 and D10 alone then extend the green.\n")
     L.append(f"Maximum allowable headway on NY 990 at 45 mph, (zone + {VEH_LEN:.0f} ft vehicle) / speed + passage time: "
-             f"{adv:.1f} s when only the advance zones extend the green, but **{both:.1f} s** as scheduled, because D2 and D4 "
-             "also extend and a vehicle reaches them before the passage time runs out. That is too long to gap out in "
-             "steady traffic. D2 and D4 should extend only until the initial queue clears (README, Open items).\n")
+             f"**{adv:.1f} s** once the queue has cleared and only the advance zones extend. If D2 and D4 kept extending it "
+             f"would be {both:.1f} s, because a vehicle reaches them before the passage time runs out: too long to gap out in "
+             f"steady traffic. The FHWA Traffic Signal Timing Manual (5.4.2, 5.6.5) turns the stop-bar zones off the same way "
+             "and makes the passage time part of the detection design, so the timing study should confirm the 2.0 s used here.\n")
     L.append("## 4. Intersection illuminance (point by point, IES RP-8-22)\n")
     chk, cs = ill["check"], ill["cases"]
     first, center = cs["first layout"], cs["final luminaires, arms at the center"]
