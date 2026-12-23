@@ -104,7 +104,7 @@ class Sheet:
         self.text("TOWN OF EXAMPLE, EXAMPLE COUNTY, NEW YORK (FICTIONAL SITE)  |  PORTFOLIO PROJECT - NOT FOR CONSTRUCTION", x0 + 0.15, 2.55, 0.10)
         self.text(TITLES[self.n - 1], x0 + 0.15, 1.85, 0.22, lv="SHT-TITLE")
         self.text("SCALE: " + scale_txt, x0 + 0.15, 1.45, 0.11)
-        self.text("DESIGN: MUTCD 11TH ED. + NYS SUPPLEMENT, NYSDOT STD. SPEC. 680/670, IES RP-8-22, NEC 2023", x0 + 0.15, 1.0, 0.09)
+        self.text("DESIGN: MUTCD 11TH ED. + 2010 NYS SUPPLEMENT, NYSDOT STD. SPEC. 680/670, IES RP-8-22, NEC 2023", x0 + 0.15, 1.0, 0.09)
         self.text("PREPARED BY: K. FAHRIER (EIT CANDIDATE)    DRAWN IN MICROSTATION 2026    DATE: 12/2026", x0 + 0.15, 0.75, 0.09)
         self.text("SHEET", 31.95, 2.1, 0.10, "MIDDLE_CENTER")
         self.text(f"{self.n:02d}", 31.95, 1.55, 0.36, "MIDDLE_CENTER", lv="SHT-TITLE")
@@ -179,6 +179,7 @@ def build():
     totals = {r["line"]: int(r["amount"]) for r in csv.DictReader(open(ROOT / "calcs/out/estimate_totals.csv"))}
     tot_val = list(totals.values())
     est_notes = json.load(open(ROOT / "calcs/out/estimate_notes.json"))
+    tagged = tagged_items()
     vd, _ = D.lighting_vd()
     vmax = max(v for ckt in vd for _, v in vd[ckt][2])
     cab_va, light_va, total_va, design_va, leg_a, leg_b = D.service()
@@ -224,7 +225,7 @@ def build():
     # 2 notes and legend --------------------------------------------------
     s = sheets[1]; s.frame("NONE")
     gen = [
-        "All work shall conform to the NYSDOT Standard Specifications (US Customary), Sections 206, 619, 670, 680 and 699, the MUTCD 11th Edition with the New York State Supplement, and NEC 2023.",
+        "All work shall conform to the NYSDOT Standard Specifications (US Customary), Sections 206, 619, 670, 680 and 699, the MUTCD 11th Edition with the 2010 New York State Supplement, and NEC 2023.",
         "The base map is a fictional existing-conditions survey prepared for this exercise. The Contractor shall verify all dimensions and existing utilities in the field (Dig Safely New York, 811) before excavation.",
         "Maintain the existing span-wire signal in operation until the new mast-arm signal is tested and accepted. Use flashing operation only as approved by the Engineer. Work zone traffic control per the 619 standard sheets (619.01).",
         "Mast-arm poles, foundations, pedestal poles, pullboxes and conduit shall be furnished and installed per the NYSDOT standard sheets listed on sheet 09.",
@@ -234,7 +235,7 @@ def build():
         "Conduit shall be rigid plastic (RPC), minimum 24 in. cover, with a pull rope in each spare conduit. Open-cut trench is paid once per run as 206.03, whatever the number of conduits in it. Road crossings are by trenchless installation (680.5301), pullbox to pullbox, clear of the crosswalks and curb ramps; the lighting conduit shares the signal bores under NY 990 and the CR 47 north leg. Keep conduit fill within NEC Chapter 9, Table 1 (40% for three or more conductors, 31% for two): split the cables between the two conduits from the cabinet to PB-C.",
         f"Lighting: two 240 V circuits from 2-pole 20 A breakers in the service pedestal, switched by a lighting contactor and photocell, 2#8 + #6 ground in 2 in. conduit. Maximum voltage drop is {100 * vmax / D.V_LIGHT:.2f}% (limit 3%).",
         "Grounding: at the service, two 5/8 in. x 8 ft rods 6 ft apart (NEC 250.53(A)(2), (A)(3)) and a #6 Cu grounding electrode conductor (NEC 250.66), in 680.94000008. Signal: a 5/8 in. x 10 ft copper-clad rod at each mast-arm pole and pedestal pole (standard sheet 680-04), included in the pole items (Std. Spec. 680-5.11), and #6 bare stranded copper ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare or the service feeder conduit), bonded to each rod, pole and the cabinet ground bus and closed into a loop through the four road crossings (Std. Spec. 680-3.12); it is the equipment grounding conductor for the signal cables in each conduit (NEC 250.119(A) Exc. 3, 300.3(B)). Light standards: a 5/8 in. x 10 ft rod at each foundation, bonded with #6 bare copper (Std. Spec. 670-3.05), in 670.0108.",
-        "Pay quantities for the items carried as Item Types on the design-model elements are taken off the models; the rest come from the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (sheet 03). Both agree with the design calculations.",
+        f"Pay quantities come from the design calculations. {len(tagged)} of the {len(est)} items are also carried as Item Types on the design-model elements, and the Item Types report matches the calculations; the other items are in the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (sheet 03).",
         "Removal of the existing signal (680.79000001) includes the wood poles, span and tether wires, heads, cabinet, service equipment and loop lead-in cables. The existing loops and lead-in conduit are abandoned in place. The utility disconnects the existing signal service.",
         "Existing sidewalks and curb ramps are shown in gray. Keep a 4 ft minimum clear pedestrian access route past every pole and pedestal, during construction and after.",
         "Signal timing on sheet 06 gives initial values; the Engineer's timing study sets the final timing before turn-on.",
@@ -302,7 +303,7 @@ def build():
               ("PB", "SIGNAL PULLBOX"), ("PC", "PHOTOCELL"), ("PED", "PEDESTRIAN"), ("PF", "POWER FACTOR"),
               ("PS", "PUSH-BUTTON PEDESTAL"), ("R1, R2", "RING 1, RING 2 (NEMA)"), ("ROW", "RIGHT OF WAY"),
               ("RP", "RECOMMENDED PRACTICE (IES)"), ("RPC", "RIGID PLASTIC CONDUIT"),
-              ("SE, SW", "SOUTHEAST, SOUTHWEST (CORNER)"), ("SN", "SHEET NUMBER"), ("STA", "STATION"),
+              ("SE, SW", "SOUTHEAST, SOUTHWEST (CORNER)"), ("SN", "SHEET NUMBER"), ("SPD", "SURGE PROTECTIVE DEVICE"), ("STA", "STATION"),
               ("STD. SPEC.", "NYSDOT STANDARD SPECIFICATIONS"), ("THRU", "THROUGH"),
               ("THWN-2", "CONDUCTOR INSULATION TYPE (NEC 310)"), ("TS 2", "NEMA TRAFFIC CONTROLLER STANDARD"),
               ("TYP.", "TYPICAL"), ("US", "UNITED STATES (US CUSTOMARY UNITS)"), ("VA", "VOLT-AMPERES"), ("VD", "VOLTAGE DROP"), ("ø", "PHASE (NEMA)")]
@@ -327,7 +328,6 @@ def build():
            ["CONTINGENCY (10% OF ITEMS + MOBILIZATION)", f"{tl[2][1]:,}"],
            ["TOTAL ESTIMATE", f"{tl[3][1]:,}"]]
     s.table(2.0 + 15.5 - 6.0, yb - 0.2, [4.6, 1.4], tot, 0.11, 0.3, head=False)
-    tagged = tagged_items()
     thin = [n.split(":")[0] for n in est_notes if "priced from" in n and "contract" in n and "only" in n]
     notes(s, 18.5, 20.8, "ESTIMATE NOTES", [
         "Unit prices are statewide quantity-weighted averages of the low bids in the NYSDOT Pay Item Catalog bid history, lettings 12/2023 to 12/2026, after dropping low bids outside 0.2 to 5 times the median unit price. Unit prices are rounded to cents and amounts to dollars.",
@@ -336,7 +336,8 @@ def build():
         "Priced from one or two contracts only; confirm before letting: " + ", ".join(thin) + ".",
         "619.01 Basic work zone traffic control: lump sum allowance of 10% of the other items.",
         "Mobilization (699.040001) is 4% of the items. Contingency is 10% of the items plus mobilization.",
-        f"Quantities for {len(tagged)} of {len(est)} items are measured on the MicroStation design models (Item Types report) and match the calculated quantities; the rest come from the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (note 6).",
+        f"Quantities come from the design calculations. {len(tagged)} of {len(est)} items are also carried as Item Types on the MicroStation design models, and the Item Types report matches them; the others are in the schedules on sheets 06 and 08, the lighting plan notes on sheet 07 and the 619.01 allowance (note 5).",
+        "Not priced yet: the breakaway fuse holders at L1 to L8 (670.40010008) and the surge protective device at the service (sheet 08). Confirm how each is paid before letting.",
         "Every item number and unit was checked against the NYSDOT Pay Item Catalog.",
     ], 0.11, 0.22, 66)
 
@@ -365,7 +366,7 @@ def build():
     ], 0.11, 0.22, 70)
     s = sheets[4]
     notes(s, 2.2, 7.6, "SIGNAL PLAN NOTES", [
-        f"Stop-bar zones by lane group: NY 990 left-turn lanes (D1, D3) 0 to {D.LT_ZONE_FT} ft with a 3 s delay; all other lanes, including the CR 47 left-turn lanes (D5, D7), 0 to {D.STOPBAR_ZONE_FT} ft. NY 990 advance zones D9 and D10 are {D.ADV_ZONE[0]} to {D.ADV_ZONE[1]} ft from the stop bar (2.5 to 5.5 s at 45 mph), sensors A1 and A2 on the P1 and P2 arms. Detector schedule on sheet 06.",
+        f"Stop-bar zones by lane group: NY 990 left-turn lanes (D1, D3) 0 to {D.LT_ZONE_FT} ft with a 3 s delay; all other lanes, including the CR 47 left-turn lanes (D5, D7), 0 to {D.STOPBAR_ZONE_FT} ft. NY 990 advance zones D9 and D10 are {D.ADV_ZONE[0]} to {D.ADV_ZONE[1]} ft from the stop bar (2.5 to 5.5 s at 45 mph), sensors A1 and A2 on the P1 and P2 arms. D2 and D4 extend the green only until the initial queue clears. Detector schedule on sheet 06.",
         "Conduit: (2) 3 in. RPC between pullboxes and from the cabinet to PB-C, except (1) 3 in. RPC from PB-1 to PB-8 and under the CR 47 south leg (PB-4 to PB-8); (1) 3 in. RPC to each pole; (1) 2 in. RPC to each pedestal and from the service pedestal to the cabinet; (1) 2 in. spare RPC from the cabinet to the ROW line, capped with a pull rope. Trench 206.03; road crossings by trenchless installation (680.5301). #6 bare ground wire (680.9403) in every conduit between the cabinet, pullboxes, poles and pedestals (both conduits where a run has two; not the spare or the service feeder conduit); the PB-4 to PB-8 crossing carries only the ground wire and closes it into a loop around the intersection (Std. Spec. 680-3.12). Schedules on sheet 06.",
         "Mast-arm poles are 6 ft behind the curb. Pedestals PS1 to PS8 are 3 ft behind the curb and 2.5 ft beyond the outer crosswalk line, beside the curb ramps (MUTCD 4I.05); each carries the countdown head and APS for its crossing. Keep a 4 ft minimum clear route past them.",
         "Heads 7 and 8 (NB) and heads 9 and 10 (SB): each pair is over its approach's through lane, 8 ft apart (MUTCD 4D.07 P03), and not over the left-turn lane (4D.07 P12). The lighting conduit in the signal trenches and bores is shown on sheet 07.",
@@ -402,7 +403,7 @@ def build():
     s.table(2.0, 20.6, [0.8, 1.2, 1.1, 3.6, 1.0, 0.6], rows, 0.10, 0.25)
     s.text("NY 990 BASELINE: STA 10+00.00 AT THE CR 47 CENTERLINE, STATIONING INCREASES EASTWARD", 2.0, 20.6 - 0.25 * len(rows) - 0.25, 0.10)
     notes(s, 2.2, 9.4, "LIGHTING PLAN NOTES", [
-        "L1 to L4: 40 ft aluminum light standards (670.1540) on breakaway transformer bases (670.19) and 8 ft foundations (670.0108) on the corner returns, 6 ft behind the curb, 12 ft davit arms (670.1712) toward the intersection. L5 to L8: the same standards along NY 990, arms square to the road.",
+        "L1 to L4: 40 ft aluminum light standards (670.1540) on breakaway transformer bases (670.19) and 8 ft foundations (670.0108) on the corner returns, 6 ft behind the curb, 12 ft davit arms (670.1712) toward the intersection. L5 to L8: the same standards along NY 990, arms square to the road. Breakaway fused connectors in every base (sheet 08).",
         "Circuits A and B leave the service pedestal in one 2 in. RPC to PB-C, run in the signal trenches to the corner pullboxes, then in their own trench along NY 990 to the lighting pullboxes.",
         "NY 990 crossings at L6 and L8 by trenchless installation (680.5301). The lighting conduit also crosses NY 990 between PB-6 and PB-1 and between PB-2 and PB-7, and CR 47 between PB-3 and PB-5, in the signal bores (scheduled on sheet 06). Signal poles, pullboxes, bores, the cabinet and the service pedestal are shown in gray for reference.",
         "Lighting pullboxes LB-5, LB-6N, LB-6, LB-7, LB-8S and LB-8 (670.3006) are behind the sidewalk. Stations and offsets are from the NY 990 baseline shown on the plan.",
@@ -433,6 +434,7 @@ def build():
     notes(s, XA, y - 0.4, "TIMING AND DETECTION NOTES", [
         f"Yellow = t + 1.47v/(2a); red clearance = (W + L)/(1.47v). t = {D.PERCEPTION_S} s, a = {D.DECEL:.0f} ft/s/s (level grade), v = 45 mph on NY 990 and 35 mph on CR 47, L = {D.VEH_LEN:.0f} ft, W = stop bar to the far edge of the last conflicting lane ({D.W_SR:.0f} ft on NY 990, {D.W_CR:.0f} ft on CR 47). Protected lefts {D.LT_YELLOW} s yellow, {D.LT_RED} s red.",
         "Flashing DON'T WALK ends at the start of the concurrent vehicle yellow, so the buffer (steady DON'T WALK before conflicting traffic moves) is that phase's yellow plus red clearance, at least 2 s (4I.06 P04). Walk + FDW covers the push button to the far curb at 3.0 ft/s.",
+        f"D2 and D4 are queue detectors: they extend ø2 and ø6 only until the initial queue clears, then stay off until a conflicting phase starts. D9 and D10 alone then extend the green, so a gap of more than {D.headway(D.ADV_ZONE[1] - D.ADV_ZONE[0]):.1f} s between vehicles at 45 mph ends it.",
         "FYA heads 1 and 4 show the flashing yellow arrow with the opposing through phase (head 1 with ø6, head 4 with ø2), so the permissive left never ends while the opposing through is still green (no yellow trap). D1 and D3 call the protected left after a 3 s delay.",
         "Each ped phase times with its parallel through phase. ø2P and ø6P each sit in the ring of the protected NY 990 left that turns across its crosswalk (4F.02 P05); ø4P and ø8P run with ø4 and ø8, and the CR 47 permissive lefts and the right turns yield to them (4F.02 P02, 4F.09 P02). All values are initial settings for the Engineer's timing study.",
     ], 0.10, 0.2, 185)
@@ -598,6 +600,7 @@ def build():
     s.line((2.6, 19.55), (2.6, 19.35), L)
     s.rect(2.45, 19.0, 2.75, 19.35, L); s.text(f"{D.MAIN_A} A 2P MAIN (NEC 230.79(D))", 2.9, 19.17, 0.08)
     s.line((2.6, 19.0), (2.6, 15.6), L)
+    s.text("AVAILABLE FAULT CURRENT: FROM THE UTILITY (SERVICE NOTE 4)", 2.75, 20.62, 0.08)
 
     def brk(yb, label):
         s.line((2.6, yb), (3.2, yb), L); s.rect(3.2, yb - 0.12, 3.6, yb + 0.12, L)
@@ -619,6 +622,8 @@ def build():
     s.line((3.6, 16.6), (5.22, 16.6), L); s.circle((5.4, 16.6), 0.18, L); s.text("PC", 5.4, 16.6, 0.08, "MIDDLE_CENTER")
     s.text("PHOTOCELL (670.60)", 5.4, 16.26, 0.08, "MIDDLE_CENTER")
     s.line((5.58, 16.6), (7.3, 16.6), L); s.line((7.3, 16.6), (7.3, 17.1), L); s.text("COIL", 7.4, 16.85, 0.08)
+    s.line((2.6, 15.95), (3.2, 15.95), L); s.rect(3.2, 15.83, 3.6, 16.07, L)
+    s.text("SPD", 3.4, 15.95, 0.08, "MIDDLE_CENTER"); s.text("TYPE 2 SURGE PROTECTIVE DEVICE", 3.75, 15.95, 0.08)
     for k, w in enumerate((0.3, 0.2, 0.1)):
         s.line((2.6 - w / 2, 15.55 - k * 0.07), (2.6 + w / 2, 15.55 - k * 0.07), L)
     s.line((2.6, 15.6), (2.6, 15.55), L)
@@ -686,6 +691,7 @@ def build():
         f"Voltage drop on each radial circuit: every run carries the current of all luminaires downstream; #8 Cu {D.R_CU[D.LIGHT_COND]} ohm/kft (NEC Ch. 9 Table 8); maximum {vmax:.2f} V ({100 * vmax / D.V_LIGHT:.2f}%), limit 3%.",
         "Illuminance computed point by point from the manufacturer's photometric files (calcs/photometry.py), direct light only, on a 5 ft design grid and a 1 ft check grid so the minimum is not missed. Corner arms are radial to the curb returns (45 deg).",
         "Bond each light standard to the #6 Cu equipment grounding conductor and, with #6 bare stranded copper, to a 5/8 in. x 10 ft copper-clad rod at its foundation (Std. Spec. 670-3.05); rod and bond wire are in 670.0108.",
+        "In the base of each light standard, install a waterproof breakaway fuse holder in each of the two ungrounded conductors to the luminaire, fused to suit the luminaire, so that a pole that is knocked down disconnects and leaves no live conductor exposed.",
     ], 0.10, 0.2, 80)
     # lighting conduit and cable schedule
     rows = [["RUN", "CKT", "CONDUIT", "LENGTH (FT)", "NO. 8", "NO. 6 G", "INSTALLATION"]]
@@ -719,10 +725,13 @@ def build():
         "Service: 120/240 V, 1-phase, 3-wire. Service lateral by the utility from the existing utility pole to the meter pedestal (#6 Cu THWN-2 minimum for the 60 A main); the utility sets the point of service and the meter.",
         f"Pedestal: {D.MAIN_A} A 2P main; signal cabinet branch {D.CABINET_BRANCH}; {D.LIGHT_BRANCH} for CKT A and B; {D.CONTACTOR}; {D.CONTROL_BRANCH}.",
         "Service grounding: two 5/8 in. x 8 ft rods 6 ft apart, #6 Cu electrode conductor; included in 680.94000008.",
+        "Get the available fault current at the service from the utility before ordering the pedestal. Every breaker shall have an interrupting rating of at least that value (NEC 110.9); mark the value and the date of the calculation on the service equipment (NEC 110.24).",
+        "Install a Type 2 surge protective device on the load side of the main breaker, with its own breaker if the manufacturer requires one (NEC Article 242).",
     ], 0.09, 0.19, 88)
 
     # 9 standard sheets ------------------------------------------------------
     s = sheets[8]; s.frame("NONE")
+    reach = D.detector_reach()
     rows = [["STANDARD SHEET (NYSDOT, US CUSTOMARY)", "USED FOR"],
             ["680-01 Traffic signal pole foundations", "P1 to P4 drilled shafts and PS1 to PS8 bases (680.5001)"],
             ["680-02 Precast standard rectangular pullboxes, frames and covers", "PB-C, PB-1 to PB-8 (680.510601) and the lighting pullboxes (670.3006)"],
@@ -749,7 +758,8 @@ def build():
     ], 0.11, 0.22, 115)
     notes(s, 18.0, 13.2, "SPECIAL NOTES - RADAR DETECTION (680.05050004 / 680.05060004)", [
         "Furnish one stop-bar radar system with four approach sensors (S1 to S4) and two advance radar sensors (A1, A2) on NY 990, with cabinet interface cards, surge protection and sensor cables.",
-        f"Configure the zones per the detector schedule on sheet 06: NY 990 left-turn lanes (D1, D3) 0 to {D.LT_ZONE_FT} ft with a 3 s delay; all other stop-bar zones, including the permissive CR 47 left-turn lanes (D5, D7), 0 to {D.STOPBAR_ZONE_FT} ft; NY 990 advance zones (D9, D10) {D.ADV_ZONE[0]} to {D.ADV_ZONE[1]} ft from the stop bar (45 mph dilemma zone).",
+        f"Configure the zones per the detector schedule on sheet 06: NY 990 left-turn lanes (D1, D3) 0 to {D.LT_ZONE_FT} ft with a 3 s delay; all other stop-bar zones, including the permissive CR 47 left-turn lanes (D5, D7), 0 to {D.STOPBAR_ZONE_FT} ft; NY 990 advance zones (D9, D10) {D.ADV_ZONE[0]} to {D.ADV_ZONE[1]} ft from the stop bar (45 mph dilemma zone). Set D2 and D4 as queue detectors: off once the initial queue clears, so that only D9 and D10 extend ø2 and ø6.",
+        f"The sensors are on the far-side mast arms. Furnish sensors rated to detect vehicles at these distances from the sensor: {reach['NY 990 through lanes']:.0f} ft for S1 and S2, {reach['CR 47']:.0f} ft for S3 and S4, {reach['NY 990 advance zones']:.0f} ft for A1 and A2. If a stop-bar sensor cannot reach, mount it on the near-side arm, as approved by the Engineer.",
         "Sensor cables run without splices from each sensor to the cabinet and are included in the radar items; lengths are in the signal cable schedule on sheet 06.",
         "The Contractor shall demonstrate detection accuracy of 95% per zone over a 24-hour period, including night and rain, before acceptance.",
         "Provide the configuration files and a zone layout record drawing to the Engineer.",

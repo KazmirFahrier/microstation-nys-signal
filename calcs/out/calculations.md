@@ -55,9 +55,9 @@ Yellow = t + 1.47v/2a (t = 1.0 s, a = 10 ft/s2, level): NY 990 45 mph 4.3 s, CR 
 | Zone | Lanes | Ft from stop bar | Calls | Extends | Delay s | Sensor |
 |---|---|---|---|---|---|---|
 | D1 | EB left-turn lane | 0-60 | ø5 | ø5 | 3 | S1 (P1 arm) |
-| D2 | EB through lanes | 0-80 | ø2 | ø2 | 0 | S1 (P1 arm) |
+| D2 | EB through lanes | 0-80 | ø2 | ø2 (initial queue) | 0 | S1 (P1 arm) |
 | D3 | WB left-turn lane | 0-60 | ø1 | ø1 | 3 | S2 (P2 arm) |
-| D4 | WB through lanes | 0-80 | ø6 | ø6 | 0 | S2 (P2 arm) |
+| D4 | WB through lanes | 0-80 | ø6 | ø6 (initial queue) | 0 | S2 (P2 arm) |
 | D5 | NB left-turn lane | 0-80 | ø8 | ø8 | 0 | S3 (P3 arm) |
 | D6 | NB through lane | 0-80 | ø8 | ø8 | 0 | S3 (P3 arm) |
 | D7 | SB left-turn lane | 0-80 | ø4 | ø4 | 0 | S4 (P4 arm) |
@@ -67,9 +67,11 @@ Yellow = t + 1.47v/2a (t = 1.0 s, a = 10 ft/s2, level): NY 990 45 mph 4.3 s, CR 
 
 Advance zones 165 to 365 ft from the stop bar: 2.5 to 5.5 s of travel at 45 mph (66 ft/s). Sensor cables are included in the radar items (special specification 680.05050004, Basis of Payment).
 
-Range needed from the far-side sensors to the far edge of the zones: NY 990 left-turn lanes 170 ft, NY 990 through lanes 190 ft, CR 47 218 ft, NY 990 advance zones 475 ft. Some stop-bar radars are rated to only about 140 ft, so the special note has to state the range, or S1 to S4 have to move to the near-side arms (README, Open items).
+Range needed from the far-side sensors to the far edge of the zones: NY 990 left-turn lanes 170 ft, NY 990 through lanes 190 ft, CR 47 218 ft, NY 990 advance zones 475 ft. Some stop-bar radars are rated to only about 140 ft, so the special note on sheet 9 states the range; a sensor that cannot reach goes on the near-side arm.
 
-Maximum allowable headway on NY 990 at 45 mph, (zone + 20 ft vehicle) / speed + passage time: 5.3 s when only the advance zones extend the green, but **7.8 s** as scheduled, because D2 and D4 also extend and a vehicle reaches them before the passage time runs out. That is too long to gap out in steady traffic. D2 and D4 should extend only until the initial queue clears (README, Open items).
+D2 and D4 are set as queue detectors: they extend ø2 and ø6 only until the initial queue clears, then stay off until a conflicting phase starts. D9 and D10 alone then extend the green.
+
+Maximum allowable headway on NY 990 at 45 mph, (zone + 20 ft vehicle) / speed + passage time: **5.3 s** once the queue has cleared and only the advance zones extend. If D2 and D4 kept extending it would be 7.8 s, because a vehicle reaches them before the passage time runs out: too long to gap out in steady traffic. The FHWA Traffic Signal Timing Manual (5.4.2, 5.6.5) turns the stop-bar zones off the same way and makes the passage time part of the detection design, so the timing study should confirm the 2.0 s used here.
 
 ## 4. Intersection illuminance (point by point, IES RP-8-22)
 

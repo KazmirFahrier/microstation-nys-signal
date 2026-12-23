@@ -193,20 +193,54 @@ MicroStation's COM interface. Build notes and lessons: [`docs/build_plan.md`](do
 - Foundation depths are assumed; confirm them by borings.
 - RP-8-22 is the lighting basis. RP-8-25 has been published since; compare its criteria before
   reusing the design.
+- The $17,500 controller cabinet price is a 2021 bid, not escalated. Replace it with a current quote.
+- The available fault current at the service has to come from the utility. Sheet 8 asks for it and for
+  breakers rated for it (NEC 110.9, 110.24).
+- The breakaway fuse holders at the light standards (670.40010008 in the NYSDOT catalog) and the surge
+  protective device at the service are called out on sheet 8 but not priced. Read the special
+  specification for the basis of payment, then add them to the estimate.
 - New York uses the 2010 State Supplement with the MUTCD 11th Edition, subject to NYSDOT's interim
   guidance, until the revised Supplement is adopted.
 
-### Corrections for the next sheet print
+### Sheet corrections waiting for a print
 
-A design review after the set was printed found these. They change the sheets, so they need a new
-MicroStation print; until then the printed set still shows the old text.
+The sheet source (`mstn/sheets_json.py`, `mstn/json/sheets.json`) has these corrections.
+`dgn/NY990_CR47_Sheets.dgn` and `pdf/` still show the old text until the sheet file is rebuilt and printed.
 
 | Sheet | Correction |
 |---|---|
-| 6, 9 | Stop-bar zones D2 and D4 extend ø2 and ø6 only until the initial queue clears, then only the advance zones extend. As scheduled, one vehicle can hold the green for 7.8 s ([calculations](calcs/out/calculations.md), 3b) |
-| 9 | State the radar range needed from the far-side arms (190 ft on NY 990, 218 ft on CR 47, 475 ft for the advance zones), or move S1 to S4 to the near-side arms |
-| 2, 3 | Note 11 and the pricing notes: 20 items are carried on the models, not taken off or measured on them |
-| 3 | Replace the $17,500 controller cabinet price (a 2021 bid, not escalated) with a current quote |
-| 7, 8 | Call out breakaway fused connectors in the base of each light standard |
-| 8 | One-line diagram: add the utility's available fault current, breaker interrupting ratings (NEC 110.9) and surge protection at the service |
-| All | Title block: name the 2010 edition of the State Supplement |
+| 5, 6, 9 | Stop-bar zones D2 and D4 extend ø2 and ø6 only until the initial queue clears, then only the advance zones extend. The longest gap that holds the green drops from 7.8 s to 5.3 s ([calculations](calcs/out/calculations.md), 3b) |
+| 9 | Range the radar sensors need from the far-side arms: 190 ft on NY 990, 218 ft on CR 47, 475 ft for the advance zones |
+| 2, 3 | Note 11 and the estimate notes: quantities come from the calculations; 20 items are also carried on the models, not measured on them. Estimate note 7 now points to note 5 for the 619.01 allowance |
+| 7, 8 | Breakaway fuse holders in the base of each light standard |
+| 8 | One-line diagram and service notes: available fault current, breaker interrupting ratings and a surge protective device |
+| All | Title block (and general note 1): 2010 edition of the State Supplement |
+
+The design models do not change, so only the sheet file is rebuilt. On the Mac, with the Windows VM running
+and signed in, run these in zsh from the repository folder:
+
+```zsh
+cd mstn && source vmrun.sh
+N='C:\Users\a\Documents\NYS-Signal'
+sheets
+printall
+vexec "Remove-Item '$N\NY990_CR47_Plan_Set.pset' -EA 0"
+porg
+```
+
+`sheets` rebuilds the nine sheet models from `json/sheets.json`; its log should show 0 failed elements for
+every sheet. `printall` prints the single sheets to `pdf/sheets/`. Run it before `porg`, because it clears the
+PDF folder in the VM. The next line removes the old Print Organizer set so that `porg` can save it again.
+Wait until `NY990_CR47_Print_Organizer.pdf` is complete in the VM, then:
+
+```zsh
+pull "$N\pdf\NY990_CR47_Print_Organizer.pdf" > /tmp/plan_set.pdf
+pull "$N\NY990_CR47_Plan_Set.pset" > ../dgn/NY990_CR47_Plan_Set.pset
+vexec "Get-Process microstation -EA 0 | Stop-Process -Force"
+pull "$N\dgn\NY990_CR47_Sheets.dgn" > ../dgn/NY990_CR47_Sheets.dgn
+cd ..
+python3 mstn/merge_pdfs.py --po /tmp/plan_set.pdf
+python3 mstn/portfolio_pdf.py
+```
+
+Look through the nine sheets, then commit `dgn/`, `pdf/` and `docs/img/` and delete this section.
